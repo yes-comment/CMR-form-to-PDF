@@ -331,6 +331,17 @@ doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
 doc.text(103.5, 240.2, 'Total to be paid / ');
 doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
 
+doc.text(136, 217, document.getElementById("paidby_sender").value);
+doc.text(182, 217, document.getElementById("paidby_consignee").value);
+doc.text(162, 217, document.getElementById("currency").value);
+doc.text(112, 219.5, document.getElementById("carriagecharges").value);
+doc.text(112, 223.2, document.getElementById("deductions").value);
+doc.text(112, 227.3, document.getElementById("balance").value);
+doc.text(112, 230.5, document.getElementById("supplcharges").value);
+doc.text(112, 233.8, document.getElementById("miscellaneous").value);
+doc.text(112, 236.8, document.getElementById("insurance").value);
+doc.text(112, 241.7, document.getElementById("totalpaid").value);
+
 // 21. ESTABLISHED IN
 doc.setLineWidth(thin);
 doc.rect(14, 243, 88, 9);
@@ -385,6 +396,8 @@ doc.text(136, 264.6, 'Hely');
 doc.text(164, 261, 'on');
 doc.text(164, 262.8, 'am');
 doc.text(164, 264.6, 'idöpont');
+doc.text(136, 267, document.getElementById("goodsreceivedplace").value);
+doc.text(164, 267, document.getElementById("goodsreceiveddate").value);
 doc.text(136, 281.6, 'Signature and stamp of the consignee');
 doc.text(136, 283.4, 'Unterschrift und Stempel des Empfängers');
 doc.text(136, 285.2, 'Átvevö aláírása és bélyegzöje');
@@ -810,6 +823,17 @@ doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
 doc.text(103.5, 240.2, 'Total to be paid / ');
 doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
 
+doc.text(136, 217, document.getElementById("paidby_sender").value);
+doc.text(182, 217, document.getElementById("paidby_consignee").value);
+doc.text(162, 217, document.getElementById("currency").value);
+doc.text(112, 219.5, document.getElementById("carriagecharges").value);
+doc.text(112, 223.2, document.getElementById("deductions").value);
+doc.text(112, 227.3, document.getElementById("balance").value);
+doc.text(112, 230.5, document.getElementById("supplcharges").value);
+doc.text(112, 233.8, document.getElementById("miscellaneous").value);
+doc.text(112, 236.8, document.getElementById("insurance").value);
+doc.text(112, 241.7, document.getElementById("totalpaid").value);
+
 // 21. ESTABLISHED IN
 doc.setLineWidth(thin);
 doc.rect(14, 243, 88, 9);
@@ -864,6 +888,8 @@ doc.text(136, 264.6, 'Hely');
 doc.text(164, 261, 'on');
 doc.text(164, 262.8, 'am');
 doc.text(164, 264.6, 'idöpont');
+doc.text(136, 267, document.getElementById("goodsreceivedplace").value);
+doc.text(164, 267, document.getElementById("goodsreceiveddate").value);
 doc.text(136, 281.6, 'Signature and stamp of the consignee');
 doc.text(136, 283.4, 'Unterschrift und Stempel des Empfängers');
 doc.text(136, 285.2, 'Átvevö aláírása és bélyegzöje');
@@ -1290,6 +1316,17 @@ doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
 doc.text(103.5, 240.2, 'Total to be paid / ');
 doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
 
+doc.text(136, 217, document.getElementById("paidby_sender").value);
+doc.text(182, 217, document.getElementById("paidby_consignee").value);
+doc.text(162, 217, document.getElementById("currency").value);
+doc.text(112, 219.5, document.getElementById("carriagecharges").value);
+doc.text(112, 223.2, document.getElementById("deductions").value);
+doc.text(112, 227.3, document.getElementById("balance").value);
+doc.text(112, 230.5, document.getElementById("supplcharges").value);
+doc.text(112, 233.8, document.getElementById("miscellaneous").value);
+doc.text(112, 236.8, document.getElementById("insurance").value);
+doc.text(112, 241.7, document.getElementById("totalpaid").value);
+
 // 21. ESTABLISHED IN
 doc.setLineWidth(thin);
 doc.rect(14, 243, 88, 9);
@@ -1344,6 +1381,8 @@ doc.text(136, 264.6, 'Hely');
 doc.text(164, 261, 'on');
 doc.text(164, 262.8, 'am');
 doc.text(164, 264.6, 'idöpont');
+doc.text(136, 267, document.getElementById("goodsreceivedplace").value);
+doc.text(164, 267, document.getElementById("goodsreceiveddate").value);
 doc.text(136, 281.6, 'Signature and stamp of the consignee');
 doc.text(136, 283.4, 'Unterschrift und Stempel des Empfängers');
 doc.text(136, 285.2, 'Átvevö aláírása és bélyegzöje');
@@ -1769,6 +1808,17 @@ doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
 doc.text(103.5, 240.2, 'Total to be paid / ');
 doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
 
+doc.text(136, 217, document.getElementById("paidby_sender").value);
+doc.text(182, 217, document.getElementById("paidby_consignee").value);
+doc.text(162, 217, document.getElementById("currency").value);
+doc.text(112, 219.5, document.getElementById("carriagecharges").value);
+doc.text(112, 223.2, document.getElementById("deductions").value);
+doc.text(112, 227.3, document.getElementById("balance").value);
+doc.text(112, 230.5, document.getElementById("supplcharges").value);
+doc.text(112, 233.8, document.getElementById("miscellaneous").value);
+doc.text(112, 236.8, document.getElementById("insurance").value);
+doc.text(112, 241.7, document.getElementById("totalpaid").value);
+
 // 21. ESTABLISHED IN
 doc.setLineWidth(thin);
 doc.rect(14, 243, 88, 9);
@@ -1823,6 +1873,8 @@ doc.text(136, 264.6, 'Hely');
 doc.text(164, 261, 'on');
 doc.text(164, 262.8, 'am');
 doc.text(164, 264.6, 'idöpont');
+doc.text(136, 267, document.getElementById("goodsreceivedplace").value);
+doc.text(164, 267, document.getElementById("goodsreceiveddate").value);
 doc.text(136, 281.6, 'Signature and stamp of the consignee');
 doc.text(136, 283.4, 'Unterschrift und Stempel des Empfängers');
 doc.text(136, 285.2, 'Átvevö aláírása és bélyegzöje');
@@ -1923,5 +1975,5 @@ doc.text(11.5, 163, '19 + 20 + 22', null, 90);
     
 	
 	// Save the PDF
-	doc.save('CMR.pdf');
+	doc.save('CMR_Consignment_Note.pdf');
 }
