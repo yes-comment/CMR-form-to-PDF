@@ -1983,6 +1983,7 @@ doc.text(11.5, 163, '19 + 20 + 22', null, 90);
     
     
 	
-	// Save the PDF
-	doc.save('CMR_Consignment_Note.pdf');
+	// Save the PDF (include the CMR number in the filename when provided)
+	var cmrNo = (document.getElementById("cmrnumber").value || "").trim().replace(/[^A-Za-z0-9_-]/g, "");
+	doc.save(cmrNo ? "CMR_" + cmrNo + ".pdf" : "CMR_Consignment_Note.pdf");
 }
