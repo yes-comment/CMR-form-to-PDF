@@ -1,453 +1,590 @@
 <!DOCTYPE html>
-<html class=" js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients no-cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" lang="en" style=""><head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="CMR Form">
 <meta name="keywords" content="CMR, Form, PDF">
-
 <title>CMR Form</title>
-
-<link rel="stylesheet" href="cmr_files/normalize.css">
-<link href="cmr_files/bootstrap.min.css" rel="stylesheet">
-<link href="cmr_files/bootstrap-responsive.css" rel="stylesheet">
-<link rel="stylesheet" href="cmr_files/jquery-ui.css">
 
 <script type="text/javascript" src="cmr_files/jquery-1.12.4.min.js"></script>
 <script type="text/javascript" src="cmr_files/jquery-migrate-1.2.1.min.js"></script>
-<script type="text/javascript" src="cmr_files/bootstrap.min_002.js"></script>
 <script type="text/javascript" src="cmr_files/jspdf.debug.js"></script>
 <script type="text/javascript" src="cmr_files/basic.js"></script>
 
-<style type="text/css">
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    padding-top: 40px;
-    padding-bottom: 40px;
-    background-color: #fcfcfc;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.4;
+    color: #1a1a1a;
+    background: #ffffff;
+    max-width: 178mm;
   }
-  @font-face {
-    font-family: NHaasLt;
-    src: url(font/NHaasLt.ttf);
+
+  .accent {
+    color: #0d4f6e;
   }
-  @font-face {
-    font-family: NHaasBd;
-    src: url(font/NHaasBd.ttf);
+
+  /* ── Header ─────────────────────────────────────────── */
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5pt solid #0d4f6e;
+    padding-bottom: 6pt;
+    margin-bottom: 10pt;
+    break-inside: avoid;
   }
-  p.small { padding: 1px; font-size: 0.75em; margin:0px;}
-  h1.typein { text-align: center; font-family: NHaasBd; color:#002453; }
-  h3.typein { text-align: center; font-family: NHaasBd; color:#002453; }
-  h4.align-right { text-align: right; }
-  .form-signin {
-    max-width: 1000px;
-    padding: 19px 29px 29px;
-    margin: 0 auto 0px;
-    background-color: #fff;
-    border: 1px solid #e5e5e5;
-    -webkit-border-radius: 5px;
-    -moz-border-radius: 5px;
-    border-radius: 5px;
-    -webkit-box-shadow: 0 1px 2px rgba(0,0,0,.05);
-    -moz-box-shadow: 0 1px 2px rgba(0,0,0,.05);
-    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+
+  .doc-header .doc-title {
+    text-align: right;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0d4f6e;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
   }
-  .form-signin .form-signin-heading,
-  .form-signin .checkbox {
-    margin-bottom: 10px;
+
+  .doc-header .doc-title .cmr-no-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4pt;
+    margin-top: 3pt;
   }
-  .form-signin input[type="text"],
-  .form-signin input[type="password"] {
-    font-size: 16px;
-    height: auto;
-    margin-bottom: 15px;
-    padding: 7px 9px;
+
+  .doc-header .doc-title .cmr-no-row label {
+    font-size: 10pt;
+    font-weight: 600;
+  }
+
+  /* ── Sections / Cards ───────────────────────────────── */
+  .form-section {
+    break-inside: avoid;
+    margin-bottom: 8pt;
+  }
+
+  .card {
+    border: 0.8pt solid #c5d3dc;
+    border-radius: 3pt;
+    padding: 6pt 8pt;
+    break-inside: avoid;
+  }
+
+  .card-label {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0d4f6e;
+    margin: 0 0 4pt 0;
+    padding-bottom: 3pt;
+    border-bottom: 0.6pt solid #dce6ec;
+  }
+
+  .card-label .field-num {
+    display: inline-block;
+    min-width: 14pt;
+  }
+
+  .two-col {
+    display: flex;
+    gap: 8pt;
+  }
+
+  .two-col > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .three-col {
+    display: flex;
+    gap: 8pt;
+  }
+
+  .three-col > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* ── Form controls ──────────────────────────────────── */
+  input[type="text"],
+  input[type="number"],
+  textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 10pt;
+    color: #1a1a1a;
+    border: 0.6pt solid #b0bec5;
+    border-radius: 2pt;
+    padding: 3pt 5pt;
+    background: #fafcfd;
+    margin: 0;
+  }
+
+  textarea {
+    resize: none;
+    display: block;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #0d4f6e;
+    background: #ffffff;
+  }
+
+  .field-row {
+    display: flex;
+    gap: 6pt;
+    align-items: flex-end;
+    margin-top: 3pt;
+  }
+
+  .field-row .field-grow {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .field-row .field-fixed {
+    flex: 0 0 auto;
+  }
+
+  .inline-label {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #37474f;
+    margin: 0 0 2pt 0;
+  }
+
+  .small-note {
+    font-size: 10pt;
+    color: #546e7a;
+    margin: 3pt 0 0 0;
+    line-height: 1.3;
+  }
+
+  /* ── Goods table (sections 6–12 + ADR) ──────────────── */
+  .goods-table {
+    width: 100%;
+    border-collapse: collapse;
+    break-inside: avoid;
+    margin-bottom: 8pt;
+  }
+
+  .goods-table th {
+    background: #0d4f6e;
+    color: #ffffff;
+    font-size: 10pt;
+    font-weight: 600;
+    text-align: left;
+    padding: 4pt 5pt;
+    border: 0.6pt solid #0d4f6e;
+    vertical-align: bottom;
+  }
+
+  .goods-table th .th-num {
+    font-size: 11pt;
+    font-weight: 700;
+    display: block;
+  }
+
+  .goods-table td {
+    padding: 3pt 4pt;
+    border: 0.6pt solid #c5d3dc;
+    vertical-align: top;
+  }
+
+  .goods-table tbody tr:nth-child(even) td {
+    background: #f4f8fa;
+  }
+
+  .goods-table input {
+    margin: 1pt 0;
+  }
+
+  .adr-row td {
+    background: #eaf1f5;
+    font-size: 10pt;
+    font-weight: 600;
+    color: #0d4f6e;
+  }
+
+  /* ── Signature blocks ───────────────────────────────── */
+  .sig-block {
+    min-height: 50pt;
+  }
+
+  /* ── Footer ─────────────────────────────────────────── */
+  .doc-footer {
+    margin-top: 10pt;
+    padding-top: 6pt;
+    border-top: 0.8pt solid #c5d3dc;
+    break-inside: avoid;
+  }
+
+  .doc-footer p {
+    font-size: 10pt;
+    color: #37474f;
+    margin: 0 0 6pt 0;
+  }
+
+  .btn-print {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #ffffff;
+    background: #0d4f6e;
+    border: none;
+    border-radius: 3pt;
+    padding: 6pt 16pt;
+    cursor: pointer;
+  }
+
+  @media print {
+    body {
+      max-width: none;
+    }
+    .btn-print {
+      display: none;
+    }
   }
 </style>
 </head>
 
 <body>
-<section class="contact-area" id="contact">
-    <div class="container">
-        <form class="form-signin" charset="windows-1252">
 
-<div class="row-fluid">
-  <div class="span6" style="position:relative; min-height:80px"><div style="position:absolute; bottom:0; left:0"> <font style="font-size:35px; color:#ED1748">1</font><font style="color:#ED1748">Copy for sender</font> </div>
-</div>
-  <div class="span6" style="position:relative; min-height:80px"><div style="position:absolute; bottom:25px; right:10px"><!--<img src="img/logo.png">--></div></div>
-</div>
+<header class="doc-header">
+  <div>
+    <h1 style="margin:0; font-size:20pt; font-weight:700; color:#0d4f6e; line-height:1.1;"><span class="copy-num">1</span> Copy for sender</h1>
+  </div>
+  <div class="doc-title">
+    INTERNATIONAL CONSIGNMENT
+    <div class="cmr-no-row">
+      <label for="cmrnumber">CMR no.</label>
+      <input type="number" id="cmrnumber" placeholder="Írja be a  számát" min="1" max="99999" onkeypress="return isNumberKey(event)" style="width:60pt;">
+    </div>
+  </div>
+</header>
 
-<div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span6" style="border:1px; border-style:solid; color:#ED1748; padding:6px; min-height:135px">
-          <b>&nbsp;&nbsp; 1. Sender (name, address, country)</b>
-	  <textarea class="input-block-level" id="senderaddress" style="resize:none; border:0px; margin-left:12px; width:95%" rows="4" cols="60" placeholder="Írja be Feladó adatait"></textarea>
-        <div class="row-fluid">
-        </div>
+<main>
+<form charset="windows-1252" onsubmit="return false;">
+
+  <p class="small-note" style="margin-bottom:8pt;">This carriage is subject notwithstanding any clause to the contrary, to the Convention on the Contract for the International Carriage of goods by road</p>
+
+  <!-- Sections 1–5 (left) + 16–18 (right) -->
+  <section class="form-section">
+    <div class="two-col" style="margin-bottom:8pt;">
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">1.</span> Sender (name, address, country)</h2>
+        <textarea id="senderaddress" rows="4" cols="60" placeholder="Írja be Feladó adatait"></textarea>
       </div>
-      <div class="span6" style="border:1px; border-bottom:0px; border-left:0px; border-style:solid; color:#ED1748; padding:6px; min-height:135px; margin-left:0px">
-          INTERNATIONAL CONSIGNMENT
-<div class="row-fluid">
-          <div class="span6"><h4 class="align-right">CMR no.</h4></div>
-          <div class="span5"><input type="number" class="input-block-level" id="cmrnumber" placeholder="Írja be a  számát" style="border:0px" min="1" max="99999" onkeypress="return isNumberKey(event)"></div>
-		<div class="span10"><p class="small">This carriage is subject 
-notwithstanding any clause to the contrary, to the Convention on the 
-Contract for the International Carriage of goods by road</p></div>
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">16.</span> Carrier (name, address, country)</h2>
+        <textarea id="carrieraddress" rows="3" placeholder="Írja be a Fuvarozó adatait"></textarea>
+        <div class="field-row">
+          <div class="field-grow">
+            <p class="inline-label">Vehicle Reg. no.</p>
+          </div>
+          <div class="field-fixed" style="flex:1;">
+            <input type="text" id="vehiclereg" placeholder="Jármű Rendszáma">
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-<div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span6" style="border:1px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:165px">
-          <b>&nbsp;&nbsp; 2. Consignee (name, address, country)</b>
-	  <textarea class="input-block-level" id="consigneename" style="resize:none; border:0px; margin-left:12px; width:95%" rows="4" placeholder="Írja be a Feladó adatait"></textarea>
-        <div class="row-fluid">
+    <div class="two-col" style="margin-bottom:8pt;">
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">2.</span> Consignee (name, address, country)</h2>
+        <textarea id="consigneename" rows="4" placeholder="Írja be a Feladó adatait"></textarea>
+      </div>
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">17.</span> Successive carriers (name, address, country)</h2>
+        <textarea id="nextcarriers" rows="4" placeholder="További Fuvarozók adatai"></textarea>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:8pt;">
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">3.</span> Place of delivery of the goods (place, country)</h2>
+        <textarea id="deliveryplace" rows="4" placeholder="Írja be a Lerakóhely adatait"></textarea>
+      </div>
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">18.</span> Carriers reservations and observations</h2>
+        <textarea id="carrierobservations" rows="2" placeholder="Írja be a Fuvarozó esetleges fenntartásait, megjegyzéseit"></textarea>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:8pt;">
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">4.</span> Place and date taking over the goods (place, country, date)</h2>
+        <div class="field-row">
+          <div class="field-grow">
+            <textarea id="takingoverplace" rows="1" placeholder="Indulás helye"></textarea>
+          </div>
+          <div class="field-fixed" style="flex:0 0 70pt;">
+            <input type="text" id="datepicker" placeholder="YYYY-MM-DD">
+          </div>
         </div>
       </div>
-      <div class="span6" style="border:3px; border-bottom:1px; border-left:2px; border-style:solid; color:#ED1748; padding:6px; min-height:165px; margin-left:0px"><b>&nbsp;&nbsp; 16. Carrier (name, address, country)</b>
-	  <textarea class="input-block-level" id="carrieraddress" style="resize:none; border:0px; margin-left:12px; width:95%" rows="3" placeholder="Írja be a Fuvarozó adatait"></textarea>
-          <div class="span6">Vehicle Reg. no.</div>
-          <div class="span5"><input type="text" id="vehiclereg" class="input-block-level" placeholder="Jármű Rendszáma
-			  " style="border:0px"></div>
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">5.</span> Documents attached</h2>
+        <textarea id="documents" rows="1" placeholder="Csatolt okmányok"></textarea>
+      </div>
+    </div>
+  </section>
 
+  <!-- Sections 6–12: goods table + ADR row -->
+  <section class="form-section">
+    <table class="goods-table">
+      <thead>
+        <tr>
+          <th><span class="th-num">6.</span> Jelek, és számok</th>
+          <th><span class="th-num">7.</span> Csomag darabszám</th>
+          <th><span class="th-num">8.</span> Csomagolás fajtája</th>
+          <th><span class="th-num">9.</span> Árumegnevezés</th>
+          <th><span class="th-num">10.</span> Vámtarifaszám</th>
+          <th><span class="th-num">11.</span> Bruttó súly [kg]</th>
+          <th><span class="th-num">12.</span> Térfogat [m3]</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input id="6marks1" placeholder="Jelek, és számok" maxlength="16"></td>
+          <td><input type="number" id="7number1" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)"></td>
+          <td><input id="8method1" placeholder="Csomagolás fajtája" maxlength="16"></td>
+          <td><input id="9nature1" placeholder="Árumegnevezés" maxlength="16"></td>
+          <td><input id="10number1" placeholder="Vámtarifaszám"></td>
+          <td><input type="number" id="11kg1" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
+          <td><input type="number" id="12volume1" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
+        </tr>
+        <tr>
+          <td><input id="6marks2" placeholder="Jelek, és számok" maxlength="16"></td>
+          <td><input type="number" id="7number2" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)"></td>
+          <td><input id="8method2" placeholder="Csomagolás fajtája" maxlength="16"></td>
+          <td><input id="9nature2" placeholder="Árumegnevezés" maxlength="16"></td>
+          <td><input id="10number2" placeholder="Vámtarifaszám"></td>
+          <td><input type="number" id="11kg2" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
+          <td><input type="number" id="12volume2" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
+        </tr>
+        <tr>
+          <td><input id="6marks3" placeholder="Jelek, és számok" maxlength="16"></td>
+          <td><input type="number" id="7number3" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)"></td>
+          <td><input id="8method3" placeholder="Csomagolás fajtája" maxlength="16"></td>
+          <td><input id="9nature3" placeholder="Árumegnevezés"></td>
+          <td><input id="10number3" placeholder="Vámtarifaszám"></td>
+          <td><input type="number" id="11kg3" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
+          <td><input type="number" id="12volume3" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
+        </tr>
+        <tr>
+          <td><input id="6marks4" placeholder="Jelek, és számok" maxlength="16"></td>
+          <td><input type="number" id="7number4" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)"></td>
+          <td><input id="8method4" placeholder="Csomagolás fajtája" maxlength="16"></td>
+          <td><input id="9nature4" placeholder="Árumegnevezés"></td>
+          <td><input id="10number4" placeholder="Vámtarifaszám"></td>
+          <td><input type="number" id="11kg4" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
+          <td><input type="number" id="12volume4" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
+        </tr>
+        <tr class="adr-row">
+          <td>
+            <span style="font-weight:600;">Class</span>
+            <input id="6class" placeholder="Osztály" style="margin-top:2pt;">
+          </td>
+          <td>
+            <span style="font-weight:600;">Number</span>
+            <input type="number" id="7number" placeholder="Szám" min="1" max="99999" onkeypress="return isNumberKey(event)" style="margin-top:2pt;">
+          </td>
+          <td>
+            <span style="font-weight:600;">Letter</span>
+            <input id="8letter" placeholder="Csom.csoport" style="margin-top:2pt;">
+          </td>
+          <td colspan="4">
+            <span style="font-weight:600;">(ADR*)</span>
+            <input id="9adr" placeholder="UN szám, ADR szállítási megnevezés" style="margin-top:2pt;">
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Sections 13 + 19 -->
+  <section class="form-section">
+    <div class="two-col" style="margin-bottom:8pt;">
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">13.</span> Sender's instructions</h2>
+        <textarea id="sendersinstructions" rows="3" placeholder="Írja be a feladó utasításai"></textarea>
+      </div>
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">19.</span> Special agreements</h2>
+        <textarea id="specialagreements" rows="3" placeholder="Irja be a külön utasításokat"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sections 14 + 20 -->
+  <section class="form-section">
+    <div class="two-col" style="margin-bottom:8pt;">
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">14.</span> Instruction as to payment for carriage</h2>
+        <textarea id="carriageinstructions" rows="1" placeholder="Írja be a fuvardíj fizetésére vonatkozó utasításokat"></textarea>
+        <div class="field-row">
+          <div class="field-grow">
+            <p class="inline-label">Carriage paid:</p>
+            <input id="carriagepaid" placeholder="Fizetve">
+          </div>
+          <div class="field-grow">
+            <p class="inline-label">Carriage forward:</p>
+            <input id="carriageforward" placeholder="Fizetendő">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">20.</span> To be paid by</h2>
+        <div class="three-col" style="margin-bottom:3pt;">
+          <div><p class="inline-label">Sender:</p><input id="paidby_sender" placeholder="Sender"></div>
+          <div><p class="inline-label">Consignee:</p><input id="paidby_consignee" placeholder="Consignee"></div>
+          <div><p class="inline-label">Currency:</p><input id="currency" placeholder="Pénznem"></div>
+        </div>
+        <div class="three-col" style="margin-bottom:3pt;">
+          <div><p class="inline-label">Carriage charges:</p><input id="carriagecharges" placeholder="Fuvarozási díj"></div>
+          <div><p class="inline-label">Deductions:</p><input id="deductions" placeholder="Kedvezmények"></div>
+          <div><p class="inline-label">Balance:</p><input id="balance" placeholder="Egyenleg"></div>
+        </div>
+        <div class="three-col" style="margin-bottom:3pt;">
+          <div><p class="inline-label">Suppl. charges:</p><input id="supplcharges" placeholder="Egyéb költség"></div>
+          <div><p class="inline-label">Miscellaneous:</p><input id="miscellaneous" placeholder="Toldalékok"></div>
+          <div><p class="inline-label">Insurance:</p><input id="insurance" placeholder="Biztosítás"></div>
+        </div>
+        <div>
+          <p class="inline-label">Total to be paid:</p>
+          <input id="totalpaid" placeholder="Végösszeg">
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-<div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span6" style="border:1px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:135px">
-          <b>&nbsp;&nbsp; 3. Place of delivery of the goods (place, country)</b>
-	  <textarea class="input-block-level" id="deliveryplace" style="resize:none; border:0px; margin-left:12px; width:95%" rows="4" placeholder="Írja be a Lerakóhely adatait"></textarea>
-        <div class="row-fluid">
+  <!-- Sections 21 + 15 -->
+  <section class="form-section">
+    <div class="two-col" style="margin-bottom:8pt;">
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">21.</span> Established in:</h2>
+        <div class="field-row">
+          <div class="field-grow">
+            <input id="establishedin" placeholder="Kiállítva">
+          </div>
+          <div class="field-fixed" style="flex:0 0 80pt;">
+            <input type="text" id="datepicker2" placeholder="YYYY-MM-DD">
+          </div>
         </div>
       </div>
-      <div class="span6" style="border:3px; border-bottom:1px; border-top:0px; border-left:2px; border-style:solid; color:#ED1748; padding:6px; min-height:135px; margin-left:0px"><b>&nbsp;&nbsp; 17. Successive carriers (name, address, country)</b>
-	  <textarea class="input-block-level" id="nextcarriers" style="resize:none; border:0px; margin-left:12px; width:95%" rows="4" placeholder="További Fuvarozók adatai"></textarea>
-
-        </div>
+      <div class="card">
+        <h2 class="card-label"><span class="field-num">15.</span> Cash on delivery</h2>
+        <input id="cashondelivery" placeholder="Átvételkor készpénzben fizetendő">
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- Sections 22–24: signatures -->
+  <section class="form-section">
+    <div class="three-col">
+      <div class="card sig-block">
+        <h3 class="card-label"><span class="field-num">22.</span> Signature and stamp of the sender</h3>
+      </div>
+      <div class="card sig-block">
+        <h3 class="card-label"><span class="field-num">23.</span> Signature and stamp of the carrier</h3>
+      </div>
+      <div class="card sig-block">
+        <h3 class="card-label"><span class="field-num">24.</span> Signature and stamp of the consignee</h3>
+      </div>
+    </div>
+  </section>
+
+</form>
+</main>
+
+<footer class="doc-footer">
+  <p>A program négy példányt fog generálni (feladó, fuvarozó, címzett, plusz 1 példányt). </p>
+  <button class="btn-print" type="button" onclick="usun_pl(this.form); setTimeout( generatePDF, 400 );">Nyomtatás -&gt; PDF fájlba!</button>
+</footer>
 
 <script>
-$(document).ready(
-
-  /* This is the function that will get executed after the DOM is fully loaded */
-  function () { if ($.fn.datepicker) { $( "#datepicker" ).datepicker({
+$(document).ready(function () {
+  if ($.fn.datepicker) {
+    $("#datepicker").datepicker({
       changeMonth: true,
       changeYear: true,
-      dateFormat: "dd/mm/yy"
-    }); } else { $("#datepicker").attr("type", "text").attr("placeholder", "DD/MM/YY"); }
-  }
-);
-</script>
-
-<div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span6" style="border:1px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:80px">
-          <b>&nbsp;&nbsp; 4. Place and date taking over the goods (place, country, date)</b>
-	  <div class="span7"><textarea class="input-block-level" id="takingoverplace" style="resize:none; border:0px; margin-left:12px; width:95%" rows="1" placeholder="Indulás helye"></textarea></div>
-	  <div class="span3"><input type="text" class="input-block-level" id="datepicker" style="resize:none; border:0px; margin-left:12px; width:95%" placeholder="DD/MM/YY"></div>
-        <div class="row-fluid">
-        </div>
-      </div>
-      <div class="span6" style="border:3px; border-bottom:0px; border-left:2px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:80px; margin-left:0px"><b>&nbsp;&nbsp; 18. Carriers reservations and observations</b>
-          <textarea class="input-block-level" id="carrierobservations" style="resize:none; border:0px; margin-left:12px; width:95%;" rows="1" placeholder="Írja be a Fuvarozó esetleges fenntartásait, megjegyzéseit"></textarea>
-        </div>
-      </div>
-    </div>
-  </div>
-
-<div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span6" style="border:1px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:80px">
-          <b>&nbsp;&nbsp; 5. Documents attached</b>
-	  <textarea class="input-block-level" id="documents" style="resize:none; border:0px; margin-left:12px; width:95%" rows="1" placeholder="Csatolt okmányok"></textarea>
-        <div class="row-fluid">
-        </div>
-      </div>
-      <div class="span6" style="border:3px; border-top:0px; border-left:2px; border-style:solid; color:#ED1748; padding:6px; min-height:80px; margin-left:0px">
-        </div>
-      </div>
-    </div>
-  </div>
-
-    <div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-
-      <div class="span2" style="border:1px; border-top:0px; border-right:0px; border-style:solid; color:#ED1748; padding:2px; margin-right:0px; min-height:220px">
-          <b>&nbsp;&nbsp; 6. <font style="font-size:11px"><br>&nbsp;&nbsp;&nbsp; Jelek, és számok</font></b>
-	  <input class="input-block-level" id="6marks1" style="border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Jelek, és számok" maxlength="16">
-      <input class="input-block-level" id="6marks2" style="border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Jelek, és számok" maxlength="16">
-      <input class="input-block-level" id="6marks3" style="border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Jelek, és számok" maxlength="16">
-      <input class="input-block-level" id="6marks4" style="border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Jelek, és számok" maxlength="16">
-      </div>
-
-      <div class="span2" style="width:125px; border:0px; border-bottom:1px; border-style:solid; color:#ED1748; padding:2px; min-height:220px; margin-left:0px"><b>&nbsp;&nbsp; 7. <font style="font-size:11px"><br>&nbsp;&nbsp;&nbsp; Csomag darabszám</font></b>
-            <input type="number" class="input-block-level" id="7number1" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="7number2" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="7number3" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="7number4" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)">
-        </div>
-
-        <div class="span2" style="width:115px; border:0px; border-bottom:1px; border-style:solid; color:#ED1748; padding:2px; min-height:220px; margin-left:0px"><b>&nbsp;&nbsp; 8. <font style="font-size:11px"><br>&nbsp;&nbsp;&nbsp; Csomagolás fajtája</font></b>
-	  <input class="input-block-level" id="8method1" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Csomagolás fajtája" maxlength="16">
-      <input class="input-block-level" id="8method2" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Csomagolás fajtája" maxlength="16">
-      <input class="input-block-level" id="8method3" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Csomagolás fajtája" maxlength="16">
-      <input class="input-block-level" id="8method4" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Csomagolás fajtája" maxlength="16">
-        </div>
-
-        <div class="span2" style="width:165px; border:0px; border-bottom:1px; border-style:solid; color:#ED1748; padding:2px; min-height:220px; margin-left:0px"><b>&nbsp;&nbsp; 9. <font style="font-size:11px"><br>&nbsp;&nbsp;&nbsp; Árumegnevezés</font></b>
-	  <input class="input-block-level" id="9nature1" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Árumegnevezés" maxlength="16">
-      <input class="input-block-level" id="9nature2" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Árumegnevezés" maxlength="16">
-      <input class="input-block-level" id="9nature3" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Árumegnevezés">
-      <input class="input-block-level" id="9nature4" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Árumegnevezés">
-        </div>
-
-        <div class="span2" style="width:120px; border:0px; border-bottom:0px; border-left:1px; border-style:solid; color:#ED1748; padding:2px; min-height:220px; margin-left:0px"><b>&nbsp;&nbsp; 10. <font style="font-size:11px"><br>&nbsp;&nbsp;&nbsp; Vámtarifaszám</font></b>
-	  <input class="input-block-level" id="10number1" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Vámtarifaszám">
-      <input class="input-block-level" id="10number2" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Vámtarifaszám">
-      <input class="input-block-level" id="10number3" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Vámtarifaszám">
-      <input class="input-block-level" id="10number4" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Vámtarifaszám">
-        </div>
-
-        <div class="span2" style="width:129px; border:0px; border-bottom:0px; border-left:1px; border-style:solid; color:#ED1748; padding:2px; min-height:220px; margin-left:0px"><b>&nbsp;&nbsp; 11. <font style="font-size:11px"><br>&nbsp;&nbsp;&nbsp; Bruttó súly [kg]</font></b>
-	       <input type="number" class="input-block-level" id="11kg1" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:80%" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="11kg2" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:80%" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="11kg3" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:80%" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="11kg4" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:80%" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)">
-        </div>
-        <div class="span2" style="width:125px; border:1px; border-bottom:0px; border-top:0px; border-style:solid; color:#ED1748; padding:2px; min-height:220px; margin-left:0px; margin-right:0px"><b>&nbsp;&nbsp; 12. <font style="font-size:11px"><br>&nbsp;&nbsp;&nbsp; Térfogat [m3]</font></b>
-	       <input type="number" class="input-block-level" id="12volume1" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:80%" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="12volume2" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:80%" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="12volume3" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:80%" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)">
-            <input type="number" class="input-block-level" id="12volume4" style="resize:none; border:0px; margin-bottom:10px; margin-left:12px; width:80%" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)">
-        </div>
-      </div>
-    </div>
-  </div>
-
-    <div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-
-      <div class="span2" style="width:100px; border:1px; border-top:0px; border-right:0px; border-style:solid; color:#ED1748; padding:2px; margin-right:0px; min-height:66px">
-          <b><font style="font-size:11px">&nbsp;&nbsp;&nbsp; Class</font></b>
-	  <input class="input-block-level" id="6class" style="border:0px; margin-bottom:10px; margin-left:12px; width:95%" placeholder="Osztály">
-      </div>
-
-      <div class="span2" style="width:70px; border:0px; border-bottom:1px; border-style:solid; color:#ED1748; padding:2px; min-height:69px; margin-left:0px"><b><font style="font-size:11px">&nbsp;&nbsp;&nbsp; Number</font></b>
-            <input type="number" class="input-block-level" id="7number" style="resize:none; border:0px; margin-left:12px; width:95%" placeholder="Szám" min="1" max="99999" onkeypress="return isNumberKey(event)">
-        </div>
-
-        <div class="span2" style="width:90px; border:0px; border-bottom:1px; border-style:solid; color:#ED1748; padding:2px; min-height:66px; margin-left:0px"><b><font style="font-size:11px">&nbsp;&nbsp;&nbsp; Letter</font></b>
-	  <input class="input-block-level" id="8letter" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Csom.csoport">
-        </div>
-
-        <div class="span2" style="width:282px; border:0px; border-bottom:1px; border-style:solid; color:#ED1748; padding:2px; min-height:66px; margin-left:0px"><b><font style="font-size:11px">&nbsp;&nbsp;&nbsp; (ADR*)</font></b>
-	  <input class="input-block-level" id="9adr" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="UN szám, ADR szállítási megnevezés">
-        </div>
-
-        <div class="span2" style="width:119px; border:0px; border-bottom:1px; border-left:1px; border-style:solid; color:#ED1748; padding:2px; min-height:69px; margin-left:0px">
-        </div>
-
-        <div class="span2" style="width:129px; border:0px; border-bottom:1px; border-left:1px; border-style:solid; color:#ED1748; padding:2px; min-height:69px; margin-left:0px">
-        </div>
-
-        <div class="span2" style="width:125px; border:1px; border-bottom:1px; border-top:0px; border-style:solid; color:#ED1748; padding:2px; min-height:69px; margin-left:0px; margin-right:0px">
-        </div>
-      </div>
-    </div>
-  </div>
-
-    <div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span6" style="border:1px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:120px">
-          <b>&nbsp;&nbsp; 13. Sender's instructions</b>
-	  <textarea class="input-block-level" id="sendersinstructions" style="resize:none; border:0px; margin-left:12px; width:90%" rows="3" placeholder="Írja be a feladó utasításai"></textarea>
-        <div class="row-fluid">
-        </div>
-      </div>
-      <div class="span6" style="border:1px; border-top:0px; border-left:0px; border-style:solid; color:#ED1748; padding:6px; min-height:120px; margin-left:0px">
-        <b>&nbsp;&nbsp; 19. Special agreements</b>
-        <textarea class="input-block-level" id="specialagreements" style="resize:none; border:0px; margin-left:12px; width:90%" rows="3" placeholder="Irja be a külön utasításokat"></textarea>
-        </div>
-      </div>
-    </div>
-  </div>
-
-    <div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span6" style="border:1px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:120px">
-          <b>&nbsp;&nbsp; 14. Instruction as to payment for carriage</b>
-	  <textarea class="input-block-level" id="carriageinstructions" style="resize:none; border:0px; margin-left:12px; width:90%" rows="1" placeholder="Írja be a fuvardíj fizetésére vonatkozó utasításokat"></textarea>
-        <div class="row-fluid">
-        <div class="span3" style="width:105px; margin:-4px; border:0px; border-top:0px; border-style:solid; color:#ED1748; padding:6px">
-            Carriage paid:
-            </div>
-            <div class="span3" style="margin-top:-4px; margin-left:3px; border:0px; border-top:0px; border-style:solid; color:#ED1748; padding:6px">
-
-            <input class="input-block-level" id="carriagepaid" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Fizetve">
-            </div>
-            <div class="span3" style="width:125px; margin:-4px; border:0px; border-top:0px; border-style:solid; color:#ED1748; padding:6px">
-            Carriage forward:
-            </div>
-            <div class="span3" style="margin-top:-4px; margin-left:3px; border:0px; border-top:0px; border-style:solid; color:#ED1748; padding:6px">
-
-            <input class="input-block-level" id="carriageforward" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Fizetendő">
-            </div>
-          </div>
-      </div>
-      <div class="span6" style="border:3px;  border-style:solid; color:#ED1748; padding:6px; min-height:120px; margin-left:0px">
-        <b>&nbsp;&nbsp; 20. To be paid by</b>
-        <div class="row-fluid">
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Sender:</font><input class="input-block-level" id="paidby_sender" style="border:0px; margin-left:6px; width:85%" placeholder="Sender"></div>
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Consignee:</font><input class="input-block-level" id="paidby_consignee" style="border:0px; margin-left:6px; width:85%" placeholder="Consignee"></div>
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Currency:</font><input class="input-block-level" id="currency" style="border:0px; margin-left:6px; width:85%" placeholder="Pénznem"></div>
-        </div>
-        <div class="row-fluid">
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Carriage charges:</font><input class="input-block-level" id="carriagecharges" style="border:0px; margin-left:6px; width:85%" placeholder="Fuvarozási díj"></div>
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Deductions:</font><input class="input-block-level" id="deductions" style="border:0px; margin-left:6px; width:85%" placeholder="Kedvezmények"></div>
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Balance:</font><input class="input-block-level" id="balance" style="border:0px; margin-left:6px; width:85%" placeholder="Egyenleg"></div>
-        </div>
-        <div class="row-fluid">
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Suppl. charges:</font><input class="input-block-level" id="supplcharges" style="border:0px; margin-left:6px; width:85%" placeholder="Egyéb költség"></div>
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Miscellaneous:</font><input class="input-block-level" id="miscellaneous" style="border:0px; margin-left:6px; width:85%" placeholder="Toldalékok"></div>
-          <div class="span4" style="border:0px; padding:2px"><font style="font-size:11px">Insurance:</font><input class="input-block-level" id="insurance" style="border:0px; margin-left:6px; width:85%" placeholder="Biztosítás"></div>
-        </div>
-        <div class="row-fluid">
-          <div class="span12" style="border:0px; padding:2px"><font style="font-size:11px">Total to be paid:</font><input class="input-block-level" id="totalpaid" style="border:0px; margin-left:6px; width:92%" placeholder="Végösszeg"></div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-    <div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span6" style="border:1px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:83px">
-          <b>&nbsp;&nbsp; 21. Established in:</b>
-        <div class="row-fluid">
-            <div class="span6" style="margin-top:-4px; margin-left:3px; border:0px; border-top:0px; border-style:solid; color:#ED1748; padding:6px">
-            <input class="input-block-level" id="establishedin" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Kiállítva">
-            </div>
-            <div class="span6" style="margin-top:-4px; margin-left:3px; border:0px; border-top:0px; border-style:solid; color:#ED1748; padding:6px">
-            <input type="text" class="input-block-level" id="datepicker2" style="resize:none; border:0px; margin-left:12px; width:95%" placeholder="YYYY.MM.DD">
-            </div>
-          </div>
-      </div>
-      <div class="span6" style="border:1px; border-top:0px; border-left:0px; border-style:solid; color:#ED1748; padding:6px; min-height:85px; margin-left:0px">
-        <b>&nbsp;&nbsp; 15. Cash on delivery</b>
-        <input class="input-block-level" id="cashondelivery" style="border:0px; margin-bottom:10px; margin-left:12px; width:85%" placeholder="Átvételkor készpénzben fizetendő">
-        </div>
-      </div>
-    </div>
-  </div>
-<script>
-$(document).ready(
-
-  /* This is the function that will get executed after the DOM is fully loaded */
-  function () { if ($.fn.datepicker) { $( "#datepicker2" ).datepicker({
+      dateFormat: "yy-mm-dd"
+    });
+    $("#datepicker2").datepicker({
       changeMonth: true,
       changeYear: true,
-      dateFormat: "yyyy.mm.dd"
-    }); } else { $("#datepicker2").attr("type", "text").attr("placeholder", "YYYY.MM.DD"); }
+      dateFormat: "yy-mm-dd"
+    });
+  } else {
+    $("#datepicker").attr("type", "text").attr("placeholder", "YYYY-MM-DD");
+    $("#datepicker2").attr("type", "text").attr("placeholder", "YYYY-MM-DD");
   }
-);
-</script>
+});
 
- <div class="row-fluid">
-  <div class="span12">
-    <div class="row-fluid">
-      <div class="span4" style="width:306px; border:1px; border-top:0px; border-style:solid; color:#ED1748; padding:6px; min-height:83px">
-          <b>&nbsp;&nbsp; 22. Signature and stamp of the sender</b>
-      </div>
-      <div class="span4" style="width:300px; border:1px; border-top:0px; border-left:0px; border-style:solid; color:#ED1748; padding:6px; min-height:83px; margin-left:0px">
-        <b>&nbsp;&nbsp; 23. Signature and stamp of the carrier</b>
-        </div>
-      <div class="span4" style="width:310px; border:1px; border-top:0px; border-left:0px; border-style:solid; color:#ED1748; padding:6px; min-height:83px; margin-left:0px">
-        <b>&nbsp;&nbsp; 24. Signature and stamp of the consignee</b>
-        </div>
-      </div>
-    </div>
-  </div>
-
-<br><p>A program négy példányt fog generálni (feladó, fuvarozó, címzett, plusz 1 példányt). </p><br>
-
-      <button class="btn btn-large btn-primary" type="button" onclick="usun_pl(this.form); setTimeout( generatePDF, 400 );">Nyomtatás -&gt; PDF fájlba!</button>
-
-      </form>
-    </div>
-
-<script>
 // Input max length for CMR number
-    document.getElementById("cmrnumber").oninput = function () {
-    if (this.value.length > 5)
-        this.value = this.value.slice(0,5);
-}
-// Allow only numbers to the input
-    function isNumberKey(evt) {
-    var charCode = (evt.which) ? evt.which : event.keyCode;
-    if (charCode != 46 && charCode > 31
-    && (charCode < 48 || charCode > 57))
-        return false;
-
-    return true;
-}
-
-    function usun_pl(formularz)
-{
-	for (i = 0; i < formularz.length; i++)
-	{
-		var pole = formularz.elements[i];
-		if (pole.type != "text" && pole.type != "textarea") continue;
-		var str = "";
-		for (j = 0; j < pole.value.length; j++)
-		{
-			switch (pole.value.charAt(j))
-			{
-				case "ą": str += "a"; break;
-				case "ć": str += "c"; break;
-				case "ę": str += "e"; break;
-				case "ł": str += "l"; break;
-				case "ń": str += "n"; break;
-				case "ó": str += "o"; break;
-				case "ś": str += "s"; break;
-				case "ź": str += "z"; break;
-				case "ż": str += "z"; break;
-				case "Ą": str += "a"; break;
-				case "Ć": str += "c"; break;
-				case "Ę": str += "e"; break;
-				case "Ł": str += "l"; break;
-				case "Ń": str += "n"; break;
-				case "Ó": str += "o"; break;
-				case "Ś": str += "s"; break;
-				case "Ź": str += "z"; break;
-				case "Ż": str += "z"; break;
-				default: str += pole.value.charAt(j); break;
-			}
-		}
-		pole.value = str;
-	}
+document.getElementById("cmrnumber").oninput = function () {
+  if (this.value.length > 5)
+    this.value = this.value.slice(0, 5);
 };
 
+// Allow only numbers to the input
+function isNumberKey(evt) {
+  var charCode = (evt.which) ? evt.which : event.keyCode;
+  if (charCode != 46 && charCode > 31
+    && (charCode < 48 || charCode > 57))
+    return false;
+  return true;
+}
+
+function usun_pl(formularz) {
+  for (var i = 0; i < formularz.length; i++) {
+    var pole = formularz.elements[i];
+    if (pole.type != "text" && pole.type != "textarea") continue;
+    var str = "";
+    for (var j = 0; j < pole.value.length; j++) {
+      switch (pole.value.charAt(j)) {
+        case "ą": str += "a"; break;
+        case "ć": str += "c"; break;
+        case "ę": str += "e"; break;
+        case "ł": str += "l"; break;
+        case "ń": str += "n"; break;
+        case "ó": str += "o"; break;
+        case "ś": str += "s"; break;
+        case "ź": str += "z"; break;
+        case "ż": str += "z"; break;
+        case "Ą": str += "a"; break;
+        case "Ć": str += "c"; break;
+        case "Ę": str += "e"; break;
+        case "Ł": str += "l"; break;
+        case "Ń": str += "n"; break;
+        case "Ó": str += "o"; break;
+        case "Ś": str += "s"; break;
+        case "Ź": str += "z"; break;
+        case "Ż": str += "z"; break;
+        default: str += pole.value.charAt(j); break;
+      }
+    }
+    pole.value = str;
+  }
+}
 </script>
-
-<br><br>
-
-    </section>
 
 </body>
 </html>
