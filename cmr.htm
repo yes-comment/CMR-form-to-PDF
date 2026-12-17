@@ -2,561 +2,949 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CMR Form">
-<meta name="keywords" content="CMR, Form, PDF">
-<title>CMR Form</title>
-
-<script type="text/javascript" src="cmr_files/jquery-1.12.4.min.js"></script>
-<script type="text/javascript" src="cmr_files/jquery-migrate-1.2.1.min.js"></script>
-<script type="text/javascript" src="cmr_files/jspdf.debug.js"></script>
-<script type="text/javascript" src="cmr_files/basic.js"></script>
-
+<meta name="description" content="CMR International Consignment Note Form">
+<title>CMR — International Consignment Note</title>
+<script src="cmr_files/jspdf.debug.js"></script>
+<script src="cmr_files/basic.js"></script>
 <style>
-  @page {
-    size: A4;
-    margin: 18mm 16mm;
+  /* ── Design tokens ─────────────────────────────────── */
+  :root {
+    --accent: #ED1748;
+    --accent-dark: #c41238;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --border: #dddddd;
+    --border-light: #e8e8ec;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --radius-sm: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    --font: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 
-  * {
-    box-sizing: border-box;
-  }
+  /* ── Reset & base ────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; }
 
   body {
     margin: 0;
     padding: 0;
-    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.4;
-    color: #1a1a1a;
-    background: #ffffff;
-    max-width: 178mm;
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
   }
 
-  .accent {
-    color: #0d4f6e;
+  /* ── Page layout ────────────────────────────────────── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
   }
 
   /* ── Header ─────────────────────────────────────────── */
   .doc-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
-    border-bottom: 2.5pt solid #0d4f6e;
-    padding-bottom: 6pt;
-    margin-bottom: 10pt;
-    break-inside: avoid;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
   }
 
-  .doc-header .doc-title {
-    text-align: right;
-    font-size: 13pt;
-    font-weight: 700;
-    color: #0d4f6e;
-    text-transform: uppercase;
-    letter-spacing: 0.5pt;
-  }
-
-  .doc-header .doc-title .cmr-no-row {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4pt;
-    margin-top: 3pt;
-  }
-
-  .doc-header .doc-title .cmr-no-row label {
-    font-size: 10pt;
-    font-weight: 600;
-  }
-
-  /* ── Sections / Cards ───────────────────────────────── */
-  .form-section {
-    break-inside: avoid;
-    margin-bottom: 8pt;
-  }
-
-  .card {
-    border: 0.8pt solid #c5d3dc;
-    border-radius: 3pt;
-    padding: 6pt 8pt;
-    break-inside: avoid;
-  }
-
-  .card-label {
-    font-size: 11pt;
-    font-weight: 700;
-    color: #0d4f6e;
-    margin: 0 0 4pt 0;
-    padding-bottom: 3pt;
-    border-bottom: 0.6pt solid #dce6ec;
-  }
-
-  .card-label .field-num {
-    display: inline-block;
-    min-width: 14pt;
-  }
-
-  .two-col {
-    display: flex;
-    gap: 8pt;
-  }
-
-  .two-col > * {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .three-col {
-    display: flex;
-    gap: 8pt;
-  }
-
-  .three-col > * {
-    flex: 1;
-    min-width: 0;
-  }
-
-  /* ── Form controls ──────────────────────────────────── */
-  input[type="text"],
-  input[type="number"],
-  textarea {
-    width: 100%;
-    font-family: inherit;
-    font-size: 10pt;
-    color: #1a1a1a;
-    border: 0.6pt solid #b0bec5;
-    border-radius: 2pt;
-    padding: 3pt 5pt;
-    background: #fafcfd;
+  .copy-label {
     margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
   }
 
-  textarea {
-    resize: none;
+  .copy-label .copy-num { font-size: 36px; margin-right: 4px; }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .lang-select {
+    font-family: var(--font);
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card-bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .lang-select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+  /* ── Main card ──────────────────────────────────────── */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 24px;
+  }
+
+  /* ── Grid layouts ───────────────────────────────────── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 11fr 9fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* ── Form cells ─────────────────────────────────────── */
+  .cell {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .cell-label {
     display: block;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    line-height: 1.3;
   }
 
-  input:focus,
-  textarea:focus {
-    outline: none;
-    border-color: #0d4f6e;
+  .cell-label .field-num { margin-right: 2px; }
+
+  /* ── Inputs ─────────────────────────────────────────── */
+  .cell input,
+  .cell textarea,
+  .cmr-box input {
+    width: 100%;
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    background: #fafbfc;
+    transition: border-color 0.15s, outline 0.15s;
+  }
+
+  .cell textarea { resize: vertical; display: block; }
+
+  .cell input:focus,
+  .cell textarea:focus,
+  .cmr-box input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+    border-color: var(--accent);
     background: #ffffff;
   }
 
   .field-row {
     display: flex;
-    gap: 6pt;
+    gap: 8px;
     align-items: flex-end;
-    margin-top: 3pt;
+    flex-wrap: wrap;
   }
 
-  .field-row .field-grow {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .field-row .field-fixed {
-    flex: 0 0 auto;
-  }
+  .field-row .field-grow { flex: 1; min-width: 120px; }
+  .field-row .field-date { flex: 0 0 150px; }
 
   .inline-label {
-    font-size: 10pt;
+    display: block;
     font-weight: 600;
-    color: #37474f;
-    margin: 0 0 2pt 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
   }
 
-  .small-note {
-    font-size: 10pt;
-    color: #546e7a;
-    margin: 3pt 0 0 0;
-    line-height: 1.3;
+  /* ── CMR box (top-right) ────────────────────────────── */
+  .cmr-box { display: flex; flex-direction: column; }
+
+  .cmr-box-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
   }
 
-  /* ── Goods table (sections 6–12 + ADR) ──────────────── */
+  .cmr-no-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .cmr-no-row label { font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .cmr-no-row input { max-width: 120px; }
+
+  .convention-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* ── Goods table ────────────────────────────────────── */
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+  }
+
   .goods-table {
     width: 100%;
+    min-width: 720px;
     border-collapse: collapse;
-    break-inside: avoid;
-    margin-bottom: 8pt;
+    table-layout: fixed;
   }
 
   .goods-table th {
-    background: #0d4f6e;
-    color: #ffffff;
-    font-size: 10pt;
-    font-weight: 600;
+    background: #fdf0f2;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
     text-align: left;
-    padding: 4pt 5pt;
-    border: 0.6pt solid #0d4f6e;
+    padding: 8px 6px;
+    border-bottom: 2px solid var(--accent);
     vertical-align: bottom;
+    line-height: 1.3;
   }
 
-  .goods-table th .th-num {
-    font-size: 11pt;
-    font-weight: 700;
-    display: block;
-  }
+  .goods-table th .th-num { font-size: 14px; margin-right: 2px; }
 
   .goods-table td {
-    padding: 3pt 4pt;
-    border: 0.6pt solid #c5d3dc;
+    padding: 6px;
+    border-bottom: 1px solid var(--border-light);
     vertical-align: top;
   }
 
-  .goods-table tbody tr:nth-child(even) td {
-    background: #f4f8fa;
-  }
+  .goods-table tbody tr:nth-child(even) td { background: #fafbfc; }
 
   .goods-table input {
-    margin: 1pt 0;
+    width: 100%;
+    font-family: var(--font);
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: #ffffff;
+  }
+
+  .goods-table input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+    border-color: var(--accent);
   }
 
   .adr-row td {
-    background: #eaf1f5;
-    font-size: 10pt;
+    background: #fdf0f2;
+    padding: 8px 6px;
+  }
+
+  .adr-row .adr-label {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  /* ── Section 20 inner grid ──────────────────────────── */
+  .s20-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .s20-grid .s20-field label {
+    display: block;
+    font-size: 11px;
     font-weight: 600;
-    color: #0d4f6e;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .s20-full { grid-column: 1 / -1; }
+  .s20-full label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
   }
 
   /* ── Signature blocks ───────────────────────────────── */
-  .sig-block {
-    min-height: 50pt;
-  }
+  .sig-block { min-height: 90px; }
 
-  /* ── Footer ─────────────────────────────────────────── */
+  /* ── Footer & button ────────────────────────────────── */
   .doc-footer {
-    margin-top: 10pt;
-    padding-top: 6pt;
-    border-top: 0.8pt solid #c5d3dc;
-    break-inside: avoid;
+    margin-top: 16px;
+    text-align: center;
   }
 
   .doc-footer p {
-    font-size: 10pt;
-    color: #37474f;
-    margin: 0 0 6pt 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 12px 0;
   }
 
-  .btn-print {
-    display: inline-block;
-    font-family: inherit;
-    font-size: 11pt;
-    font-weight: 600;
+  .btn-generate {
+    width: 100%;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 700;
     color: #ffffff;
-    background: #0d4f6e;
+    background: var(--accent);
     border: none;
-    border-radius: 3pt;
-    padding: 6pt 16pt;
+    border-radius: var(--radius-lg);
+    padding: 14px 24px;
     cursor: pointer;
+    transition: background 0.15s;
   }
 
-  @media print {
-    body {
-      max-width: none;
-    }
-    .btn-print {
-      display: none;
-    }
+  .btn-generate:hover { background: var(--accent-dark); }
+  .btn-generate:focus { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+  .btn-generate:active { background: #a80f30; }
+
+  /* ── Responsive ───────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .page { padding: 12px 8px 32px; }
+    .card { padding: 16px 12px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .s20-grid { grid-template-columns: 1fr 1fr; }
+    .copy-label { font-size: 22px; }
+    .copy-label .copy-num { font-size: 28px; }
+    .doc-header { flex-direction: column; align-items: stretch; }
+    .header-right { align-items: flex-start; }
+    .field-row .field-date { flex: 1 1 100%; }
+  }
+
+  @media (max-width: 400px) {
+    .s20-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
-
 <body>
+<div class="page">
 
-<header class="doc-header">
-  <div>
-    <h1 style="margin:0; font-size:20pt; font-weight:700; color:#0d4f6e; line-height:1.1;"><span class="copy-num">1</span> Copy for sender</h1>
-  </div>
-  <div class="doc-title">
-    INTERNATIONAL CONSIGNMENT
-    <div class="cmr-no-row">
-      <label for="cmrnumber">CMR no.</label>
-      <input type="number" id="cmrnumber" placeholder="Írja be a  számát" min="1" max="99999" onkeypress="return isNumberKey(event)" style="width:60pt;">
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="doc-header">
+    <h1 class="copy-label"><span class="copy-num">1</span><span data-i18n="copyLabel">Copy for sender</span></h1>
+    <div class="header-right">
+      <label for="lang-select" class="inline-label" data-i18n="langLabel">Language</label>
+      <select id="lang-select" class="lang-select">
+        <option value="en" selected>English</option>
+        <option value="de">Deutsch</option>
+        <option value="hu">Magyar</option>
+      </select>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
-<form charset="windows-1252" onsubmit="return false;">
+  <!-- ══════════ MAIN CARD ══════════ -->
+  <main class="card">
+    <form id="cmr-form" onsubmit="return false;">
 
-  <p class="small-note" style="margin-bottom:8pt;">This carriage is subject notwithstanding any clause to the contrary, to the Convention on the Contract for the International Carriage of goods by road</p>
-
-  <!-- Sections 1–5 (left) + 16–18 (right) -->
-  <section class="form-section">
-    <div class="two-col" style="margin-bottom:8pt;">
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">1.</span> Sender (name, address, country)</h2>
-        <textarea id="senderaddress" rows="4" cols="60" placeholder="Írja be Feladó adatait"></textarea>
-      </div>
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">16.</span> Carrier (name, address, country)</h2>
-        <textarea id="carrieraddress" rows="3" placeholder="Írja be a Fuvarozó adatait"></textarea>
-        <div class="field-row">
-          <div class="field-grow">
-            <p class="inline-label">Vehicle Reg. no.</p>
+      <!-- Row: Section 1 (Sender) + CMR box -->
+      <div class="grid-2">
+        <div class="cell">
+          <label class="cell-label" for="senderaddress"><span class="field-num">1.</span><span data-i18n="f1">Sender (name, address, country)</span></label>
+          <textarea id="senderaddress" rows="4" data-i18n-ph="f1Ph" placeholder="Enter sender name, address, country"></textarea>
+        </div>
+        <div class="cell cmr-box">
+          <div class="cmr-box-title" data-i18n="docTitle">INTERNATIONAL CONSIGNMENT</div>
+          <div class="cmr-no-row">
+            <label for="cmrnumber" data-i18n="cmrNo">CMR no.</label>
+            <input type="number" id="cmrnumber" min="1" max="99999" data-i18n-ph="cmrNoPh" placeholder="Enter number">
           </div>
-          <div class="field-fixed" style="flex:1;">
-            <input type="text" id="vehiclereg" placeholder="Jármű Rendszáma">
-          </div>
+          <p class="convention-text" data-i18n="conventionText">This carriage is subject notwithstanding any clause to the contrary, to the Convention on the Contract for the International Carriage of goods by road</p>
         </div>
       </div>
-    </div>
 
-    <div class="two-col" style="margin-bottom:8pt;">
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">2.</span> Consignee (name, address, country)</h2>
-        <textarea id="consigneename" rows="4" placeholder="Írja be a Feladó adatait"></textarea>
-      </div>
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">17.</span> Successive carriers (name, address, country)</h2>
-        <textarea id="nextcarriers" rows="4" placeholder="További Fuvarozók adatai"></textarea>
-      </div>
-    </div>
-
-    <div class="two-col" style="margin-bottom:8pt;">
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">3.</span> Place of delivery of the goods (place, country)</h2>
-        <textarea id="deliveryplace" rows="4" placeholder="Írja be a Lerakóhely adatait"></textarea>
-      </div>
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">18.</span> Carriers reservations and observations</h2>
-        <textarea id="carrierobservations" rows="2" placeholder="Írja be a Fuvarozó esetleges fenntartásait, megjegyzéseit"></textarea>
-      </div>
-    </div>
-
-    <div class="two-col" style="margin-bottom:8pt;">
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">4.</span> Place and date taking over the goods (place, country, date)</h2>
-        <div class="field-row">
-          <div class="field-grow">
-            <textarea id="takingoverplace" rows="1" placeholder="Indulás helye"></textarea>
-          </div>
-          <div class="field-fixed" style="flex:0 0 70pt;">
-            <input type="text" id="datepicker" placeholder="YYYY-MM-DD">
+      <!-- Row: Section 2 (Consignee) + Section 16 (Carrier) -->
+      <div class="grid-2">
+        <div class="cell">
+          <label class="cell-label" for="consigneename"><span class="field-num">2.</span><span data-i18n="f2">Consignee (name, address, country)</span></label>
+          <textarea id="consigneename" rows="4" data-i18n-ph="f2Ph" placeholder="Enter consignee name, address, country"></textarea>
+        </div>
+        <div class="cell">
+          <label class="cell-label" for="carrieraddress"><span class="field-num">16.</span><span data-i18n="f16">Carrier (name, address, country)</span></label>
+          <textarea id="carrieraddress" rows="3" data-i18n-ph="f16Ph" placeholder="Enter carrier name, address, country"></textarea>
+          <div class="field-row" style="margin-top:8px;">
+            <div class="field-grow">
+              <span class="inline-label" data-i18n="vehicleReg">Vehicle Reg. no.</span>
+            </div>
+            <div class="field-grow">
+              <input type="text" id="vehiclereg" data-i18n-ph="vehicleRegPh" placeholder="Vehicle registration number">
+            </div>
           </div>
         </div>
       </div>
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">5.</span> Documents attached</h2>
-        <textarea id="documents" rows="1" placeholder="Csatolt okmányok"></textarea>
-      </div>
-    </div>
-  </section>
 
-  <!-- Sections 6–12: goods table + ADR row -->
-  <section class="form-section">
-    <table class="goods-table">
-      <thead>
-        <tr>
-          <th><span class="th-num">6.</span> Jelek, és számok</th>
-          <th><span class="th-num">7.</span> Csomag darabszám</th>
-          <th><span class="th-num">8.</span> Csomagolás fajtája</th>
-          <th><span class="th-num">9.</span> Árumegnevezés</th>
-          <th><span class="th-num">10.</span> Vámtarifaszám</th>
-          <th><span class="th-num">11.</span> Bruttó súly [kg]</th>
-          <th><span class="th-num">12.</span> Térfogat [m3]</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><input id="6marks1" placeholder="Jelek, és számok" maxlength="16"></td>
-          <td><input type="number" id="7number1" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)"></td>
-          <td><input id="8method1" placeholder="Csomagolás fajtája" maxlength="16"></td>
-          <td><input id="9nature1" placeholder="Árumegnevezés" maxlength="16"></td>
-          <td><input id="10number1" placeholder="Vámtarifaszám"></td>
-          <td><input type="number" id="11kg1" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
-          <td><input type="number" id="12volume1" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
-        </tr>
-        <tr>
-          <td><input id="6marks2" placeholder="Jelek, és számok" maxlength="16"></td>
-          <td><input type="number" id="7number2" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)"></td>
-          <td><input id="8method2" placeholder="Csomagolás fajtája" maxlength="16"></td>
-          <td><input id="9nature2" placeholder="Árumegnevezés" maxlength="16"></td>
-          <td><input id="10number2" placeholder="Vámtarifaszám"></td>
-          <td><input type="number" id="11kg2" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
-          <td><input type="number" id="12volume2" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
-        </tr>
-        <tr>
-          <td><input id="6marks3" placeholder="Jelek, és számok" maxlength="16"></td>
-          <td><input type="number" id="7number3" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)"></td>
-          <td><input id="8method3" placeholder="Csomagolás fajtája" maxlength="16"></td>
-          <td><input id="9nature3" placeholder="Árumegnevezés"></td>
-          <td><input id="10number3" placeholder="Vámtarifaszám"></td>
-          <td><input type="number" id="11kg3" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
-          <td><input type="number" id="12volume3" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
-        </tr>
-        <tr>
-          <td><input id="6marks4" placeholder="Jelek, és számok" maxlength="16"></td>
-          <td><input type="number" id="7number4" placeholder="Csomag darabszám" min="1" max="99999" onkeypress="return isNumberKey(event)"></td>
-          <td><input id="8method4" placeholder="Csomagolás fajtája" maxlength="16"></td>
-          <td><input id="9nature4" placeholder="Árumegnevezés"></td>
-          <td><input id="10number4" placeholder="Vámtarifaszám"></td>
-          <td><input type="number" id="11kg4" placeholder="Bruttó súly [kg]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
-          <td><input type="number" id="12volume4" placeholder="Térfogat [m3]" min="1" max="28000" onkeypress="return isNumberKey(event)"></td>
-        </tr>
-        <tr class="adr-row">
-          <td>
-            <span style="font-weight:600;">Class</span>
-            <input id="6class" placeholder="Osztály" style="margin-top:2pt;">
-          </td>
-          <td>
-            <span style="font-weight:600;">Number</span>
-            <input type="number" id="7number" placeholder="Szám" min="1" max="99999" onkeypress="return isNumberKey(event)" style="margin-top:2pt;">
-          </td>
-          <td>
-            <span style="font-weight:600;">Letter</span>
-            <input id="8letter" placeholder="Csom.csoport" style="margin-top:2pt;">
-          </td>
-          <td colspan="4">
-            <span style="font-weight:600;">(ADR*)</span>
-            <input id="9adr" placeholder="UN szám, ADR szállítási megnevezés" style="margin-top:2pt;">
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- Sections 13 + 19 -->
-  <section class="form-section">
-    <div class="two-col" style="margin-bottom:8pt;">
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">13.</span> Sender's instructions</h2>
-        <textarea id="sendersinstructions" rows="3" placeholder="Írja be a feladó utasításai"></textarea>
+      <!-- Row: Section 3 (Delivery) + Section 17 (Successive carriers) -->
+      <div class="grid-2">
+        <div class="cell">
+          <label class="cell-label" for="deliveryplace"><span class="field-num">3.</span><span data-i18n="f3">Place of delivery of the goods (place, country)</span></label>
+          <textarea id="deliveryplace" rows="3" data-i18n-ph="f3Ph" placeholder="Enter delivery place and country"></textarea>
+        </div>
+        <div class="cell">
+          <label class="cell-label" for="nextcarriers"><span class="field-num">17.</span><span data-i18n="f17">Successive carriers (name, address, country)</span></label>
+          <textarea id="nextcarriers" rows="3" data-i18n-ph="f17Ph" placeholder="Enter successive carriers"></textarea>
+        </div>
       </div>
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">19.</span> Special agreements</h2>
-        <textarea id="specialagreements" rows="3" placeholder="Irja be a külön utasításokat"></textarea>
-      </div>
-    </div>
-  </section>
 
-  <!-- Sections 14 + 20 -->
-  <section class="form-section">
-    <div class="two-col" style="margin-bottom:8pt;">
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">14.</span> Instruction as to payment for carriage</h2>
-        <textarea id="carriageinstructions" rows="1" placeholder="Írja be a fuvardíj fizetésére vonatkozó utasításokat"></textarea>
-        <div class="field-row">
-          <div class="field-grow">
-            <p class="inline-label">Carriage paid:</p>
-            <input id="carriagepaid" placeholder="Fizetve">
-          </div>
-          <div class="field-grow">
-            <p class="inline-label">Carriage forward:</p>
-            <input id="carriageforward" placeholder="Fizetendő">
+      <!-- Row: Section 4 (Place + date) + Section 18 (Reservations) -->
+      <div class="grid-2">
+        <div class="cell">
+          <label class="cell-label"><span class="field-num">4.</span><span data-i18n="f4">Place and date taking over the goods (place, country, date)</span></label>
+          <div class="field-row">
+            <div class="field-grow">
+              <textarea id="takingoverplace" rows="1" data-i18n-ph="f4PlacePh" placeholder="Place of loading"></textarea>
+            </div>
+            <div class="field-date">
+              <input type="date" id="datepicker">
+            </div>
           </div>
         </div>
-      </div>
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">20.</span> To be paid by</h2>
-        <div class="three-col" style="margin-bottom:3pt;">
-          <div><p class="inline-label">Sender:</p><input id="paidby_sender" placeholder="Sender"></div>
-          <div><p class="inline-label">Consignee:</p><input id="paidby_consignee" placeholder="Consignee"></div>
-          <div><p class="inline-label">Currency:</p><input id="currency" placeholder="Pénznem"></div>
-        </div>
-        <div class="three-col" style="margin-bottom:3pt;">
-          <div><p class="inline-label">Carriage charges:</p><input id="carriagecharges" placeholder="Fuvarozási díj"></div>
-          <div><p class="inline-label">Deductions:</p><input id="deductions" placeholder="Kedvezmények"></div>
-          <div><p class="inline-label">Balance:</p><input id="balance" placeholder="Egyenleg"></div>
-        </div>
-        <div class="three-col" style="margin-bottom:3pt;">
-          <div><p class="inline-label">Suppl. charges:</p><input id="supplcharges" placeholder="Egyéb költség"></div>
-          <div><p class="inline-label">Miscellaneous:</p><input id="miscellaneous" placeholder="Toldalékok"></div>
-          <div><p class="inline-label">Insurance:</p><input id="insurance" placeholder="Biztosítás"></div>
-        </div>
-        <div>
-          <p class="inline-label">Total to be paid:</p>
-          <input id="totalpaid" placeholder="Végösszeg">
+        <div class="cell">
+          <label class="cell-label" for="carrierobservations"><span class="field-num">18.</span><span data-i18n="f18">Carrier's reservations and observations</span></label>
+          <textarea id="carrierobservations" rows="2" data-i18n-ph="f18Ph" placeholder="Enter carrier's reservations and observations"></textarea>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Sections 21 + 15 -->
-  <section class="form-section">
-    <div class="two-col" style="margin-bottom:8pt;">
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">21.</span> Established in:</h2>
-        <div class="field-row">
-          <div class="field-grow">
-            <input id="establishedin" placeholder="Kiállítva">
+      <!-- Row: Section 5 (Documents) + empty -->
+      <div class="grid-2">
+        <div class="cell">
+          <label class="cell-label" for="documents"><span class="field-num">5.</span><span data-i18n="f5">Documents attached</span></label>
+          <textarea id="documents" rows="1" data-i18n-ph="f5Ph" placeholder="List attached documents"></textarea>
+        </div>
+        <div class="cell"></div>
+      </div>
+
+      <!-- ══════════ GOODS TABLE (Sections 6–12 + ADR) ══════════ -->
+      <div class="table-wrap">
+        <table class="goods-table">
+          <thead>
+            <tr>
+              <th><span class="th-num">6.</span><span data-i18n="f6">Marks and Nos</span></th>
+              <th><span class="th-num">7.</span><span data-i18n="f7">Number of packages</span></th>
+              <th><span class="th-num">8.</span><span data-i18n="f8">Method of packing</span></th>
+              <th><span class="th-num">9.</span><span data-i18n="f9">Nature of the goods</span></th>
+              <th><span class="th-num">10.</span><span data-i18n="f10">Statistical number</span></th>
+              <th><span class="th-num">11.</span><span data-i18n="f11">Gross weight (kg)</span></th>
+              <th><span class="th-num">12.</span><span data-i18n="f12">Volume (m³)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input id="6marks1" maxlength="16" data-i18n-ph="f6Ph" placeholder="Marks and numbers"></td>
+              <td><input type="number" id="7number1" min="1" max="99999" data-i18n-ph="f7Ph" placeholder="No. of packages"></td>
+              <td><input id="8method1" maxlength="16" data-i18n-ph="f8Ph" placeholder="Packing method"></td>
+              <td><input id="9nature1" maxlength="16" data-i18n-ph="f9Ph" placeholder="Description of goods"></td>
+              <td><input id="10number1" data-i18n-ph="f10Ph" placeholder="Statistical number"></td>
+              <td><input type="number" id="11kg1" min="1" max="28000" data-i18n-ph="f11Ph" placeholder="Gross weight (kg)"></td>
+              <td><input type="number" id="12volume1" min="0.001" max="28000" step="0.001" data-i18n-ph="f12Ph" placeholder="Volume (m³)"></td>
+            </tr>
+            <tr>
+              <td><input id="6marks2" maxlength="16" data-i18n-ph="f6Ph" placeholder="Marks and numbers"></td>
+              <td><input type="number" id="7number2" min="1" max="99999" data-i18n-ph="f7Ph" placeholder="No. of packages"></td>
+              <td><input id="8method2" maxlength="16" data-i18n-ph="f8Ph" placeholder="Packing method"></td>
+              <td><input id="9nature2" maxlength="16" data-i18n-ph="f9Ph" placeholder="Description of goods"></td>
+              <td><input id="10number2" data-i18n-ph="f10Ph" placeholder="Statistical number"></td>
+              <td><input type="number" id="11kg2" min="1" max="28000" data-i18n-ph="f11Ph" placeholder="Gross weight (kg)"></td>
+              <td><input type="number" id="12volume2" min="0.001" max="28000" step="0.001" data-i18n-ph="f12Ph" placeholder="Volume (m³)"></td>
+            </tr>
+            <tr>
+              <td><input id="6marks3" maxlength="16" data-i18n-ph="f6Ph" placeholder="Marks and numbers"></td>
+              <td><input type="number" id="7number3" min="1" max="99999" data-i18n-ph="f7Ph" placeholder="No. of packages"></td>
+              <td><input id="8method3" maxlength="16" data-i18n-ph="f8Ph" placeholder="Packing method"></td>
+              <td><input id="9nature3" data-i18n-ph="f9Ph" placeholder="Description of goods"></td>
+              <td><input id="10number3" data-i18n-ph="f10Ph" placeholder="Statistical number"></td>
+              <td><input type="number" id="11kg3" min="1" max="28000" data-i18n-ph="f11Ph" placeholder="Gross weight (kg)"></td>
+              <td><input type="number" id="12volume3" min="0.001" max="28000" step="0.001" data-i18n-ph="f12Ph" placeholder="Volume (m³)"></td>
+            </tr>
+            <tr>
+              <td><input id="6marks4" maxlength="16" data-i18n-ph="f6Ph" placeholder="Marks and numbers"></td>
+              <td><input type="number" id="7number4" min="1" max="99999" data-i18n-ph="f7Ph" placeholder="No. of packages"></td>
+              <td><input id="8method4" maxlength="16" data-i18n-ph="f8Ph" placeholder="Packing method"></td>
+              <td><input id="9nature4" data-i18n-ph="f9Ph" placeholder="Description of goods"></td>
+              <td><input id="10number4" data-i18n-ph="f10Ph" placeholder="Statistical number"></td>
+              <td><input type="number" id="11kg4" min="1" max="28000" data-i18n-ph="f11Ph" placeholder="Gross weight (kg)"></td>
+              <td><input type="number" id="12volume4" min="0.001" max="28000" step="0.001" data-i18n-ph="f12Ph" placeholder="Volume (m³)"></td>
+            </tr>
+            <!-- ADR row -->
+            <tr class="adr-row">
+              <td>
+                <span class="adr-label" data-i18n="classLabel">Class</span>
+                <input id="6class" data-i18n-ph="classPh" placeholder="Class">
+              </td>
+              <td>
+                <span class="adr-label" data-i18n="numberLabel">Number</span>
+                <input type="number" id="7number" min="1" max="99999" data-i18n-ph="numberPh" placeholder="Number">
+              </td>
+              <td>
+                <span class="adr-label" data-i18n="letterLabel">Letter</span>
+                <input id="8letter" data-i18n-ph="letterPh" placeholder="Letter">
+              </td>
+              <td colspan="4">
+                <span class="adr-label" data-i18n="adrLabel">(ADR*)</span>
+                <input id="9adr" data-i18n-ph="adrPh" placeholder="UN number, ADR shipping name">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Row: Section 13 + Section 19 -->
+      <div class="grid-2">
+        <div class="cell">
+          <label class="cell-label" for="sendersinstructions"><span class="field-num">13.</span><span data-i18n="f13">Sender's instructions</span></label>
+          <textarea id="sendersinstructions" rows="3" data-i18n-ph="f13Ph" placeholder="Enter sender's instructions"></textarea>
+        </div>
+        <div class="cell">
+          <label class="cell-label" for="specialagreements"><span class="field-num">19.</span><span data-i18n="f19">Special agreements</span></label>
+          <textarea id="specialagreements" rows="3" data-i18n-ph="f19Ph" placeholder="Enter special agreements"></textarea>
+        </div>
+      </div>
+
+      <!-- Row: Section 14 + Section 20 -->
+      <div class="grid-2">
+        <div class="cell">
+          <label class="cell-label" for="carriageinstructions"><span class="field-num">14.</span><span data-i18n="f14">Instruction as to payment for carriage</span></label>
+          <textarea id="carriageinstructions" rows="1" data-i18n-ph="f14Ph" placeholder="Enter payment instructions for carriage"></textarea>
+          <div class="field-row" style="margin-top:8px;">
+            <div class="field-grow">
+              <span class="inline-label" data-i18n="carriagePaid">Carriage paid:</span>
+              <input id="carriagepaid" data-i18n-ph="carriagePaidPh" placeholder="Paid">
+            </div>
+            <div class="field-grow">
+              <span class="inline-label" data-i18n="carriageForward">Carriage forward:</span>
+              <input id="carriageforward" data-i18n-ph="carriageForwardPh" placeholder="To be paid">
+            </div>
           </div>
-          <div class="field-fixed" style="flex:0 0 80pt;">
-            <input type="text" id="datepicker2" placeholder="YYYY-MM-DD">
+        </div>
+        <div class="cell">
+          <span class="cell-label"><span class="field-num">20.</span><span data-i18n="f20">To be paid by</span></span>
+          <div class="s20-grid">
+            <div class="s20-field">
+              <label data-i18n="paidBySender">Sender</label>
+              <input id="paidby_sender" data-i18n-ph="paidBySenderPh" placeholder="Sender">
+            </div>
+            <div class="s20-field">
+              <label data-i18n="paidByConsignee">Consignee</label>
+              <input id="paidby_consignee" data-i18n-ph="paidByConsigneePh" placeholder="Consignee">
+            </div>
+            <div class="s20-field">
+              <label data-i18n="currencyLabel">Currency</label>
+              <input id="currency" data-i18n-ph="currencyPh" placeholder="Currency">
+            </div>
+            <div class="s20-field">
+              <label data-i18n="carriageCharges">Carriage charges</label>
+              <input id="carriagecharges" data-i18n-ph="carriageChargesPh" placeholder="Carriage charges">
+            </div>
+            <div class="s20-field">
+              <label data-i18n="deductionsLabel">Deductions</label>
+              <input id="deductions" data-i18n-ph="deductionsPh" placeholder="Deductions">
+            </div>
+            <div class="s20-field">
+              <label data-i18n="balanceLabel">Balance</label>
+              <input id="balance" data-i18n-ph="balancePh" placeholder="Balance">
+            </div>
+            <div class="s20-field">
+              <label data-i18n="supplCharges">Suppl. charges</label>
+              <input id="supplcharges" data-i18n-ph="supplChargesPh" placeholder="Supplemental charges">
+            </div>
+            <div class="s20-field">
+              <label data-i18n="miscellaneousLabel">Miscellaneous</label>
+              <input id="miscellaneous" data-i18n-ph="miscellaneousPh" placeholder="Miscellaneous">
+            </div>
+            <div class="s20-field">
+              <label data-i18n="insuranceLabel">Insurance</label>
+              <input id="insurance" data-i18n-ph="insurancePh" placeholder="Insurance">
+            </div>
+            <div class="s20-full">
+              <label data-i18n="totalPaid">Total to be paid</label>
+              <input id="totalpaid" data-i18n-ph="totalPaidPh" placeholder="Total amount">
+            </div>
           </div>
         </div>
       </div>
-      <div class="card">
-        <h2 class="card-label"><span class="field-num">15.</span> Cash on delivery</h2>
-        <input id="cashondelivery" placeholder="Átvételkor készpénzben fizetendő">
-      </div>
-    </div>
-  </section>
 
-  <!-- Sections 22–24: signatures -->
-  <section class="form-section">
-    <div class="three-col">
-      <div class="card sig-block">
-        <h3 class="card-label"><span class="field-num">22.</span> Signature and stamp of the sender</h3>
+      <!-- Row: Section 21 + Section 15 -->
+      <div class="grid-2">
+        <div class="cell">
+          <label class="cell-label"><span class="field-num">21.</span><span data-i18n="f21">Established in</span></label>
+          <div class="field-row">
+            <div class="field-grow">
+              <input id="establishedin" data-i18n-ph="f21Ph" placeholder="Place of issue">
+            </div>
+            <div class="field-date">
+              <input type="date" id="datepicker2">
+            </div>
+          </div>
+        </div>
+        <div class="cell">
+          <label class="cell-label" for="cashondelivery"><span class="field-num">15.</span><span data-i18n="f15">Cash on delivery</span></label>
+          <input id="cashondelivery" data-i18n-ph="f15Ph" placeholder="Cash on delivery amount">
+        </div>
       </div>
-      <div class="card sig-block">
-        <h3 class="card-label"><span class="field-num">23.</span> Signature and stamp of the carrier</h3>
-      </div>
-      <div class="card sig-block">
-        <h3 class="card-label"><span class="field-num">24.</span> Signature and stamp of the consignee</h3>
-      </div>
-    </div>
-  </section>
 
-</form>
-</main>
+      <!-- Row: Sections 22, 23, 24 (signatures) -->
+      <div class="grid-3">
+        <div class="cell sig-block">
+          <span class="cell-label"><span class="field-num">22.</span><span data-i18n="f22">Signature and stamp of the sender</span></span>
+        </div>
+        <div class="cell sig-block">
+          <span class="cell-label"><span class="field-num">23.</span><span data-i18n="f23">Signature and stamp of the carrier</span></span>
+        </div>
+        <div class="cell sig-block">
+          <span class="cell-label"><span class="field-num">24.</span><span data-i18n="f24">Signature and stamp of the consignee</span></span>
+        </div>
+      </div>
 
-<footer class="doc-footer">
-  <p>A program négy példányt fog generálni (feladó, fuvarozó, címzett, plusz 1 példányt). </p>
-  <button class="btn-print" type="button" onclick="usun_pl(this.form); setTimeout( generatePDF, 400 );">Nyomtatás -&gt; PDF fájlba!</button>
-</footer>
+    </form>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="doc-footer">
+    <p data-i18n="footerNote">This program will generate four copies (sender, carrier, consignee, plus 1 extra copy).</p>
+    <button type="button" class="btn-generate" id="btn-pdf" data-i18n="generatePdf">Generate PDF</button>
+  </footer>
+
+</div>
 
 <script>
-$(document).ready(function () {
-  if ($.fn.datepicker) {
-    $("#datepicker").datepicker({
-      changeMonth: true,
-      changeYear: true,
-      dateFormat: "yy-mm-dd"
-    });
-    $("#datepicker2").datepicker({
-      changeMonth: true,
-      changeYear: true,
-      dateFormat: "yy-mm-dd"
-    });
-  } else {
-    $("#datepicker").attr("type", "text").attr("placeholder", "YYYY-MM-DD");
-    $("#datepicker2").attr("type", "text").attr("placeholder", "YYYY-MM-DD");
+/* ═══════════════════════════════════════════════════════
+   i18n — UI label/placeholder translations (en / de / hu)
+   PDF output in basic.js remains trilingual regardless.
+   ═══════════════════════════════════════════════════════ */
+var translations = {
+  en: {
+    langLabel: "Language",
+    copyLabel: "Copy for sender",
+    docTitle: "INTERNATIONAL CONSIGNMENT",
+    cmrNo: "CMR no.",
+    cmrNoPh: "Enter number",
+    conventionText: "This carriage is subject notwithstanding any clause to the contrary, to the Convention on the Contract for the International Carriage of goods by road",
+    f1: "Sender (name, address, country)",
+    f1Ph: "Enter sender name, address, country",
+    f2: "Consignee (name, address, country)",
+    f2Ph: "Enter consignee name, address, country",
+    f3: "Place of delivery of the goods (place, country)",
+    f3Ph: "Enter delivery place and country",
+    f4: "Place and date taking over the goods (place, country, date)",
+    f4PlacePh: "Place of loading",
+    f5: "Documents attached",
+    f5Ph: "List attached documents",
+    f6: "Marks and Nos",
+    f6Ph: "Marks and numbers",
+    f7: "Number of packages",
+    f7Ph: "No. of packages",
+    f8: "Method of packing",
+    f8Ph: "Packing method",
+    f9: "Nature of the goods",
+    f9Ph: "Description of goods",
+    f10: "Statistical number",
+    f10Ph: "Statistical number",
+    f11: "Gross weight (kg)",
+    f11Ph: "Gross weight (kg)",
+    f12: "Volume (m³)",
+    f12Ph: "Volume (m³)",
+    classLabel: "Class",
+    classPh: "Class",
+    numberLabel: "Number",
+    numberPh: "Number",
+    letterLabel: "Letter",
+    letterPh: "Letter",
+    adrLabel: "(ADR*)",
+    adrPh: "UN number, ADR shipping name",
+    f13: "Sender's instructions",
+    f13Ph: "Enter sender's instructions",
+    f14: "Instruction as to payment for carriage",
+    f14Ph: "Enter payment instructions for carriage",
+    carriagePaid: "Carriage paid:",
+    carriagePaidPh: "Paid",
+    carriageForward: "Carriage forward:",
+    carriageForwardPh: "To be paid",
+    f15: "Cash on delivery",
+    f15Ph: "Cash on delivery amount",
+    f16: "Carrier (name, address, country)",
+    f16Ph: "Enter carrier name, address, country",
+    vehicleReg: "Vehicle Reg. no.",
+    vehicleRegPh: "Vehicle registration number",
+    f17: "Successive carriers (name, address, country)",
+    f17Ph: "Enter successive carriers",
+    f18: "Carrier's reservations and observations",
+    f18Ph: "Enter carrier's reservations and observations",
+    f19: "Special agreements",
+    f19Ph: "Enter special agreements",
+    f20: "To be paid by",
+    paidBySender: "Sender",
+    paidBySenderPh: "Sender",
+    paidByConsignee: "Consignee",
+    paidByConsigneePh: "Consignee",
+    currencyLabel: "Currency",
+    currencyPh: "Currency",
+    carriageCharges: "Carriage charges",
+    carriageChargesPh: "Carriage charges",
+    deductionsLabel: "Deductions",
+    deductionsPh: "Deductions",
+    balanceLabel: "Balance",
+    balancePh: "Balance",
+    supplCharges: "Suppl. charges",
+    supplChargesPh: "Supplemental charges",
+    miscellaneousLabel: "Miscellaneous",
+    miscellaneousPh: "Miscellaneous",
+    insuranceLabel: "Insurance",
+    insurancePh: "Insurance",
+    totalPaid: "Total to be paid",
+    totalPaidPh: "Total amount",
+    f21: "Established in",
+    f21Ph: "Place of issue",
+    f22: "Signature and stamp of the sender",
+    f23: "Signature and stamp of the carrier",
+    f24: "Signature and stamp of the consignee",
+    footerNote: "This program will generate four copies (sender, carrier, consignee, plus 1 extra copy).",
+    generatePdf: "Generate PDF"
+  },
+  de: {
+    langLabel: "Sprache",
+    copyLabel: "Exemplar für den Absender",
+    docTitle: "INTERNATIONALER FRACHTBRIEF",
+    cmrNo: "CMR-Nr.",
+    cmrNoPh: "Nummer eingeben",
+    conventionText: "Diese Beförderung unterliegt trotz einer gegenteiligen Abmachung den Bestimmungen des Übereinkommens über den Beförderungsvertrag im internationalen Straßengüterverkehr (CMR)",
+    f1: "Absender (Name, Anschrift, Land)",
+    f1Ph: "Name, Anschrift, Land des Absenders",
+    f2: "Empfänger (Name, Anschrift, Land)",
+    f2Ph: "Name, Anschrift, Land des Empfängers",
+    f3: "Auslieferungsort des Gutes (Ort, Land)",
+    f3Ph: "Auslieferungsort und Land eingeben",
+    f4: "Ort und Tag der Übernahme des Gutes (Ort, Land, Datum)",
+    f4PlacePh: "Ladeort",
+    f5: "Beigefügte Dokumente",
+    f5Ph: "Beigefügte Dokumente auflisten",
+    f6: "Kennzeichen und Nummern",
+    f6Ph: "Kennzeichen und Nummern",
+    f7: "Anzahl der Packstücke",
+    f7Ph: "Anzahl Packstücke",
+    f8: "Art der Verpackung",
+    f8Ph: "Verpackungsart",
+    f9: "Bezeichnung des Gutes",
+    f9Ph: "Bezeichnung des Gutes",
+    f10: "Statistiknummer",
+    f10Ph: "Statistiknummer",
+    f11: "Bruttogewicht (kg)",
+    f11Ph: "Bruttogewicht (kg)",
+    f12: "Umfang (m³)",
+    f12Ph: "Umfang (m³)",
+    classLabel: "Klasse",
+    classPh: "Klasse",
+    numberLabel: "Ziffer",
+    numberPh: "Ziffer",
+    letterLabel: "Buchstabe",
+    letterPh: "Buchstabe",
+    adrLabel: "(ADR*)",
+    adrPh: "UN-Nummer, ADR-Versandbezeichnung",
+    f13: "Anweisungen des Absenders",
+    f13Ph: "Anweisungen des Absenders eingeben",
+    f14: "Frachtzahlungsanweisungen",
+    f14Ph: "Frachtzahlungsanweisungen eingeben",
+    carriagePaid: "Fracht bezahlt:",
+    carriagePaidPh: "Bezahlt",
+    carriageForward: "Fracht nachnahme:",
+    carriageForwardPh: "Nachnahme",
+    f15: "Nachnahme",
+    f15Ph: "Nachnahmebetrag",
+    f16: "Frachtführer (Name, Anschrift, Land)",
+    f16Ph: "Name, Anschrift, Land des Frachtführers",
+    vehicleReg: "Kennzeichen des Fahrzeugs",
+    vehicleRegPh: "Amtliches Kennzeichen",
+    f17: "Nachfolgende Frachtführer (Name, Anschrift, Land)",
+    f17Ph: "Nachfolgende Frachtführer eingeben",
+    f18: "Vorbehalte und Bemerkungen des Frachtführers",
+    f18Ph: "Vorbehalte des Frachtführers eingeben",
+    f19: "Besondere Vereinbarungen",
+    f19Ph: "Besondere Vereinbarungen eingeben",
+    f20: "Zu zahlen vom",
+    paidBySender: "Absender",
+    paidBySenderPh: "Absender",
+    paidByConsignee: "Empfänger",
+    paidByConsigneePh: "Empfänger",
+    currencyLabel: "Währung",
+    currencyPh: "Währung",
+    carriageCharges: "Fracht",
+    carriageChargesPh: "Frachtkosten",
+    deductionsLabel: "Ermäßigungen",
+    deductionsPh: "Ermäßigungen",
+    balanceLabel: "Zuschläge",
+    balancePh: "Zuschlag",
+    supplCharges: "Nebengebühren",
+    supplChargesPh: "Nebengebühren",
+    miscellaneousLabel: "Sonstiges",
+    miscellaneousPh: "Sonstiges",
+    insuranceLabel: "Versicherung",
+    insurancePh: "Versicherung",
+    totalPaid: "Gesamtsumme",
+    totalPaidPh: "Gesamtbetrag",
+    f21: "Ausgefertigt in",
+    f21Ph: "Ausstellungsort",
+    f22: "Unterschrift und Stempel des Absenders",
+    f23: "Unterschrift und Stempel des Frachtführers",
+    f24: "Unterschrift und Stempel des Empfängers",
+    footerNote: "Dieses Programm erzeugt vier Exemplare (Absender, Frachtführer, Empfänger, plus 1 weiteres Exemplar).",
+    generatePdf: "PDF erstellen"
+  },
+  hu: {
+    langLabel: "Nyelv",
+    copyLabel: "Feladó példánya",
+    docTitle: "NEMZETKÖZI FUVARLEVÉL",
+    cmrNo: "CMR szám",
+    cmrNoPh: "Írja be a számot",
+    conventionText: "A fuvarozásra eltérő megállapodás esetén is a Nemzetközi Árufuvarozási Egyezmény (CMR) rendelkezései az irányadók",
+    f1: "Feladó (név, cím, ország)",
+    f1Ph: "Feladó neve, címe, országa",
+    f2: "Átvevő (név, cím, ország)",
+    f2Ph: "Átvevő neve, címe, országa",
+    f3: "Az áru kiszolgáltatási helye (hely, ország)",
+    f3Ph: "Kiszállítási hely és ország megadása",
+    f4: "Áru átvételének helye és időpontja (hely, ország, időpont)",
+    f4PlacePh: "Rakodóhely",
+    f5: "Mellékelt okmányok",
+    f5Ph: "Csatolt okmányok felsorolása",
+    f6: "Jelzés és számok",
+    f6Ph: "Jelek és számok",
+    f7: "Csomagok száma",
+    f7Ph: "Csomagok száma",
+    f8: "Csomagolás módja",
+    f8Ph: "Csomagolás módja",
+    f9: "Áru megnevezése",
+    f9Ph: "Áru megnevezése",
+    f10: "Statisztikai szám",
+    f10Ph: "Statisztikai szám",
+    f11: "Bruttó súly (kg)",
+    f11Ph: "Bruttó súly (kg)",
+    f12: "Térfogat (m³)",
+    f12Ph: "Térfogat (m³)",
+    classLabel: "Osztály",
+    classPh: "Osztály",
+    numberLabel: "Szám",
+    numberPh: "Szám",
+    letterLabel: "Betű",
+    letterPh: "Betű",
+    adrLabel: "(ADR*)",
+    adrPh: "UN szám, ADR szállítási megnevezés",
+    f13: "A feladó rendelkezései",
+    f13Ph: "Írja be a feladó utasításait",
+    f14: "Fuvardíjfizetési rendelkezések",
+    f14Ph: "Írja be a fuvardíj fizetésére vonatkozó utasításokat",
+    carriagePaid: "Fuvardíj fizetve:",
+    carriagePaidPh: "Fizetve",
+    carriageForward: "Fuvardíj fizetendő:",
+    carriageForwardPh: "Fizetendő",
+    f15: "Utánvét",
+    f15Ph: "Utánvét összege",
+    f16: "Fuvarozó (név, cím, ország)",
+    f16Ph: "Fuvarozó neve, címe, országa",
+    vehicleReg: "Jármű rendszáma",
+    vehicleRegPh: "Jármű rendszáma",
+    f17: "További fuvarozók (név, cím, ország)",
+    f17Ph: "További fuvarozók adatai",
+    f18: "Fuvarozó megjegyzései és fenntartásai",
+    f18Ph: "Írja be a fuvarozó esetleges fenntartásait, megjegyzéseit",
+    f19: "Különleges megállapodások",
+    f19Ph: "Írja be a külön utasításokat",
+    f20: "Fizetendő",
+    paidBySender: "Feladó",
+    paidBySenderPh: "Feladó",
+    paidByConsignee: "Átvevő",
+    paidByConsigneePh: "Átvevő",
+    currencyLabel: "Pénznem",
+    currencyPh: "Pénznem",
+    carriageCharges: "Fuvarozási díj",
+    carriageChargesPh: "Fuvarozási díj",
+    deductionsLabel: "Kedvezmények",
+    deductionsPh: "Kedvezmények",
+    balanceLabel: "Egyenleg",
+    balancePh: "Egyenleg",
+    supplCharges: "Egyéb költségek",
+    supplChargesPh: "Egyéb költség",
+    miscellaneousLabel: "Toldalékok",
+    miscellaneousPh: "Toldalékok",
+    insuranceLabel: "Biztosítás",
+    insurancePh: "Biztosítás",
+    totalPaid: "Végösszeg",
+    totalPaidPh: "Végösszeg",
+    f21: "Kiállítás helye",
+    f21Ph: "Kiállítva",
+    f22: "Feladó aláírása és bélyegzője",
+    f23: "Fuvarozó aláírása és bélyegzője",
+    f24: "Átvevő aláírása és bélyegzője",
+    footerNote: "A program négy példányt fog generálni (feladó, fuvarozó, címzett, plusz 1 példányt).",
+    generatePdf: "PDF generálás"
   }
-});
-
-// Input max length for CMR number
-document.getElementById("cmrnumber").oninput = function () {
-  if (this.value.length > 5)
-    this.value = this.value.slice(0, 5);
 };
 
-// Allow only numbers to the input
+function setLanguage(lang) {
+  var dict = translations[lang] || translations.en;
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n-ph");
+    if (dict[key]) el.setAttribute("placeholder", dict[key]);
+  });
+  document.documentElement.lang = lang;
+}
+
+document.getElementById("lang-select").addEventListener("change", function () {
+  setLanguage(this.value);
+});
+
+/* ═══════════════════════════════════════════════════════
+   Input helpers — number validation & CMR no. max length
+   ═══════════════════════════════════════════════════════ */
 function isNumberKey(evt) {
-  var charCode = (evt.which) ? evt.which : event.keyCode;
-  if (charCode != 46 && charCode > 31
-    && (charCode < 48 || charCode > 57))
+  var charCode = (evt.which) ? evt.which : evt.keyCode;
+  if (charCode !== 46 && charCode > 31 && (charCode < 48 || charCode > 57)) {
     return false;
+  }
   return true;
 }
 
+document.querySelectorAll('input[type="number"]').forEach(function (el) {
+  el.addEventListener("keypress", isNumberKey);
+});
+
+document.getElementById("cmrnumber").addEventListener("input", function () {
+  if (this.value.length > 5) this.value = this.value.slice(0, 5);
+});
+
+/* ═══════════════════════════════════════════════════════
+   usun_pl — strip Polish diacritics before PDF generation
+   ═══════════════════════════════════════════════════════ */
 function usun_pl(formularz) {
   for (var i = 0; i < formularz.length; i++) {
     var pole = formularz.elements[i];
-    if (pole.type != "text" && pole.type != "textarea") continue;
+    if (pole.type !== "text" && pole.type !== "textarea" && pole.type !== "date") continue;
     var str = "";
     for (var j = 0; j < pole.value.length; j++) {
       switch (pole.value.charAt(j)) {
@@ -584,7 +972,14 @@ function usun_pl(formularz) {
     pole.value = str;
   }
 }
-</script>
 
+/* ═══════════════════════════════════════════════════════
+   PDF generation — call usun_pl then generatePDF directly
+   ═══════════════════════════════════════════════════════ */
+document.getElementById("btn-pdf").addEventListener("click", function () {
+  usun_pl(document.getElementById("cmr-form"));
+  generatePDF();
+});
+</script>
 </body>
 </html>

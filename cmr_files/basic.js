@@ -1967,5 +1967,5 @@ doc.text(11.5, 163, '19 + 20 + 22', null, 90);
     
 	
 	// Save the PDF
-	doc.save('CMR.pdf');
+	doc.save('CMR_Consignment_Note.pdf');
 }
