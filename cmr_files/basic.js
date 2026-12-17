@@ -1,5 +1,6 @@
 ﻿function generatePDF() {
-    var doc = new jsPDF();
+    var jsPDFCtor = (typeof window !== "undefined" && window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : jsPDF;
+    var doc = new jsPDFCtor();
 	
     var fat = 0.6;
     var thin = 0.1;
