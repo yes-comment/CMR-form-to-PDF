@@ -372,7 +372,7 @@
           <div class="cmr-box-title" data-i18n="docTitle">INTERNATIONAL CONSIGNMENT</div>
           <div class="cmr-no-row">
             <label for="cmrnumber" data-i18n="cmrNo">CMR no.</label>
-            <input type="number" id="cmrnumber" min="1" max="99999" data-i18n-ph="cmrNoPh" placeholder="Enter number">
+            <input type="number" id="cmrnumber" min="1" maxlength="12" data-i18n-ph="cmrNoPh" placeholder="Enter number">
           </div>
           <p class="convention-text" data-i18n="conventionText">This carriage is subject notwithstanding any clause to the contrary, to the Convention on the Contract for the International Carriage of goods by road</p>
         </div>
@@ -954,7 +954,7 @@ document.querySelectorAll('input[type="number"]').forEach(function (el) {
 });
 
 document.getElementById("cmrnumber").addEventListener("input", function () {
-  if (this.value.length > 5) this.value = this.value.slice(0, 5);
+  if (this.value.length > 12) this.value = this.value.slice(0, 12);
 });
 
 /* ═══════════════════════════════════════════════════════
