@@ -323,6 +323,25 @@
   .btn-generate:focus { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
   .btn-generate:active { background: #a80f30; }
 
+  /* ── Validation ─────────────────────────────────────────── */
+  .field-error {
+    border-color: var(--accent) !important;
+    outline: 2px solid var(--accent);
+    background: #fdf0f2 !important;
+  }
+
+  .form-error {
+    display: none;
+    margin: 0 0 12px 0;
+    padding: 10px 14px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: #fdf0f2;
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
   /* ── Responsive ───────────────────────────────────────── */
   @media (max-width: 768px) {
     .page { padding: 12px 8px 32px; }
@@ -372,7 +391,7 @@
           <div class="cmr-box-title" data-i18n="docTitle">INTERNATIONAL CONSIGNMENT</div>
           <div class="cmr-no-row">
             <label for="cmrnumber" data-i18n="cmrNo">CMR no.</label>
-            <input type="number" id="cmrnumber" min="1" maxlength="12" data-i18n-ph="cmrNoPh" placeholder="Enter number">
+            <input type="number" id="cmrnumber" min="1" data-i18n-ph="cmrNoPh" placeholder="Enter number">
           </div>
           <p class="convention-text" data-i18n="conventionText">This carriage is subject notwithstanding any clause to the contrary, to the Convention on the Contract for the International Carriage of goods by road</p>
         </div>
@@ -429,13 +448,12 @@
         </div>
       </div>
 
-      <!-- Row: Section 5 (Documents) + empty -->
+      <!-- Row: Section 5 (Documents) -->
       <div class="grid-2">
-        <div class="cell">
+        <div class="cell" style="grid-column: 1 / -1;">
           <label class="cell-label" for="documents"><span class="field-num">5.</span><span data-i18n="f5">Documents attached</span></label>
           <textarea id="documents" rows="1" data-i18n-ph="f5Ph" placeholder="List attached documents"></textarea>
         </div>
-        <div class="cell"></div>
       </div>
 
       <!-- ══════════ GOODS TABLE (Sections 6–12 + ADR) ══════════ -->
@@ -635,6 +653,7 @@
   <!-- ══════════ FOOTER ══════════ -->
   <footer class="doc-footer">
     <p data-i18n="footerNote">This program will generate four copies (sender, carrier, consignee, plus 1 extra copy).</p>
+    <p class="form-error" id="form-error" data-i18n="formError">Please fill in the highlighted required fields (sender, consignee, carrier, CMR no.) and check numeric ranges before generating.</p>
     <button type="button" class="btn-generate" id="btn-pdf" data-i18n="generatePdf">Generate PDF</button>
   </footer>
 
@@ -735,7 +754,8 @@ var translations = {
     goodsReceivedPlacePh: "Enter place",
     goodsReceivedDate: "Date",
     footerNote: "This program will generate four copies (sender, carrier, consignee, plus 1 extra copy).",
-    generatePdf: "Generate PDF"
+    generatePdf: "Generate PDF",
+    formError: "Please fill in the highlighted required fields (sender, consignee, carrier, CMR no.) and check numeric ranges before generating."
   },
   de: {
     langLabel: "Sprache",
@@ -826,7 +846,8 @@ var translations = {
     goodsReceivedPlacePh: "Ort eingeben",
     goodsReceivedDate: "Datum",
     footerNote: "Dieses Programm erzeugt vier Exemplare (Absender, Frachtführer, Empfänger, plus 1 weiteres Exemplar).",
-    generatePdf: "PDF erstellen"
+    generatePdf: "PDF erstellen",
+    formError: "Bitte füllen Sie die markierten Pflichtfelder (Absender, Empfänger, Frachtführer, CMR-Nr.) aus und prüfen Sie die Zahlenbereiche, bevor Sie das PDF erzeugen."
   },
   hu: {
     langLabel: "Nyelv",
@@ -917,7 +938,8 @@ var translations = {
     goodsReceivedPlacePh: "Hely megadása",
     goodsReceivedDate: "Időpont",
     footerNote: "A program négy példányt fog generálni (feladó, fuvarozó, címzett, plusz 1 példányt).",
-    generatePdf: "PDF generálás"
+    generatePdf: "PDF generálás",
+    formError: "Kérjük, töltse ki a kiemelt kötelező mezőket (feladó, átvevő, fuvarozó, CMR szám), és ellenőrizze a számértékeket a PDF generálása előtt."
   }
 };
 
@@ -939,64 +961,11 @@ document.getElementById("lang-select").addEventListener("change", function () {
 });
 
 /* ═══════════════════════════════════════════════════════
-   Input helpers — number validation & CMR no. max length
-   ═══════════════════════════════════════════════════════ */
-function isNumberKey(evt) {
-  var charCode = (evt.which) ? evt.which : evt.keyCode;
-  if (charCode !== 46 && charCode > 31 && (charCode < 48 || charCode > 57)) {
-    return false;
-  }
-  return true;
-}
-
-document.querySelectorAll('input[type="number"]').forEach(function (el) {
-  el.addEventListener("keypress", isNumberKey);
-});
-
-document.getElementById("cmrnumber").addEventListener("input", function () {
-  if (this.value.length > 12) this.value = this.value.slice(0, 12);
-});
-
-/* ═══════════════════════════════════════════════════════
-   usun_pl — strip Polish diacritics before PDF generation
-   ═══════════════════════════════════════════════════════ */
-function usun_pl(formularz) {
-  for (var i = 0; i < formularz.length; i++) {
-    var pole = formularz.elements[i];
-    if (pole.type !== "text" && pole.type !== "textarea" && pole.type !== "date") continue;
-    var str = "";
-    for (var j = 0; j < pole.value.length; j++) {
-      switch (pole.value.charAt(j)) {
-        case "ą": str += "a"; break;
-        case "ć": str += "c"; break;
-        case "ę": str += "e"; break;
-        case "ł": str += "l"; break;
-        case "ń": str += "n"; break;
-        case "ó": str += "o"; break;
-        case "ś": str += "s"; break;
-        case "ź": str += "z"; break;
-        case "ż": str += "z"; break;
-        case "Ą": str += "a"; break;
-        case "Ć": str += "c"; break;
-        case "Ę": str += "e"; break;
-        case "Ł": str += "l"; break;
-        case "Ń": str += "n"; break;
-        case "Ó": str += "o"; break;
-        case "Ś": str += "s"; break;
-        case "Ź": str += "z"; break;
-        case "Ż": str += "z"; break;
-        default: str += pole.value.charAt(j); break;
-      }
-    }
-    pole.value = str;
-  }
-}
-
-/* ═══════════════════════════════════════════════════════
-   PDF generation — call usun_pl then generatePDF directly
+   PDF generation — validation and diacritics-safe rendering
+   happen inside generatePDF() (cmr_files/basic.js), which
+   reads the form non-destructively.
    ═══════════════════════════════════════════════════════ */
 document.getElementById("btn-pdf").addEventListener("click", function () {
-  usun_pl(document.getElementById("cmr-form"));
   generatePDF();
 });
 </script>
