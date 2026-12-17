@@ -331,6 +331,17 @@ doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
 doc.text(103.5, 240.2, 'Total to be paid / ');
 doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
 
+doc.text(136, 217, document.getElementById("paidby_sender").value);
+doc.text(182, 217, document.getElementById("paidby_consignee").value);
+doc.text(162, 217, document.getElementById("currency").value);
+doc.text(112, 219.5, document.getElementById("carriagecharges").value);
+doc.text(112, 223.2, document.getElementById("deductions").value);
+doc.text(112, 227.3, document.getElementById("balance").value);
+doc.text(112, 230.5, document.getElementById("supplcharges").value);
+doc.text(112, 233.8, document.getElementById("miscellaneous").value);
+doc.text(112, 236.8, document.getElementById("insurance").value);
+doc.text(112, 241.7, document.getElementById("totalpaid").value);
+
 // 21. ESTABLISHED IN
 doc.setLineWidth(thin);
 doc.rect(14, 243, 88, 9);
@@ -809,6 +820,17 @@ doc.text(103.5, 233.8, 'Toldalékok');
 doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
 doc.text(103.5, 240.2, 'Total to be paid / ');
 doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
+
+doc.text(136, 217, document.getElementById("paidby_sender").value);
+doc.text(182, 217, document.getElementById("paidby_consignee").value);
+doc.text(162, 217, document.getElementById("currency").value);
+doc.text(112, 219.5, document.getElementById("carriagecharges").value);
+doc.text(112, 223.2, document.getElementById("deductions").value);
+doc.text(112, 227.3, document.getElementById("balance").value);
+doc.text(112, 230.5, document.getElementById("supplcharges").value);
+doc.text(112, 233.8, document.getElementById("miscellaneous").value);
+doc.text(112, 236.8, document.getElementById("insurance").value);
+doc.text(112, 241.7, document.getElementById("totalpaid").value);
 
 // 21. ESTABLISHED IN
 doc.setLineWidth(thin);
@@ -1290,6 +1312,17 @@ doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
 doc.text(103.5, 240.2, 'Total to be paid / ');
 doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
 
+doc.text(136, 217, document.getElementById("paidby_sender").value);
+doc.text(182, 217, document.getElementById("paidby_consignee").value);
+doc.text(162, 217, document.getElementById("currency").value);
+doc.text(112, 219.5, document.getElementById("carriagecharges").value);
+doc.text(112, 223.2, document.getElementById("deductions").value);
+doc.text(112, 227.3, document.getElementById("balance").value);
+doc.text(112, 230.5, document.getElementById("supplcharges").value);
+doc.text(112, 233.8, document.getElementById("miscellaneous").value);
+doc.text(112, 236.8, document.getElementById("insurance").value);
+doc.text(112, 241.7, document.getElementById("totalpaid").value);
+
 // 21. ESTABLISHED IN
 doc.setLineWidth(thin);
 doc.rect(14, 243, 88, 9);
@@ -1768,6 +1801,17 @@ doc.text(103.5, 233.8, 'Toldalékok');
 doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
 doc.text(103.5, 240.2, 'Total to be paid / ');
 doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
+
+doc.text(136, 217, document.getElementById("paidby_sender").value);
+doc.text(182, 217, document.getElementById("paidby_consignee").value);
+doc.text(162, 217, document.getElementById("currency").value);
+doc.text(112, 219.5, document.getElementById("carriagecharges").value);
+doc.text(112, 223.2, document.getElementById("deductions").value);
+doc.text(112, 227.3, document.getElementById("balance").value);
+doc.text(112, 230.5, document.getElementById("supplcharges").value);
+doc.text(112, 233.8, document.getElementById("miscellaneous").value);
+doc.text(112, 236.8, document.getElementById("insurance").value);
+doc.text(112, 241.7, document.getElementById("totalpaid").value);
 
 // 21. ESTABLISHED IN
 doc.setLineWidth(thin);
