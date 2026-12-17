@@ -373,7 +373,7 @@
           <div class="cmr-box-title" data-i18n="docTitle">INTERNATIONAL CONSIGNMENT</div>
           <div class="cmr-no-row">
             <label for="cmrnumber" data-i18n="cmrNo">CMR no.</label>
-            <input type="number" id="cmrnumber" min="1" maxlength="12" data-i18n-ph="cmrNoPh" placeholder="Enter number">
+            <input type="text" id="cmrnumber" inputmode="numeric" pattern="[0-9]*" maxlength="12" data-i18n-ph="cmrNoPh" placeholder="Enter number">
           </div>
           <p class="convention-text" data-i18n="conventionText">This carriage is subject notwithstanding any clause to the contrary, to the Convention on the Contract for the International Carriage of goods by road</p>
         </div>
@@ -937,25 +937,6 @@ function setLanguage(lang) {
 
 document.getElementById("lang-select").addEventListener("change", function () {
   setLanguage(this.value);
-});
-
-/* ═══════════════════════════════════════════════════════
-   Input helpers — number validation & CMR no. max length
-   ═══════════════════════════════════════════════════════ */
-function isNumberKey(evt) {
-  var charCode = (evt.which) ? evt.which : evt.keyCode;
-  if (charCode !== 46 && charCode > 31 && (charCode < 48 || charCode > 57)) {
-    return false;
-  }
-  return true;
-}
-
-document.querySelectorAll('input[type="number"]').forEach(function (el) {
-  el.addEventListener("keypress", isNumberKey);
-});
-
-document.getElementById("cmrnumber").addEventListener("input", function () {
-  if (this.value.length > 12) this.value = this.value.slice(0, 12);
 });
 
 /* ═══════════════════════════════════════════════════════
