@@ -167,13 +167,18 @@
         documentTitleY: 27,
         documentTitleWidth: 86,
         documentTitleHeight: 3,
-        convention: Object.freeze([
-            Object.freeze({ language: "en", x: 108, y: 37.5, maxWidth: 42, maxHeight: 7, maxLines: 4 }),
-            Object.freeze({ language: "de", x: 154, y: 37.5, maxWidth: 40, maxHeight: 7, maxLines: 4 }),
-            Object.freeze({ language: "hu", x: 108, y: 45.6, maxWidth: 86, maxHeight: 3.4, maxLines: 2 })
-        ]),
-        cmrTitleAt: Object.freeze([145, 33.5]),
-        cmrNumberLabelAt: Object.freeze([159, 33])
+        convention: Object.freeze({
+            x: 108,
+            y: 37.6,
+            maxWidth: 86,
+            maxHeight: 11.4,
+            gap: 0.2,
+            maxLinesPerLanguage: 2,
+            firstSize: 5,
+            minSize: 4.25
+        }),
+        cmrTitleAt: Object.freeze([145, 31.5]),
+        cmrNumberLabelAt: Object.freeze([159, 31])
     });
 
     const PDF_TEXT = Object.freeze({
@@ -219,8 +224,8 @@
         adrAngle: -90,
         markerX: 12.9,
         markers: Object.freeze([
-            Object.freeze({ text: "1 - 15", y: 191.5 }),
-            Object.freeze({ text: "19 + 20 + 22", y: 163 })
+            Object.freeze({ text: "1 - 15", top: 25, bottom: 252 }),
+            Object.freeze({ text: "19 + 20 + 22", top: 187, bottom: 287 })
         ])
     });
 
@@ -278,10 +283,10 @@
         Object.freeze({
             number: 14,
             at: [15, 234],
-            labels: [label("f14", 230.5, 79)],
+            labels: [label("f14", 231.2, 79)],
             additionalLabels: [
-                labelAt("carriagePaid", 22.6, 237.6, 79, FONT.sizes.label, { mode: "join" }),
-                labelAt("carriageForward", 22.6, 240.9, 79, FONT.sizes.label, { mode: "join" })
+                labelAt("carriagePaid", 22.6, 237.8, 79, FONT.sizes.smallLabel, { mode: "join" }),
+                labelAt("carriageForward", 22.6, 240.6, 79, FONT.sizes.smallLabel, { mode: "join" })
             ]
         }),
         Object.freeze({ number: 15, at: [103, 248], labels: [label("f15", 246, 84)] }),
@@ -301,23 +306,23 @@
             at: [103, 214],
             labels: [label("f20", 211, 23, FONT.sizes.smallLabel)],
             additionalLabels: [
-                labelAt("paidBySender", 137, 210.3, 16, FONT.sizes.smallLabel, { mode: "join", maxLines: 2, maxHeight: 4 }),
-                labelAt("currencyLabel", 157, 210.3, 16, FONT.sizes.smallLabel, { mode: "join", maxLines: 2, maxHeight: 4 }),
-                labelAt("paidByConsignee", 177, 210.3, 18, FONT.sizes.smallLabel, { mode: "join", maxLines: 2, maxHeight: 4 })
+                labelAt("paidBySender", 137, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                labelAt("currencyLabel", 157, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                labelAt("paidByConsignee", 177, 211.2, 18, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 })
             ]
         }),
         Object.freeze({
             number: 21,
             at: [15, 248],
-            labels: [label("f21", 244.6, 43, FONT.sizes.smallLabel)],
-            additionalLabels: [labelAt("on", 67, 244.6, 33, FONT.sizes.smallLabel, { source: "pdf" })]
+            labels: [label("f21", 244.8, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [labelAt("on", 73, 244.8, 10, FONT.sizes.smallLabel, { source: "pdf" })]
         }),
         Object.freeze({ number: 22, at: [15, 257], labels: [label("f22", 281.6, 50)] }),
         Object.freeze({ number: 23, at: [75, 257], labels: [label("f23", 281.6, 50)] }),
         Object.freeze({
             number: 24,
             at: [136, 257],
-            labels: [label("f24", 271, 51)],
+            labels: [label("f24", 281.6, 51)],
             additionalLabels: [
                 labelAt("goodsReceived", 143.6, 254.5, 51, FONT.sizes.smallLabel, { source: "pdf", mode: "join" }),
                 labelAt("goodsReceivedPlace", 136, 260.3, 26, FONT.sizes.smallLabel),
@@ -361,7 +366,7 @@
 
     const VALUE_FIELDS = Object.freeze([
         valueField("senderaddress", 22.6, 35, 80, 12, 6),
-        valueField("cmrnumber", 168.5, 33, 26, 4, 1, { maxLength: 12 }),
+        valueField("cmrnumber", 168.5, 31, 26, 4, 1, { maxLength: 12 }),
         valueField("consigneename", 22.6, 59, 80, 12, 6),
         valueField("carrieraddress", 113.6, 58.5, 81, 8.5, 4),
         valueField("vehiclereg", 149, 70.6, 45, 3),
@@ -386,18 +391,18 @@
         valueField("6class", 25, 184.5, 21, 2),
         valueField("7number", 54, 184.5, 23, 2, 1, { min: 1, max: 99999 }),
         valueField("8letter", 85, 184.5, 16, 2),
-        valueField("9adr", 109, 184.5, 83, 2),
+        valueField("9adr", 109, 184.5, 17, 2),
         valueField("sendersinstructions", 22.6, 197, 77, 28, 10),
         valueField("specialagreements", 112, 197, 82, 8, 3),
         valueField("carriageinstructions", 62, 232.5, 38, 3),
-        valueField("carriagepaid", 82, 237.6, 18, 3, 1, { size: 6.5 }),
-        valueField("carriageforward", 82, 240.9, 18, 1, 1, { size: 6.5 }),
-        valueField("paidby_sender", 137, 215, 16, 2, 1, { size: FONT.sizes.smallValue }),
-        valueField("currency", 157, 215, 16, 2, 1, { size: FONT.sizes.smallValue }),
-        valueField("paidby_consignee", 177, 215, 18, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("carriagepaid", 82, 237.8, 18, 3, 1, { size: 6.5 }),
+        valueField("carriageforward", 82, 240.6, 18, 1, 1, { size: 6.5 }),
+        valueField("paidby_sender", 137, 215.4, 16, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("currency", 157, 215.4, 16, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("paidby_consignee", 177, 215.4, 18, 2, 1, { size: FONT.sizes.smallValue }),
         ...SECTION20_ROWS.map((row) => valueField(row.id, SECTION20_LAYOUT.valueX, 0, SECTION20_LAYOUT.valueWidth, 3, 1, { section20: row.id, size: 6.5 })),
-        valueField("establishedin", 22.6, 251.2, 40, 2, 1, { size: FONT.sizes.smallValue }),
-        valueField("datepicker2", 79, 251.2, 21, 2, 1, { date: true, size: FONT.sizes.smallValue }),
+        valueField("establishedin", 44, 247.5, 26, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("datepicker2", 84, 247.5, 16, 2, 1, { date: true, size: FONT.sizes.smallValue }),
         valueField("cashondelivery", 129, 248, 63, 2),
         valueField("goodsreceivedplace", 136, 267.8, 26, 4),
         valueField("goodsreceiveddate", 164, 267.8, 30, 4, 1, { date: true })
@@ -736,23 +741,57 @@
             });
         });
 
-        const conventionItems = HEADER_LAYOUT.convention.map((layout) => ({
-            ...layout,
-            text: translate(layout.language, "conventionText")
-        }));
-        const conventionFit = fitTextGroup(doc, conventionItems, {
-            size: FONT.sizes.convention,
-            minSize: FONT.sizes.minLabel,
-            maxLines: 4
-        });
+        const conv = HEADER_LAYOUT.convention;
+        let convFit = null;
 
-        for (const item of conventionFit.items) {
+        for (let size = conv.firstSize; size >= conv.minSize - 1e-9; size -= TEXT_METRICS.sizeStep) {
             doc.setFont(FONT.family, "normal");
-            doc.setTextColor(...copy.color);
-            doc.setFontSize(conventionFit.size);
+            doc.setFontSize(size);
+            const step = lineStep(size);
+            const ascent = TEXT_METRICS.ascenderRatio * size * TEXT_METRICS.pointToMm;
+            const descent = TEXT_METRICS.descenderRatio * size * TEXT_METRICS.pointToMm;
+            const items = LANGUAGES.map((language) => ({
+                lines: wrapText(doc, translate(language, "conventionText"), conv.maxWidth)
+            }));
+            const fitsLines = items.every((item) => item.lines.length <= conv.maxLinesPerLanguage);
+            const total = items.reduce(
+                (sum, item) => sum + (item.lines.length - 1) * step + ascent + descent + conv.gap,
+                -conv.gap
+            );
+
+            if (fitsLines && total <= conv.maxHeight) {
+                convFit = { size, step, ascent, items };
+                break;
+            }
+        }
+
+        if (!convFit) {
+            doc.setFont(FONT.family, "normal");
+            doc.setFontSize(conv.minSize);
+            const step = lineStep(conv.minSize);
+            const ascent = TEXT_METRICS.ascenderRatio * conv.minSize * TEXT_METRICS.pointToMm;
+            convFit = {
+                size: conv.minSize,
+                step,
+                ascent,
+                items: LANGUAGES.map((language) => ({
+                    lines: wrapText(doc, translate(language, "conventionText"), conv.maxWidth)
+                }))
+            };
+        }
+
+        doc.setFont(FONT.family, "normal");
+        doc.setTextColor(...copy.color);
+        doc.setFontSize(convFit.size);
+
+        let convCursor = conv.y;
+
+        for (const item of convFit.items) {
             item.lines.forEach((line, index) => {
-                doc.text(item.x, item.y + index * conventionFit.step, line);
+                doc.text(conv.x, convCursor + convFit.ascent + index * convFit.step, line);
             });
+            convCursor += (item.lines.length - 1) * convFit.step + convFit.ascent
+                + TEXT_METRICS.descenderRatio * convFit.size * TEXT_METRICS.pointToMm + conv.gap;
         }
 
         doc.setFont(FONT.family, "bold");
@@ -933,7 +972,9 @@
         doc.setFontSize(FONT.sizes.marker);
 
         for (const marker of VERTICAL_LAYOUT.markers) {
-            doc.text(VERTICAL_LAYOUT.markerX, marker.y, marker.text, null, VERTICAL_LAYOUT.leftAngle);
+            const width = doc.getTextWidth(marker.text);
+            const centerY = (marker.top + marker.bottom) / 2;
+            doc.text(VERTICAL_LAYOUT.markerX, centerY + width / 2, marker.text, null, VERTICAL_LAYOUT.leftAngle);
         }
     };
 
