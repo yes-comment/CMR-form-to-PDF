@@ -96,6 +96,7 @@ globalThis.translations = {
     goodsReceivedPlacePh: "Enter place",
     goodsReceivedDate: "Date",
     footerNote: "This program will generate four copies (sender, carrier, consignee, plus 1 extra copy).",
+    complianceNote: "Complies with the CMR Convention (Geneva, 1956), promulgated in Hungary by Decree-Law 3/1971.",
     generatePdf: "Generate PDF"
   },
   de: {
@@ -187,6 +188,7 @@ globalThis.translations = {
     goodsReceivedPlacePh: "Ort eingeben",
     goodsReceivedDate: "Datum",
     footerNote: "Dieses Programm erzeugt vier Exemplare (Absender, Frachtführer, Empfänger, plus 1 weiteres Exemplar).",
+    complianceNote: "Entspricht dem CMR-Übereinkommen (Genf, 1956), in Ungarn verkündet durch Gesetzesdekret 3/1971.",
     generatePdf: "PDF erstellen"
   },
   hu: {
@@ -278,6 +280,7 @@ globalThis.translations = {
     goodsReceivedPlacePh: "Hely megadása",
     goodsReceivedDate: "Időpont",
     footerNote: "A program négy példányt fog generálni (feladó, fuvarozó, címzett, plusz 1 példányt).",
+    complianceNote: "Megfelel a CMR Egyezménynek (Genf, 1956; Magyarországon az 1971. évi 3. tvr. hirdette ki).",
     generatePdf: "PDF generálás"
   }
 };

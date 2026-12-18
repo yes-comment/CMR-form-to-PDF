@@ -1002,6 +1002,16 @@
         }
     };
 
+    const drawComplianceNote = (doc, copy, translate) => {
+        const size = 4.5;
+        const step = lineStep(size);
+        withText(doc, { size, color: copy.color }, () => {
+            LANGUAGES.forEach((language, index) => {
+                doc.text(14, 290.5 + index * step, translate(language, "complianceNote"));
+            });
+        });
+    };
+
     const drawCopy = (doc, copy, values, translate) => {
         drawRects(doc, copy);
         drawHeader(doc, copy, translate);
@@ -1009,6 +1019,7 @@
         drawFields(doc, copy, translate);
         drawVerticalText(doc, copy);
         drawValues(doc, values, section20Rows);
+        drawComplianceNote(doc, copy, translate);
     };
 
     const generatePDF = () => {
