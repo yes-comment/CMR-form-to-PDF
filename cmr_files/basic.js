@@ -216,17 +216,17 @@
         columnStep: 2,
         leftAngle: 90,
         blocks: Object.freeze([
-            Object.freeze({ key: "responsibility", y: 231 }),
-            Object.freeze({ key: "including", y: 177 }),
-            Object.freeze({ key: "carrierFields", y: 132 })
+            Object.freeze({ key: "carrierFields", top: 49, bottom: 127 }),
+            Object.freeze({ key: "including", top: 127, bottom: 187 }),
+            Object.freeze({ key: "responsibility", top: 187, bottom: 257 })
         ]),
         adrX: 202,
         adrY: 90,
         adrAngle: -90,
         markerX: 12.9,
         markers: Object.freeze([
-            Object.freeze({ text: "1 - 15", top: 25, bottom: 252 }),
-            Object.freeze({ text: "19 + 20 + 22", top: 187, bottom: 287 })
+            Object.freeze({ text: "1 - 15", fields: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }),
+            Object.freeze({ text: "19 + 20 + 22", fields: [19, 20, 22] })
         ])
     });
 
@@ -950,11 +950,15 @@
     const drawVerticalText = (doc, copy) => {
         withText(doc, { size: FONT.sizes.vertical, color: copy.color }, () => {
             for (const block of VERTICAL_LAYOUT.blocks) {
+                const centerY = (block.top + block.bottom) / 2;
+
                 LANGUAGES.forEach((language, index) => {
+                    const text = PDF_TEXT[block.key][language];
+                    const width = textWidth(doc, text, FONT.sizes.vertical, false);
                     doc.text(
                         VERTICAL_LAYOUT.leftX + index * VERTICAL_LAYOUT.columnStep,
-                        block.y,
-                        PDF_TEXT[block.key][language],
+                        centerY + width / 2,
+                        text,
                         null,
                         VERTICAL_LAYOUT.leftAngle
                     );
@@ -974,8 +978,9 @@
 
         withText(doc, { bold: true, size: FONT.sizes.marker, color: copy.color }, () => {
             for (const marker of VERTICAL_LAYOUT.markers) {
+                const ys = marker.fields.map((number) => FIELDS.find((field) => field.number === number).at[1]);
+                const centerY = (Math.min(...ys) + Math.max(...ys)) / 2;
                 const width = textWidth(doc, marker.text, FONT.sizes.marker, true);
-                const centerY = (marker.top + marker.bottom) / 2;
                 doc.text(VERTICAL_LAYOUT.markerX, centerY + width / 2, marker.text, null, VERTICAL_LAYOUT.leftAngle);
             }
         });
