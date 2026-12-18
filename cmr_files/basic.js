@@ -206,7 +206,7 @@
                 suffix: ". A vastag vonallal keretezett mezők kitöltése a fuvarozó kötelezettsége."
             })
         }),
-        leftNoteRanges: Object.freeze(["1 - 15", "19 + 20 + 22"]),
+        leftNoteRanges: Object.freeze(["1 - 15", "19 + 21 + 22"]),
         adrNote: Object.freeze({
             en: "* In case of dangerous goods mention, besides the possible certification, on the last line of the column the particulars of the class, the number and the letter, if any.",
             de: "* Bei gefährlichen Gütern ist, außer der eventuellen Bescheinigung, auf der letzten Linie der Rubrik anzugeben: die Klasse, die Ziffer, sowie gegebenenfalls der Buchstabe.",
