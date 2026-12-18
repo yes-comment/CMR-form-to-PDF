@@ -1,1989 +1,1049 @@
-﻿function generatePDF() {
-    var jsPDFCtor = (typeof window !== "undefined" && window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : jsPDF;
-    var doc = new jsPDFCtor();
-	
-    var fat = 0.6;
-    var thin = 0.1;
-    var FONT = "helvetica";
-    if (typeof CMR_FONT_NORMAL_B64 !== "undefined") {
-        doc.addFileToVFS("CMR.ttf", CMR_FONT_NORMAL_B64);
-        doc.addFont("CMR.ttf", "CMR", "normal");
-        doc.addFileToVFS("CMR-Bold.ttf", CMR_FONT_BOLD_B64);
-        doc.addFont("CMR-Bold.ttf", "CMR", "bold");
-        FONT = "CMR";
-    }
-    doc.setFont(FONT);
-    
-    
-// 1. COPY FOR SENDER ==============================================================
-//=========================================================================================
-
-doc.setDrawColor(237, 23, 72);
-doc.setLineWidth(thin);
-
-doc.rect(14, 25, 182, 262); // main rectangle
-
-doc.setTextColor(237, 23, 72);
-doc.setFontSize(28);
-
-doc.setFont(FONT, "bold");
-doc.text(7, 25, '1');
-doc.setFontSize(6.5);
-doc.text(14, 20, 'Copy for sender');
-doc.text(14, 22, 'Exemplar für den Absender');
-doc.text(14, 24, 'Feladó példánya');
-
-doc.rect(105, 25, 91, 24);
-doc.setFont(FONT, "normal");
-doc.setFontSize(5.5);
-doc.text(108, 27, 'INTERNATIONAL CONSIGNMENT');
-doc.text(108, 29, 'INTERNATIONALER FRACHTBRIEF');
-doc.text(108, 31, 'NEMZETKÖZI FUVARLEVÉL');
-doc.setFontSize(5);
-doc.text(108, 45.6, 'A fuvarozásra eltérö megállapodás esetén is a Nemzetközi Árufuvarozási Egyezmény (CMR)');
-doc.text(108, 47.4, 'rendelkezései az irányadók.');
-doc.text(154, 37.5, 'Diese Beforderung unterliegt trotz einer gegen-');
-doc.text(154, 39.3, 'teiligen Abmachung den Bestimmungen des');
-doc.text(154, 41.1, 'Ubereinkommens uber den Beforderungsvertrag');
-doc.text(154, 42.9, 'im internationalen Strassenguterverkehr (CMR)');
-doc.text(108, 37.5, 'This carriage is subject notwithstanding any');
-doc.text(108, 39.3, 'clause to the contrary, to the Convention on');
-doc.text(108, 41.1, 'the Contract for the international Carriage of');
-doc.text(108, 42.9, 'goods by road (CMR)');
-
-doc.setFontSize(14);
-doc.setFont(FONT, "bold");
-doc.text(145, 33.5, 'CMR');
-doc.setFontSize(10);
-doc.text(159, 33, 'No:');
-
-// 1. SENDER
-doc.rect(14, 25, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 30, '1');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 27, 'Sender (name, address, country)');
-doc.text(21, 28.8, 'Absender (Name, Anschrift, Land)');
-doc.text(21, 30.6, 'Feladó (név, cím, ország)');
-
-// 2. CONSIGNEE
-doc.rect(14, 49, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 54, '2');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 51, 'Consignee (name, address, country)');
-doc.text(21, 52.8, 'Empfänger (Name, Anschrift, Land)');
-doc.text(21, 54.6, 'Átvevö (név, cím, ország)');
-
-// 3. PLACE OF DELIVERY
-doc.rect(14, 73, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 78, '3');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 75, 'Place of delivery of the goods (place, country)');
-doc.text(21, 76.8, 'Auslieferungsort des Gutes (Ort, Land)');
-doc.text(21, 78.6, 'Az áru kiszolgáltatási helye (hely, ország)');
-
-// 4. PLACE AND DATE OF LOADING
-doc.rect(14, 97, 91, 15);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 102, '4');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 99, 'Place and date taking over the goods (place, country, data)');
-doc.text(21, 100.8, 'Ort und Tag der Ubernahme des Gutes (Ort, Land, Datum)');
-doc.text(21, 102.6, 'Áru átvételének helye és idöpontja (hely, ország, idöpont)');
-
-// 5. DOCUMENTS ATTACHED
-doc.rect(14, 112, 91, 15);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 117, '5');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 114, 'Documents attached');
-doc.text(21, 115.8, 'Beigefügte Dokumente');
-doc.text(21, 117.6, 'Mellékelt okmányok');
-
-// 6. 7. 8. 9.
-doc.rect(14, 127, 113, 53);
-doc.rect(14, 180, 113, 7);
-
-// 6.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 133, '6');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(21, 130, 'Marks and Nos');
-doc.text(21, 131.8, 'Kennzeichen und Nummern');
-doc.text(21, 133.6, 'Jelzés és számok');
-
-doc.text(17, 182, 'Class');
-doc.text(17, 183.8, 'Klasse');
-doc.text(17, 185.6, 'Osztály');
-
-// 7.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(46, 133, '7');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(50, 130, 'Number of packages');
-doc.text(50, 131.8, 'Anzahl der Packstücke');
-doc.text(50, 133.6, 'Csomagok száma');
-
-doc.text(46, 182, 'Number');
-doc.text(46, 183.8, 'Ziffer');
-doc.text(46, 185.6, 'Szám');
-
-// 8.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(75, 133, '8');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(79, 130, 'Method of packing');
-doc.text(79, 131.8, 'Art der Verpackung');
-doc.text(79, 133.6, 'Csomagolás módja');
-
-doc.text(75, 182, 'Letter');
-doc.text(75, 183.8, 'Buchstabe');
-doc.text(75, 185.6, 'Betü');
-
-// 9.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(101, 133, '9');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(105, 130, 'Nature of the goods');
-doc.text(105, 131.8, 'Bezeichnung des Gutes');
-doc.text(105, 133.6, 'Áru megnevezése');
-
-doc.text(101, 182, '(ADR*)');
-
-// 10. STATISTICAL NUMBER
-doc.rect(127, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(128, 133, '10');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(134, 130, 'Statistical number');
-doc.text(134, 131.8, 'Statistiknummer');
-doc.text(134, 133.6, 'Statisztikai szám');
-
-// 11. GROSS WEIGHT
-doc.rect(150, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(151, 133, '11');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(157, 130, 'Gross weight in kg');
-doc.text(157, 131.8, 'Bruttogewicht in kg');
-doc.text(157, 133.6, 'Bruttó súly (kg)');
-
-// 12. VOLUME
-doc.rect(173, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(174, 133, '12');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(180, 130, 'Volume in m3');
-doc.text(180, 131.8, 'Umfang m3');
-doc.text(180, 133.6, 'Térfogat (m3)');
-
-// 13. SENDER'S INSTRUCTIONS
-doc.rect(14, 187, 88, 42);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 192, '13');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 189, 'Senders instructions');
-doc.text(21, 190.8, 'Anweisungen des Absenders');
-doc.text(21, 192.6, 'A feladó rendelkezései');
-
-// 14. CARRIAGE PAYMENT INSTRUCTIONS
-doc.rect(14, 229, 88, 14);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 234, '14');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 231, 'Instruction as to payment for carriage');
-doc.text(21, 232.8, 'Frachtzahlungsanweisungen');
-doc.text(21, 234.6, 'Fuvardíjfizetési rendelkezések');
-doc.text(21, 239.2, 'Carriage paid / Frei / Bérmentve');
-doc.text(21, 241, 'Carriage forward / Unfrei / Bérmentesítés nélkül');
-
-// 15. CASH ON DELIVERY
-doc.rect(102, 243, 94, 9);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 248, '15');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 246, 'Reimbursment');
-doc.text(110, 247.8, 'Rückerstattung');
-doc.text(110, 249.6, 'Visszatérítés');
-
-// 16. CARRIER
-doc.setLineWidth(fat);
-doc.rect(105, 49, 91, 78);
-doc.setLineWidth(thin);
-doc.rect(105, 49, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 54, '16');
-doc.setFontSize(5.5);
-doc.text(112, 71.5, 'REG. NO. / Kennzeichen / Rendszám :');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 51, 'Carrier (name, address, country)');
-doc.text(112, 52.8, 'Frachtführer (Name, Anschrift, Land)');
-doc.text(112, 54.6, 'Fuvarozó (név, cím, ország)');
-
-// 17. SUCCESSIVE CARRIERS
-doc.rect(105, 73, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 78, '17');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 75, 'Successive carriers (name, address, country)');
-doc.text(112, 76.8, 'Nachfolgende Frachtführer (Name, Anschrift, Land)');
-doc.text(112, 78.6, 'További fuvarozók (név, cím, ország)');
-
-// 18. CARRIER'S RESERVATIONS AND OBSERVATIONS
-doc.rect(105, 97, 91, 30);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 102, '18');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 99, 'Carrier’s reservations and observations');
-doc.text(112, 100.8, 'Vorbehalte und Bemerkungen des Frachtführers');
-doc.text(112, 102.6, 'Fuvarozó megjegyzései és fenntartásai');
-
-// 19. SPECIAL AGREEMENTS
-doc.rect(102, 187, 94, 22);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 192, '19');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 189, 'Special agreements');
-doc.text(110, 190.8, 'Besondere Vereinbarungen');
-doc.text(110, 192.6, 'Különleges megállapodások');
-
-// 20. CARRIAGE CHARGES
-doc.setLineWidth(fat);
-doc.rect(102, 209, 94, 34);
-doc.setLineWidth(thin);
-doc.rect(102, 209, 94, 7);
-doc.rect(102, 216, 94, 8);
-doc.rect(102, 224, 94, 10.5);
-doc.rect(102, 234.5, 94, 3.5);
-
-doc.rect(127, 209, 14, 34);
-doc.rect(127, 216, 69, 4);
-doc.rect(127, 224, 69, 3.5);
-doc.rect(127, 227.5, 69, 3.5);
-doc.rect(141, 209, 9, 34);
-doc.setLineWidth(fat);
-doc.rect(150, 209, 24, 34);
-doc.setLineWidth(thin);
-doc.rect(174, 209, 14, 34);
-doc.rect(150, 216, 12, 27);
-
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 214, '20');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 211, 'To be paid by');
-doc.text(110, 212.8, 'Zu zahlen vom');
-doc.text(110, 214.6, 'Fizetendö');
-doc.text(130, 211, 'Sender');
-doc.text(130, 212.8, 'Absender');
-doc.text(130, 214.6, 'Feladó');
-doc.text(158, 211, 'Currency');
-doc.text(158, 212.8, 'Währung');
-doc.text(158, 214.6, 'Pénznem');
-doc.text(176, 211, 'Consignee');
-doc.text(176, 212.8, 'Empfänger');
-doc.text(176, 214.6, 'Átvevö');
-
-doc.setFontSize(5);
-doc.text(103.5, 218, 'Carriage charges');
-doc.text(103.5, 219.5, '/ Fracht / Fuvarozási díj');
-doc.text(103.5, 221.7, 'Deductions / Ermäßigungen');
-doc.text(103.5, 223.2, '/ Kedvezmények');
-doc.text(103.5, 225.8, 'Balance / Zuschläge');
-doc.text(103.5, 227.3, '/ Egyenleg');
-doc.text(103.5, 229.1, 'Supplem. charges / ');
-doc.text(103.5, 230.5, 'Nebengebuhren / Egyéb költ.');
-doc.text(103.5, 232.3, 'Miscellaneous / Sonstiges /');
-doc.text(103.5, 233.8, 'Toldalékok');
-doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
-doc.text(103.5, 240.2, 'Total to be paid / ');
-doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
-
-doc.text(136, 217, document.getElementById("paidby_sender").value);
-doc.text(182, 217, document.getElementById("paidby_consignee").value);
-doc.text(162, 217, document.getElementById("currency").value);
-doc.text(112, 219.5, document.getElementById("carriagecharges").value);
-doc.text(112, 223.2, document.getElementById("deductions").value);
-doc.text(112, 227.3, document.getElementById("balance").value);
-doc.text(112, 230.5, document.getElementById("supplcharges").value);
-doc.text(112, 233.8, document.getElementById("miscellaneous").value);
-doc.text(112, 236.8, document.getElementById("insurance").value);
-doc.text(112, 241.7, document.getElementById("totalpaid").value);
-
-// 21. ESTABLISHED IN
-doc.setLineWidth(thin);
-doc.rect(14, 243, 88, 9);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 248, '21');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 245, 'Established in');
-doc.text(21, 246.8, 'Ausgefertigt in');
-doc.text(21, 248.6, 'Kiállítás helye');
-doc.text(67, 245, 'on');
-doc.text(67, 246.8, 'am');
-doc.text(67, 248.6, 'idöpontja');
-
-// 22. SIGNATURE AND STAMP OF THE SENDER
-doc.rect(14, 252, 60, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 257, '22');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(16, 281.6, 'Signature and stamp of the sender');
-doc.text(16, 283.4, 'Unterschrift und Stempel des Absenders');
-doc.text(16, 285.2, 'Feladó aláírása és bélyegzöje');
-
-// 23. SIGNATURE AND STAMP OF THE CARRIER
-doc.setLineWidth(fat);
-doc.rect(74, 252, 60, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(75, 257, '23');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(76, 281.6, 'Signature and stamp of the carrier');
-doc.text(76, 283.4, 'Unterschrift und Stempel des Frachtführers');
-doc.text(76, 285.2, 'Fuvarozó aláírása és bélyegzöje');
-
-// 24. GOODS RECEIVED
-doc.setLineWidth(thin);
-doc.rect(134, 252, 62, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(136, 257, '24');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(142, 255, 'Goods received / Gut empfangen');
-doc.text(142, 256.8, '/ Áru átvétele');
-doc.text(136, 261, 'Place');
-doc.text(136, 262.8, 'Ort');
-doc.text(136, 264.6, 'Hely');
-doc.text(164, 261, 'on');
-doc.text(164, 262.8, 'am');
-doc.text(164, 264.6, 'idöpont');
-doc.text(136, 267, document.getElementById("goodsreceivedplace").value);
-doc.text(164, 267, document.getElementById("goodsreceiveddate").value);
-doc.text(136, 281.6, 'Signature and stamp of the consignee');
-doc.text(136, 283.4, 'Unterschrift und Stempel des Empfängers');
-doc.text(136, 285.2, 'Átvevö aláírása és bélyegzöje');
-
-doc.text(14, 289.6, "Sic itur ad astra!");
-
-// VERTICAL TEXT:
-doc.setFontSize(4.5);
-doc.text(8.5, 231, "To be completed on the sender's responsibility", null, 90);
-doc.text(10.3, 231, 'Auszufüllen unter der Verantwortung des Absenders', null, 90);
-doc.text(12.1, 231, 'A feladó felelösségére kitöltendö', null, 90);
-
-doc.text(8.5, 177, 'including and', null, 90);
-doc.text(10.3, 177, 'einschließlich', null, 90);
-doc.text(12.1, 177, 'beleértve és', null, 90);
-
-doc.text(8.5, 132, 'The spaces framed with heavy lines must be filled by the carrier.', null, 90);
-doc.text(10.3, 132, 'Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden.', null, 90);
-doc.text(12.1, 132, 'A vastag vonallal keretezett mezök kitöltése a fuvarozó kötelezettsége.', null, 90);
-
-doc.text(202, 90, '* In case of dangerous goods mention, besides the possible certification, on the last line of the column the particulars of the class, the number and the letter, if any.', null, -90);
-doc.text(200.2, 90, '* Bei gefährlichen Gütern ist, außer der eventuellen Bescheinigung, auf der letzten Linie der Rubrik anzugeben: die Klasse, die Ziffer, sowie gegebenenfalls der Buchstabe.', null, -90);
-doc.text(198.4, 90, '* Veszélyes áruk esetén a lehetséges tanúsítványon kívül a legutolsó sorban meg kell adni: az osztályt, a számot és esetleg a betüt.', null, -90);
-
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(11.5, 191.5, '1 - 15', null, 90);
-doc.text(11.5, 163, '19 + 20 + 22', null, 90);    
-    
-    
-    // INPUTS:
-    
-    
-    doc.setFontSize(8);
-    doc.setFont(FONT, "normal");
-    doc.setTextColor(1, 1, 1);
-    doc.text(21, 35, document.getElementById("senderaddress").value);
-    doc.text(166, 33, document.getElementById("cmrnumber").value);
-    doc.text(21, 59, document.getElementById("consigneename").value);
-    doc.text(112, 59, document.getElementById("carrieraddress").value);
-    doc.text(150, 71.5, document.getElementById("vehiclereg").value);
-    doc.text(21, 83, document.getElementById("deliveryplace").value);
-    doc.text(112, 83, document.getElementById("nextcarriers").value);
-    doc.text(21, 107, document.getElementById("takingoverplace").value);
-    doc.text(112, 107, document.getElementById("carrierobservations").value);
-    doc.text(70, 107, document.getElementById("datepicker").value);
-    doc.text(21, 122, document.getElementById("documents").value);
-    
-    doc.text(21, 139, document.getElementById("6marks1").value);
-    doc.text(50, 139, document.getElementById("7number1").value);
-    doc.text(79, 139, document.getElementById("8method1").value);
-    doc.text(105, 139, document.getElementById("9nature1").value);
-    doc.text(134, 139, document.getElementById("10number1").value);
-    doc.text(157, 139, document.getElementById("11kg1").value);
-    doc.text(180, 139, document.getElementById("12volume1").value);
-    
-    doc.text(21, 146, document.getElementById("6marks2").value);
-    doc.text(50, 146, document.getElementById("7number2").value);
-    doc.text(79, 146, document.getElementById("8method2").value);
-    doc.text(105, 146, document.getElementById("9nature2").value);
-    doc.text(134, 146, document.getElementById("10number2").value);
-    doc.text(157, 146, document.getElementById("11kg2").value);
-    doc.text(180, 146, document.getElementById("12volume2").value);
-    
-    doc.text(21, 153, document.getElementById("6marks3").value);
-    doc.text(50, 153, document.getElementById("7number3").value);
-    doc.text(79, 153, document.getElementById("8method3").value);
-    doc.text(105, 153, document.getElementById("9nature3").value);
-    doc.text(134, 153, document.getElementById("10number3").value);
-    doc.text(157, 153, document.getElementById("11kg3").value);
-    doc.text(180, 153, document.getElementById("12volume3").value);
-    
-    doc.text(21, 160, document.getElementById("6marks4").value);
-    doc.text(50, 160, document.getElementById("7number4").value);
-    doc.text(79, 160, document.getElementById("8method4").value);
-    doc.text(105, 160, document.getElementById("9nature4").value);
-    doc.text(134, 160, document.getElementById("10number4").value);
-    doc.text(157, 160, document.getElementById("11kg4").value);
-    doc.text(180, 160, document.getElementById("12volume4").value);
-    
-    doc.text(25, 184.5, document.getElementById("6class").value);
-    doc.text(54, 184.5, document.getElementById("7number").value);
-    doc.text(85, 184.5, document.getElementById("8letter").value);
-    doc.text(109, 184.5, document.getElementById("9adr").value);
-    
-    doc.text(21, 197, document.getElementById("sendersinstructions").value);
-    doc.text(110, 197, document.getElementById("specialagreements").value);
-    
-    doc.text(57, 234, document.getElementById("carriageinstructions").value);
-    doc.text(67, 238, document.getElementById("carriagepaid").value);
-    doc.text(67, 242, document.getElementById("carriageforward").value);
-    
-    doc.text(38, 248, document.getElementById("establishedin").value);
-    doc.text(76, 248, document.getElementById("datepicker2").value);
-    doc.text(129, 248, document.getElementById("cashondelivery").value);
-    
-    // ==============================================================================================
-    
-	doc.addPage();
-
-     // 2. COPY FOR CONSIGNEE ==================================================================
-    //=========================================================================================
-
-    doc.setDrawColor(0, 130, 200);
-    doc.setLineWidth(thin);
-    
-    doc.rect(14, 25, 182, 262); // main rectangle
-
-    doc.setTextColor(0, 130, 200);
-    doc.setFontSize(28);
-
-doc.setFont(FONT, "bold");
-doc.text(7, 25, '1');
-doc.setFontSize(6.5);
-doc.text(14, 20, 'Copy for consignee');
-doc.text(14, 22, 'Exemplar fur den Empfanger');
-doc.text(14, 24, 'Átvevö példánya');
-
-doc.rect(105, 25, 91, 24);
-doc.setFont(FONT, "normal");
-doc.setFontSize(5.5);
-doc.text(108, 27, 'INTERNATIONAL CONSIGNMENT');
-doc.text(108, 29, 'INTERNATIONALER FRACHTBRIEF');
-doc.text(108, 31, 'NEMZETKÖZI FUVARLEVÉL');
-doc.setFontSize(5);
-doc.text(108, 45.6, 'A fuvarozásra eltérö megállapodás esetén is a Nemzetközi Árufuvarozási Egyezmény (CMR)');
-doc.text(108, 47.4, 'rendelkezései az irányadók.');
-doc.text(154, 37.5, 'Diese Beforderung unterliegt trotz einer gegen-');
-doc.text(154, 39.3, 'teiligen Abmachung den Bestimmungen des');
-doc.text(154, 41.1, 'Ubereinkommens uber den Beforderungsvertrag');
-doc.text(154, 42.9, 'im internationalen Strassenguterverkehr (CMR)');
-doc.text(108, 37.5, 'This carriage is subject notwithstanding any');
-doc.text(108, 39.3, 'clause to the contrary, to the Convention on');
-doc.text(108, 41.1, 'the Contract for the international Carriage of');
-doc.text(108, 42.9, 'goods by road (CMR)');
-
-doc.setFontSize(14);
-doc.setFont(FONT, "bold");
-doc.text(145, 33.5, 'CMR');
-doc.setFontSize(10);
-doc.text(159, 33, 'No:');
-
-// 1. SENDER
-doc.rect(14, 25, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 30, '1');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 27, 'Sender (name, address, country)');
-doc.text(21, 28.8, 'Absender (Name, Anschrift, Land)');
-doc.text(21, 30.6, 'Feladó (név, cím, ország)');
-
-// 2. CONSIGNEE
-doc.rect(14, 49, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 54, '2');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 51, 'Consignee (name, address, country)');
-doc.text(21, 52.8, 'Empfänger (Name, Anschrift, Land)');
-doc.text(21, 54.6, 'Átvevö (név, cím, ország)');
-
-// 3. PLACE OF DELIVERY
-doc.rect(14, 73, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 78, '3');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 75, 'Place of delivery of the goods (place, country)');
-doc.text(21, 76.8, 'Auslieferungsort des Gutes (Ort, Land)');
-doc.text(21, 78.6, 'Az áru kiszolgáltatási helye (hely, ország)');
-
-// 4. PLACE AND DATE OF LOADING
-doc.rect(14, 97, 91, 15);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 102, '4');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 99, 'Place and date taking over the goods (place, country, data)');
-doc.text(21, 100.8, 'Ort und Tag der Ubernahme des Gutes (Ort, Land, Datum)');
-doc.text(21, 102.6, 'Áru átvételének helye és idöpontja (hely, ország, idöpont)');
-
-// 5. DOCUMENTS ATTACHED
-doc.rect(14, 112, 91, 15);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 117, '5');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 114, 'Documents attached');
-doc.text(21, 115.8, 'Beigefügte Dokumente');
-doc.text(21, 117.6, 'Mellékelt okmányok');
-
-// 6. 7. 8. 9.
-doc.rect(14, 127, 113, 53);
-doc.rect(14, 180, 113, 7);
-
-// 6.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 133, '6');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(21, 130, 'Marks and Nos');
-doc.text(21, 131.8, 'Kennzeichen und Nummern');
-doc.text(21, 133.6, 'Jelzés és számok');
-
-doc.text(17, 182, 'Class');
-doc.text(17, 183.8, 'Klasse');
-doc.text(17, 185.6, 'Osztály');
-
-// 7.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(46, 133, '7');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(50, 130, 'Number of packages');
-doc.text(50, 131.8, 'Anzahl der Packstücke');
-doc.text(50, 133.6, 'Csomagok száma');
-
-doc.text(46, 182, 'Number');
-doc.text(46, 183.8, 'Ziffer');
-doc.text(46, 185.6, 'Szám');
-
-// 8.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(75, 133, '8');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(79, 130, 'Method of packing');
-doc.text(79, 131.8, 'Art der Verpackung');
-doc.text(79, 133.6, 'Csomagolás módja');
-
-doc.text(75, 182, 'Letter');
-doc.text(75, 183.8, 'Buchstabe');
-doc.text(75, 185.6, 'Betü');
-
-// 9.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(101, 133, '9');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(105, 130, 'Nature of the goods');
-doc.text(105, 131.8, 'Bezeichnung des Gutes');
-doc.text(105, 133.6, 'Áru megnevezése');
-
-doc.text(101, 182, '(ADR*)');
-
-// 10. STATISTICAL NUMBER
-doc.rect(127, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(128, 133, '10');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(134, 130, 'Statistical number');
-doc.text(134, 131.8, 'Statistiknummer');
-doc.text(134, 133.6, 'Statisztikai szám');
-
-// 11. GROSS WEIGHT
-doc.rect(150, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(151, 133, '11');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(157, 130, 'Gross weight in kg');
-doc.text(157, 131.8, 'Bruttogewicht in kg');
-doc.text(157, 133.6, 'Bruttó súly (kg)');
-
-// 12. VOLUME
-doc.rect(173, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(174, 133, '12');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(180, 130, 'Volume in m3');
-doc.text(180, 131.8, 'Umfang m3');
-doc.text(180, 133.6, 'Térfogat (m3)');
-
-// 13. SENDER'S INSTRUCTIONS
-doc.rect(14, 187, 88, 42);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 192, '13');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 189, 'Senders instructions');
-doc.text(21, 190.8, 'Anweisungen des Absenders');
-doc.text(21, 192.6, 'A feladó rendelkezései');
-
-// 14. CARRIAGE PAYMENT INSTRUCTIONS
-doc.rect(14, 229, 88, 14);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 234, '14');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 231, 'Instruction as to payment for carriage');
-doc.text(21, 232.8, 'Frachtzahlungsanweisungen');
-doc.text(21, 234.6, 'Fuvardíjfizetési rendelkezések');
-doc.text(21, 239.2, 'Carriage paid / Frei / Bérmentve');
-doc.text(21, 241, 'Carriage forward / Unfrei / Bérmentesítés nélkül');
-
-// 15. CASH ON DELIVERY
-doc.rect(102, 243, 94, 9);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 248, '15');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 246, 'Reimbursment');
-doc.text(110, 247.8, 'Rückerstattung');
-doc.text(110, 249.6, 'Visszatérítés');
-
-// 16. CARRIER
-doc.setLineWidth(fat);
-doc.rect(105, 49, 91, 78);
-doc.setLineWidth(thin);
-doc.rect(105, 49, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 54, '16');
-doc.setFontSize(5.5);
-doc.text(112, 71.5, 'REG. NO. / Kennzeichen / Rendszám :');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 51, 'Carrier (name, address, country)');
-doc.text(112, 52.8, 'Frachtführer (Name, Anschrift, Land)');
-doc.text(112, 54.6, 'Fuvarozó (név, cím, ország)');
-
-// 17. SUCCESSIVE CARRIERS
-doc.rect(105, 73, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 78, '17');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 75, 'Successive carriers (name, address, country)');
-doc.text(112, 76.8, 'Nachfolgende Frachtführer (Name, Anschrift, Land)');
-doc.text(112, 78.6, 'További fuvarozók (név, cím, ország)');
-
-// 18. CARRIER'S RESERVATIONS AND OBSERVATIONS
-doc.rect(105, 97, 91, 30);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 102, '18');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 99, 'Carrier’s reservations and observations');
-doc.text(112, 100.8, 'Vorbehalte und Bemerkungen des Frachtführers');
-doc.text(112, 102.6, 'Fuvarozó megjegyzései és fenntartásai');
-
-// 19. SPECIAL AGREEMENTS
-doc.rect(102, 187, 94, 22);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 192, '19');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 189, 'Special agreements');
-doc.text(110, 190.8, 'Besondere Vereinbarungen');
-doc.text(110, 192.6, 'Különleges megállapodások');
-
-// 20. CARRIAGE CHARGES
-doc.setLineWidth(fat);
-doc.rect(102, 209, 94, 34);
-doc.setLineWidth(thin);
-doc.rect(102, 209, 94, 7);
-doc.rect(102, 216, 94, 8);
-doc.rect(102, 224, 94, 10.5);
-doc.rect(102, 234.5, 94, 3.5);
-
-doc.rect(127, 209, 14, 34);
-doc.rect(127, 216, 69, 4);
-doc.rect(127, 224, 69, 3.5);
-doc.rect(127, 227.5, 69, 3.5);
-doc.rect(141, 209, 9, 34);
-doc.setLineWidth(fat);
-doc.rect(150, 209, 24, 34);
-doc.setLineWidth(thin);
-doc.rect(174, 209, 14, 34);
-doc.rect(150, 216, 12, 27);
-
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 214, '20');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 211, 'To be paid by');
-doc.text(110, 212.8, 'Zu zahlen vom');
-doc.text(110, 214.6, 'Fizetendö');
-doc.text(130, 211, 'Sender');
-doc.text(130, 212.8, 'Absender');
-doc.text(130, 214.6, 'Feladó');
-doc.text(158, 211, 'Currency');
-doc.text(158, 212.8, 'Währung');
-doc.text(158, 214.6, 'Pénznem');
-doc.text(176, 211, 'Consignee');
-doc.text(176, 212.8, 'Empfänger');
-doc.text(176, 214.6, 'Átvevö');
-
-doc.setFontSize(5);
-doc.text(103.5, 218, 'Carriage charges');
-doc.text(103.5, 219.5, '/ Fracht / Fuvarozási díj');
-doc.text(103.5, 221.7, 'Deductions / Ermäßigungen');
-doc.text(103.5, 223.2, '/ Kedvezmények');
-doc.text(103.5, 225.8, 'Balance / Zuschläge');
-doc.text(103.5, 227.3, '/ Egyenleg');
-doc.text(103.5, 229.1, 'Supplem. charges / ');
-doc.text(103.5, 230.5, 'Nebengebuhren / Egyéb költ.');
-doc.text(103.5, 232.3, 'Miscellaneous / Sonstiges /');
-doc.text(103.5, 233.8, 'Toldalékok');
-doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
-doc.text(103.5, 240.2, 'Total to be paid / ');
-doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
-
-doc.text(136, 217, document.getElementById("paidby_sender").value);
-doc.text(182, 217, document.getElementById("paidby_consignee").value);
-doc.text(162, 217, document.getElementById("currency").value);
-doc.text(112, 219.5, document.getElementById("carriagecharges").value);
-doc.text(112, 223.2, document.getElementById("deductions").value);
-doc.text(112, 227.3, document.getElementById("balance").value);
-doc.text(112, 230.5, document.getElementById("supplcharges").value);
-doc.text(112, 233.8, document.getElementById("miscellaneous").value);
-doc.text(112, 236.8, document.getElementById("insurance").value);
-doc.text(112, 241.7, document.getElementById("totalpaid").value);
-
-// 21. ESTABLISHED IN
-doc.setLineWidth(thin);
-doc.rect(14, 243, 88, 9);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 248, '21');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 245, 'Established in');
-doc.text(21, 246.8, 'Ausgefertigt in');
-doc.text(21, 248.6, 'Kiállítás helye');
-doc.text(67, 245, 'on');
-doc.text(67, 246.8, 'am');
-doc.text(67, 248.6, 'idöpontja');
-
-// 22. SIGNATURE AND STAMP OF THE SENDER
-doc.rect(14, 252, 60, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 257, '22');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(16, 281.6, 'Signature and stamp of the sender');
-doc.text(16, 283.4, 'Unterschrift und Stempel des Absenders');
-doc.text(16, 285.2, 'Feladó aláírása és bélyegzöje');
-
-// 23. SIGNATURE AND STAMP OF THE CARRIER
-doc.setLineWidth(fat);
-doc.rect(74, 252, 60, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(75, 257, '23');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(76, 281.6, 'Signature and stamp of the carrier');
-doc.text(76, 283.4, 'Unterschrift und Stempel des Frachtführers');
-doc.text(76, 285.2, 'Fuvarozó aláírása és bélyegzöje');
-
-// 24. GOODS RECEIVED
-doc.setLineWidth(thin);
-doc.rect(134, 252, 62, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(136, 257, '24');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(142, 255, 'Goods received / Gut empfangen');
-doc.text(142, 256.8, '/ Áru átvétele');
-doc.text(136, 261, 'Place');
-doc.text(136, 262.8, 'Ort');
-doc.text(136, 264.6, 'Hely');
-doc.text(164, 261, 'on');
-doc.text(164, 262.8, 'am');
-doc.text(164, 264.6, 'idöpont');
-doc.text(136, 267, document.getElementById("goodsreceivedplace").value);
-doc.text(164, 267, document.getElementById("goodsreceiveddate").value);
-doc.text(136, 281.6, 'Signature and stamp of the consignee');
-doc.text(136, 283.4, 'Unterschrift und Stempel des Empfängers');
-doc.text(136, 285.2, 'Átvevö aláírása és bélyegzöje');
-
-doc.text(14, 289.6, "Sic itur ad astra!");
-
-// VERTICAL TEXT:
-doc.setFontSize(4.5);
-doc.text(8.5, 231, "To be completed on the sender's responsibility", null, 90);
-doc.text(10.3, 231, 'Auszufüllen unter der Verantwortung des Absenders', null, 90);
-doc.text(12.1, 231, 'A feladó felelösségére kitöltendö', null, 90);
-
-doc.text(8.5, 177, 'including and', null, 90);
-doc.text(10.3, 177, 'einschließlich', null, 90);
-doc.text(12.1, 177, 'beleértve és', null, 90);
-
-doc.text(8.5, 132, 'The spaces framed with heavy lines must be filled by the carrier.', null, 90);
-doc.text(10.3, 132, 'Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden.', null, 90);
-doc.text(12.1, 132, 'A vastag vonallal keretezett mezök kitöltése a fuvarozó kötelezettsége.', null, 90);
-
-doc.text(202, 90, '* In case of dangerous goods mention, besides the possible certification, on the last line of the column the particulars of the class, the number and the letter, if any.', null, -90);
-doc.text(200.2, 90, '* Bei gefährlichen Gütern ist, außer der eventuellen Bescheinigung, auf der letzten Linie der Rubrik anzugeben: die Klasse, die Ziffer, sowie gegebenenfalls der Buchstabe.', null, -90);
-doc.text(198.4, 90, '* Veszélyes áruk esetén a lehetséges tanúsítványon kívül a legutolsó sorban meg kell adni: az osztályt, a számot és esetleg a betüt.', null, -90);
-
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(11.5, 191.5, '1 - 15', null, 90);
-doc.text(11.5, 163, '19 + 20 + 22', null, 90);      
-    
-    
-    // INPUTS:
-    
-    
-    doc.setFontSize(8);
-    doc.setFont(FONT, "normal");
-    doc.setTextColor(1, 1, 1);
-    doc.text(21, 35, document.getElementById("senderaddress").value);
-    doc.text(166, 33, document.getElementById("cmrnumber").value);
-    doc.text(21, 59, document.getElementById("consigneename").value);
-    doc.text(112, 59, document.getElementById("carrieraddress").value);
-    doc.text(150, 71.5, document.getElementById("vehiclereg").value);
-    doc.text(21, 83, document.getElementById("deliveryplace").value);
-    doc.text(112, 83, document.getElementById("nextcarriers").value);
-    doc.text(21, 107, document.getElementById("takingoverplace").value);
-    doc.text(112, 107, document.getElementById("carrierobservations").value);
-    doc.text(70, 107, document.getElementById("datepicker").value);
-    doc.text(21, 122, document.getElementById("documents").value);
-    
-    doc.text(21, 139, document.getElementById("6marks1").value);
-    doc.text(50, 139, document.getElementById("7number1").value);
-    doc.text(79, 139, document.getElementById("8method1").value);
-    doc.text(105, 139, document.getElementById("9nature1").value);
-    doc.text(134, 139, document.getElementById("10number1").value);
-    doc.text(157, 139, document.getElementById("11kg1").value);
-    doc.text(180, 139, document.getElementById("12volume1").value);
-    
-    doc.text(21, 146, document.getElementById("6marks2").value);
-    doc.text(50, 146, document.getElementById("7number2").value);
-    doc.text(79, 146, document.getElementById("8method2").value);
-    doc.text(105, 146, document.getElementById("9nature2").value);
-    doc.text(134, 146, document.getElementById("10number2").value);
-    doc.text(157, 146, document.getElementById("11kg2").value);
-    doc.text(180, 146, document.getElementById("12volume2").value);
-    
-    doc.text(21, 153, document.getElementById("6marks3").value);
-    doc.text(50, 153, document.getElementById("7number3").value);
-    doc.text(79, 153, document.getElementById("8method3").value);
-    doc.text(105, 153, document.getElementById("9nature3").value);
-    doc.text(134, 153, document.getElementById("10number3").value);
-    doc.text(157, 153, document.getElementById("11kg3").value);
-    doc.text(180, 153, document.getElementById("12volume3").value);
-    
-    doc.text(21, 160, document.getElementById("6marks4").value);
-    doc.text(50, 160, document.getElementById("7number4").value);
-    doc.text(79, 160, document.getElementById("8method4").value);
-    doc.text(105, 160, document.getElementById("9nature4").value);
-    doc.text(134, 160, document.getElementById("10number4").value);
-    doc.text(157, 160, document.getElementById("11kg4").value);
-    doc.text(180, 160, document.getElementById("12volume4").value);
-    
-    doc.text(25, 184.5, document.getElementById("6class").value);
-    doc.text(54, 184.5, document.getElementById("7number").value);
-    doc.text(85, 184.5, document.getElementById("8letter").value);
-    doc.text(109, 184.5, document.getElementById("9adr").value);
-    
-    doc.text(21, 197, document.getElementById("sendersinstructions").value);
-    doc.text(110, 197, document.getElementById("specialagreements").value);
-    
-    doc.text(57, 234, document.getElementById("carriageinstructions").value);
-    doc.text(67, 238, document.getElementById("carriagepaid").value);
-    doc.text(67, 242, document.getElementById("carriageforward").value);
-    
-    doc.text(38, 248, document.getElementById("establishedin").value);
-    doc.text(76, 248, document.getElementById("datepicker2").value);
-    doc.text(129, 248, document.getElementById("cashondelivery").value);
-    
-    
-      // ==============================================================================================
-    
-	doc.addPage();
-
-     // 3. COPY FOR CARRIER ===================================================================
-    //=========================================================================================
-
-    doc.setDrawColor(0, 169, 79);
-    doc.setLineWidth(thin);
-    
-    doc.rect(14, 25, 182, 262); // main rectangle
-
-    doc.setTextColor(0, 169, 79);
-    doc.setFontSize(28);
-
-doc.setFont(FONT, "bold");
-doc.text(7, 25, '1');
-doc.setFontSize(6.5);
-doc.text(14, 20, 'Copy for carrier');
-doc.text(14, 22, 'Exemplar fur den Frachtfuhrer');
-doc.text(14, 24, 'Fuvarozó példánya');
-
-doc.rect(105, 25, 91, 24);
-doc.setFont(FONT, "normal");
-doc.setFontSize(5.5);
-doc.text(108, 27, 'INTERNATIONAL CONSIGNMENT');
-doc.text(108, 29, 'INTERNATIONALER FRACHTBRIEF');
-doc.text(108, 31, 'NEMZETKÖZI FUVARLEVÉL');
-doc.setFontSize(5);
-doc.text(108, 45.6, 'A fuvarozásra eltérö megállapodás esetén is a Nemzetközi Árufuvarozási Egyezmény (CMR)');
-doc.text(108, 47.4, 'rendelkezései az irányadók.');
-doc.text(154, 37.5, 'Diese Beforderung unterliegt trotz einer gegen-');
-doc.text(154, 39.3, 'teiligen Abmachung den Bestimmungen des');
-doc.text(154, 41.1, 'Ubereinkommens uber den Beforderungsvertrag');
-doc.text(154, 42.9, 'im internationalen Strassenguterverkehr (CMR)');
-doc.text(108, 37.5, 'This carriage is subject notwithstanding any');
-doc.text(108, 39.3, 'clause to the contrary, to the Convention on');
-doc.text(108, 41.1, 'the Contract for the international Carriage of');
-doc.text(108, 42.9, 'goods by road (CMR)');
-
-doc.setFontSize(14);
-doc.setFont(FONT, "bold");
-doc.text(145, 33.5, 'CMR');
-doc.setFontSize(10);
-doc.text(159, 33, 'No:');
-
-// 1. SENDER
-doc.rect(14, 25, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 30, '1');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 27, 'Sender (name, address, country)');
-doc.text(21, 28.8, 'Absender (Name, Anschrift, Land)');
-doc.text(21, 30.6, 'Feladó (név, cím, ország)');
-
-// 2. CONSIGNEE
-doc.rect(14, 49, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 54, '2');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 51, 'Consignee (name, address, country)');
-doc.text(21, 52.8, 'Empfänger (Name, Anschrift, Land)');
-doc.text(21, 54.6, 'Átvevö (név, cím, ország)');
-
-// 3. PLACE OF DELIVERY
-doc.rect(14, 73, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 78, '3');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 75, 'Place of delivery of the goods (place, country)');
-doc.text(21, 76.8, 'Auslieferungsort des Gutes (Ort, Land)');
-doc.text(21, 78.6, 'Az áru kiszolgáltatási helye (hely, ország)');
-
-// 4. PLACE AND DATE OF LOADING
-doc.rect(14, 97, 91, 15);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 102, '4');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 99, 'Place and date taking over the goods (place, country, data)');
-doc.text(21, 100.8, 'Ort und Tag der Ubernahme des Gutes (Ort, Land, Datum)');
-doc.text(21, 102.6, 'Áru átvételének helye és idöpontja (hely, ország, idöpont)');
-
-// 5. DOCUMENTS ATTACHED
-doc.rect(14, 112, 91, 15);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 117, '5');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 114, 'Documents attached');
-doc.text(21, 115.8, 'Beigefügte Dokumente');
-doc.text(21, 117.6, 'Mellékelt okmányok');
-
-// 6. 7. 8. 9.
-doc.rect(14, 127, 113, 53);
-doc.rect(14, 180, 113, 7);
-
-// 6.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 133, '6');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(21, 130, 'Marks and Nos');
-doc.text(21, 131.8, 'Kennzeichen und Nummern');
-doc.text(21, 133.6, 'Jelzés és számok');
-
-doc.text(17, 182, 'Class');
-doc.text(17, 183.8, 'Klasse');
-doc.text(17, 185.6, 'Osztály');
-
-// 7.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(46, 133, '7');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(50, 130, 'Number of packages');
-doc.text(50, 131.8, 'Anzahl der Packstücke');
-doc.text(50, 133.6, 'Csomagok száma');
-
-doc.text(46, 182, 'Number');
-doc.text(46, 183.8, 'Ziffer');
-doc.text(46, 185.6, 'Szám');
-
-// 8.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(75, 133, '8');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(79, 130, 'Method of packing');
-doc.text(79, 131.8, 'Art der Verpackung');
-doc.text(79, 133.6, 'Csomagolás módja');
-
-doc.text(75, 182, 'Letter');
-doc.text(75, 183.8, 'Buchstabe');
-doc.text(75, 185.6, 'Betü');
-
-// 9.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(101, 133, '9');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(105, 130, 'Nature of the goods');
-doc.text(105, 131.8, 'Bezeichnung des Gutes');
-doc.text(105, 133.6, 'Áru megnevezése');
-
-doc.text(101, 182, '(ADR*)');
-
-// 10. STATISTICAL NUMBER
-doc.rect(127, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(128, 133, '10');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(134, 130, 'Statistical number');
-doc.text(134, 131.8, 'Statistiknummer');
-doc.text(134, 133.6, 'Statisztikai szám');
-
-// 11. GROSS WEIGHT
-doc.rect(150, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(151, 133, '11');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(157, 130, 'Gross weight in kg');
-doc.text(157, 131.8, 'Bruttogewicht in kg');
-doc.text(157, 133.6, 'Bruttó súly (kg)');
-
-// 12. VOLUME
-doc.rect(173, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(174, 133, '12');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(180, 130, 'Volume in m3');
-doc.text(180, 131.8, 'Umfang m3');
-doc.text(180, 133.6, 'Térfogat (m3)');
-
-// 13. SENDER'S INSTRUCTIONS
-doc.rect(14, 187, 88, 42);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 192, '13');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 189, 'Senders instructions');
-doc.text(21, 190.8, 'Anweisungen des Absenders');
-doc.text(21, 192.6, 'A feladó rendelkezései');
-
-// 14. CARRIAGE PAYMENT INSTRUCTIONS
-doc.rect(14, 229, 88, 14);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 234, '14');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 231, 'Instruction as to payment for carriage');
-doc.text(21, 232.8, 'Frachtzahlungsanweisungen');
-doc.text(21, 234.6, 'Fuvardíjfizetési rendelkezések');
-doc.text(21, 239.2, 'Carriage paid / Frei / Bérmentve');
-doc.text(21, 241, 'Carriage forward / Unfrei / Bérmentesítés nélkül');
-
-// 15. CASH ON DELIVERY
-doc.rect(102, 243, 94, 9);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 248, '15');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 246, 'Reimbursment');
-doc.text(110, 247.8, 'Rückerstattung');
-doc.text(110, 249.6, 'Visszatérítés');
-
-// 16. CARRIER
-doc.setLineWidth(fat);
-doc.rect(105, 49, 91, 78);
-doc.setLineWidth(thin);
-doc.rect(105, 49, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 54, '16');
-doc.setFontSize(5.5);
-doc.text(112, 71.5, 'REG. NO. / Kennzeichen / Rendszám :');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 51, 'Carrier (name, address, country)');
-doc.text(112, 52.8, 'Frachtführer (Name, Anschrift, Land)');
-doc.text(112, 54.6, 'Fuvarozó (név, cím, ország)');
-
-// 17. SUCCESSIVE CARRIERS
-doc.rect(105, 73, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 78, '17');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 75, 'Successive carriers (name, address, country)');
-doc.text(112, 76.8, 'Nachfolgende Frachtführer (Name, Anschrift, Land)');
-doc.text(112, 78.6, 'További fuvarozók (név, cím, ország)');
-
-// 18. CARRIER'S RESERVATIONS AND OBSERVATIONS
-doc.rect(105, 97, 91, 30);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 102, '18');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 99, 'Carrier’s reservations and observations');
-doc.text(112, 100.8, 'Vorbehalte und Bemerkungen des Frachtführers');
-doc.text(112, 102.6, 'Fuvarozó megjegyzései és fenntartásai');
-
-// 19. SPECIAL AGREEMENTS
-doc.rect(102, 187, 94, 22);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 192, '19');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 189, 'Special agreements');
-doc.text(110, 190.8, 'Besondere Vereinbarungen');
-doc.text(110, 192.6, 'Különleges megállapodások');
-
-// 20. CARRIAGE CHARGES
-doc.setLineWidth(fat);
-doc.rect(102, 209, 94, 34);
-doc.setLineWidth(thin);
-doc.rect(102, 209, 94, 7);
-doc.rect(102, 216, 94, 8);
-doc.rect(102, 224, 94, 10.5);
-doc.rect(102, 234.5, 94, 3.5);
-
-doc.rect(127, 209, 14, 34);
-doc.rect(127, 216, 69, 4);
-doc.rect(127, 224, 69, 3.5);
-doc.rect(127, 227.5, 69, 3.5);
-doc.rect(141, 209, 9, 34);
-doc.setLineWidth(fat);
-doc.rect(150, 209, 24, 34);
-doc.setLineWidth(thin);
-doc.rect(174, 209, 14, 34);
-doc.rect(150, 216, 12, 27);
-
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 214, '20');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 211, 'To be paid by');
-doc.text(110, 212.8, 'Zu zahlen vom');
-doc.text(110, 214.6, 'Fizetendö');
-doc.text(130, 211, 'Sender');
-doc.text(130, 212.8, 'Absender');
-doc.text(130, 214.6, 'Feladó');
-doc.text(158, 211, 'Currency');
-doc.text(158, 212.8, 'Währung');
-doc.text(158, 214.6, 'Pénznem');
-doc.text(176, 211, 'Consignee');
-doc.text(176, 212.8, 'Empfänger');
-doc.text(176, 214.6, 'Átvevö');
-
-doc.setFontSize(5);
-doc.text(103.5, 218, 'Carriage charges');
-doc.text(103.5, 219.5, '/ Fracht / Fuvarozási díj');
-doc.text(103.5, 221.7, 'Deductions / Ermäßigungen');
-doc.text(103.5, 223.2, '/ Kedvezmények');
-doc.text(103.5, 225.8, 'Balance / Zuschläge');
-doc.text(103.5, 227.3, '/ Egyenleg');
-doc.text(103.5, 229.1, 'Supplem. charges / ');
-doc.text(103.5, 230.5, 'Nebengebuhren / Egyéb költ.');
-doc.text(103.5, 232.3, 'Miscellaneous / Sonstiges /');
-doc.text(103.5, 233.8, 'Toldalékok');
-doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
-doc.text(103.5, 240.2, 'Total to be paid / ');
-doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
-
-doc.text(136, 217, document.getElementById("paidby_sender").value);
-doc.text(182, 217, document.getElementById("paidby_consignee").value);
-doc.text(162, 217, document.getElementById("currency").value);
-doc.text(112, 219.5, document.getElementById("carriagecharges").value);
-doc.text(112, 223.2, document.getElementById("deductions").value);
-doc.text(112, 227.3, document.getElementById("balance").value);
-doc.text(112, 230.5, document.getElementById("supplcharges").value);
-doc.text(112, 233.8, document.getElementById("miscellaneous").value);
-doc.text(112, 236.8, document.getElementById("insurance").value);
-doc.text(112, 241.7, document.getElementById("totalpaid").value);
-
-// 21. ESTABLISHED IN
-doc.setLineWidth(thin);
-doc.rect(14, 243, 88, 9);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 248, '21');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 245, 'Established in');
-doc.text(21, 246.8, 'Ausgefertigt in');
-doc.text(21, 248.6, 'Kiállítás helye');
-doc.text(67, 245, 'on');
-doc.text(67, 246.8, 'am');
-doc.text(67, 248.6, 'idöpontja');
-
-// 22. SIGNATURE AND STAMP OF THE SENDER
-doc.rect(14, 252, 60, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 257, '22');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(16, 281.6, 'Signature and stamp of the sender');
-doc.text(16, 283.4, 'Unterschrift und Stempel des Absenders');
-doc.text(16, 285.2, 'Feladó aláírása és bélyegzöje');
-
-// 23. SIGNATURE AND STAMP OF THE CARRIER
-doc.setLineWidth(fat);
-doc.rect(74, 252, 60, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(75, 257, '23');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(76, 281.6, 'Signature and stamp of the carrier');
-doc.text(76, 283.4, 'Unterschrift und Stempel des Frachtführers');
-doc.text(76, 285.2, 'Fuvarozó aláírása és bélyegzöje');
-
-// 24. GOODS RECEIVED
-doc.setLineWidth(thin);
-doc.rect(134, 252, 62, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(136, 257, '24');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(142, 255, 'Goods received / Gut empfangen');
-doc.text(142, 256.8, '/ Áru átvétele');
-doc.text(136, 261, 'Place');
-doc.text(136, 262.8, 'Ort');
-doc.text(136, 264.6, 'Hely');
-doc.text(164, 261, 'on');
-doc.text(164, 262.8, 'am');
-doc.text(164, 264.6, 'idöpont');
-doc.text(136, 267, document.getElementById("goodsreceivedplace").value);
-doc.text(164, 267, document.getElementById("goodsreceiveddate").value);
-doc.text(136, 281.6, 'Signature and stamp of the consignee');
-doc.text(136, 283.4, 'Unterschrift und Stempel des Empfängers');
-doc.text(136, 285.2, 'Átvevö aláírása és bélyegzöje');
-
-doc.text(14, 289.6, "Sic itur ad astra!");
-
-// VERTICAL TEXT:
-doc.setFontSize(4.5);
-doc.text(8.5, 231, "To be completed on the sender's responsibility", null, 90);
-doc.text(10.3, 231, 'Auszufüllen unter der Verantwortung des Absenders', null, 90);
-doc.text(12.1, 231, 'A feladó felelösségére kitöltendö', null, 90);
-
-doc.text(8.5, 177, 'including and', null, 90);
-doc.text(10.3, 177, 'einschließlich', null, 90);
-doc.text(12.1, 177, 'beleértve és', null, 90);
-
-doc.text(8.5, 132, 'The spaces framed with heavy lines must be filled by the carrier.', null, 90);
-doc.text(10.3, 132, 'Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden.', null, 90);
-doc.text(12.1, 132, 'A vastag vonallal keretezett mezök kitöltése a fuvarozó kötelezettsége.', null, 90);
-
-doc.text(202, 90, '* In case of dangerous goods mention, besides the possible certification, on the last line of the column the particulars of the class, the number and the letter, if any.', null, -90);
-doc.text(200.2, 90, '* Bei gefährlichen Gütern ist, außer der eventuellen Bescheinigung, auf der letzten Linie der Rubrik anzugeben: die Klasse, die Ziffer, sowie gegebenenfalls der Buchstabe.', null, -90);
-doc.text(198.4, 90, '* Veszélyes áruk esetén a lehetséges tanúsítványon kívül a legutolsó sorban meg kell adni: az osztályt, a számot és esetleg a betüt.', null, -90);
-
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(11.5, 191.5, '1 - 15', null, 90);
-doc.text(11.5, 163, '19 + 20 + 22', null, 90);      
-    
-    
-    // INPUTS:
-    
-    
-    doc.setFontSize(8);
-    doc.setFont(FONT, "normal");
-    doc.setTextColor(1, 1, 1);
-    doc.text(21, 35, document.getElementById("senderaddress").value);
-    doc.text(166, 33, document.getElementById("cmrnumber").value);
-    doc.text(21, 59, document.getElementById("consigneename").value);
-    doc.text(112, 59, document.getElementById("carrieraddress").value);
-    doc.text(150, 71.5, document.getElementById("vehiclereg").value);
-    doc.text(21, 83, document.getElementById("deliveryplace").value);
-    doc.text(112, 83, document.getElementById("nextcarriers").value);
-    doc.text(21, 107, document.getElementById("takingoverplace").value);
-    doc.text(112, 107, document.getElementById("carrierobservations").value);
-    doc.text(70, 107, document.getElementById("datepicker").value);
-    doc.text(21, 122, document.getElementById("documents").value);
-    
-    doc.text(21, 139, document.getElementById("6marks1").value);
-    doc.text(50, 139, document.getElementById("7number1").value);
-    doc.text(79, 139, document.getElementById("8method1").value);
-    doc.text(105, 139, document.getElementById("9nature1").value);
-    doc.text(134, 139, document.getElementById("10number1").value);
-    doc.text(157, 139, document.getElementById("11kg1").value);
-    doc.text(180, 139, document.getElementById("12volume1").value);
-    
-    doc.text(21, 146, document.getElementById("6marks2").value);
-    doc.text(50, 146, document.getElementById("7number2").value);
-    doc.text(79, 146, document.getElementById("8method2").value);
-    doc.text(105, 146, document.getElementById("9nature2").value);
-    doc.text(134, 146, document.getElementById("10number2").value);
-    doc.text(157, 146, document.getElementById("11kg2").value);
-    doc.text(180, 146, document.getElementById("12volume2").value);
-    
-    doc.text(21, 153, document.getElementById("6marks3").value);
-    doc.text(50, 153, document.getElementById("7number3").value);
-    doc.text(79, 153, document.getElementById("8method3").value);
-    doc.text(105, 153, document.getElementById("9nature3").value);
-    doc.text(134, 153, document.getElementById("10number3").value);
-    doc.text(157, 153, document.getElementById("11kg3").value);
-    doc.text(180, 153, document.getElementById("12volume3").value);
-    
-    doc.text(21, 160, document.getElementById("6marks4").value);
-    doc.text(50, 160, document.getElementById("7number4").value);
-    doc.text(79, 160, document.getElementById("8method4").value);
-    doc.text(105, 160, document.getElementById("9nature4").value);
-    doc.text(134, 160, document.getElementById("10number4").value);
-    doc.text(157, 160, document.getElementById("11kg4").value);
-    doc.text(180, 160, document.getElementById("12volume4").value);
-    
-    doc.text(25, 184.5, document.getElementById("6class").value);
-    doc.text(54, 184.5, document.getElementById("7number").value);
-    doc.text(85, 184.5, document.getElementById("8letter").value);
-    doc.text(109, 184.5, document.getElementById("9adr").value);
-    
-    doc.text(21, 197, document.getElementById("sendersinstructions").value);
-    doc.text(110, 197, document.getElementById("specialagreements").value);
-    
-    doc.text(57, 234, document.getElementById("carriageinstructions").value);
-    doc.text(67, 238, document.getElementById("carriagepaid").value);
-    doc.text(67, 242, document.getElementById("carriageforward").value);
-    
-    doc.text(38, 248, document.getElementById("establishedin").value);
-    doc.text(76, 248, document.getElementById("datepicker2").value);
-    doc.text(129, 248, document.getElementById("cashondelivery").value);
-    
-      // ==============================================================================================
-    
-	doc.addPage();
-
-     // 4. COPY ===============================================================================
-    //=========================================================================================
-
-    doc.setDrawColor(34, 30, 31);
-    doc.setLineWidth(thin);
-    
-    doc.rect(14, 25, 182, 262); // main rectangle
-
-    doc.setTextColor(34,30,31);
-    doc.setFontSize(28);
-
-doc.setFont(FONT, "bold");
-doc.text(7, 25, '4');
-doc.setFontSize(6.5);
-doc.text(14, 20, 'Extra copy');
-doc.text(14, 22, 'Zusätzliches Exemplar');
-doc.text(14, 24, 'További példány');
-
-doc.rect(105, 25, 91, 24);
-doc.setFont(FONT, "normal");
-doc.setFontSize(5.5);
-doc.text(108, 27, 'INTERNATIONAL CONSIGNMENT');
-doc.text(108, 29, 'INTERNATIONALER FRACHTBRIEF');
-doc.text(108, 31, 'NEMZETKÖZI FUVARLEVÉL');
-doc.setFontSize(5);
-doc.text(108, 45.6, 'A fuvarozásra eltérö megállapodás esetén is a Nemzetközi Árufuvarozási Egyezmény (CMR)');
-doc.text(108, 47.4, 'rendelkezései az irányadók.');
-doc.text(154, 37.5, 'Diese Beforderung unterliegt trotz einer gegen-');
-doc.text(154, 39.3, 'teiligen Abmachung den Bestimmungen des');
-doc.text(154, 41.1, 'Ubereinkommens uber den Beforderungsvertrag');
-doc.text(154, 42.9, 'im internationalen Strassenguterverkehr (CMR)');
-doc.text(108, 37.5, 'This carriage is subject notwithstanding any');
-doc.text(108, 39.3, 'clause to the contrary, to the Convention on');
-doc.text(108, 41.1, 'the Contract for the international Carriage of');
-doc.text(108, 42.9, 'goods by road (CMR)');
-
-doc.setFontSize(14);
-doc.setFont(FONT, "bold");
-doc.text(145, 33.5, 'CMR');
-doc.setFontSize(10);
-doc.text(159, 33, 'No:');
-
-// 1. SENDER
-doc.rect(14, 25, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 30, '1');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 27, 'Sender (name, address, country)');
-doc.text(21, 28.8, 'Absender (Name, Anschrift, Land)');
-doc.text(21, 30.6, 'Feladó (név, cím, ország)');
-
-// 2. CONSIGNEE
-doc.rect(14, 49, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 54, '2');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 51, 'Consignee (name, address, country)');
-doc.text(21, 52.8, 'Empfänger (Name, Anschrift, Land)');
-doc.text(21, 54.6, 'Átvevö (név, cím, ország)');
-
-// 3. PLACE OF DELIVERY
-doc.rect(14, 73, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 78, '3');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 75, 'Place of delivery of the goods (place, country)');
-doc.text(21, 76.8, 'Auslieferungsort des Gutes (Ort, Land)');
-doc.text(21, 78.6, 'Az áru kiszolgáltatási helye (hely, ország)');
-
-// 4. PLACE AND DATE OF LOADING
-doc.rect(14, 97, 91, 15);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 102, '4');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 99, 'Place and date taking over the goods (place, country, data)');
-doc.text(21, 100.8, 'Ort und Tag der Ubernahme des Gutes (Ort, Land, Datum)');
-doc.text(21, 102.6, 'Áru átvételének helye és idöpontja (hely, ország, idöpont)');
-
-// 5. DOCUMENTS ATTACHED
-doc.rect(14, 112, 91, 15);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 117, '5');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 114, 'Documents attached');
-doc.text(21, 115.8, 'Beigefügte Dokumente');
-doc.text(21, 117.6, 'Mellékelt okmányok');
-
-// 6. 7. 8. 9.
-doc.rect(14, 127, 113, 53);
-doc.rect(14, 180, 113, 7);
-
-// 6.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(17, 133, '6');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(21, 130, 'Marks and Nos');
-doc.text(21, 131.8, 'Kennzeichen und Nummern');
-doc.text(21, 133.6, 'Jelzés és számok');
-
-doc.text(17, 182, 'Class');
-doc.text(17, 183.8, 'Klasse');
-doc.text(17, 185.6, 'Osztály');
-
-// 7.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(46, 133, '7');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(50, 130, 'Number of packages');
-doc.text(50, 131.8, 'Anzahl der Packstücke');
-doc.text(50, 133.6, 'Csomagok száma');
-
-doc.text(46, 182, 'Number');
-doc.text(46, 183.8, 'Ziffer');
-doc.text(46, 185.6, 'Szám');
-
-// 8.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(75, 133, '8');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(79, 130, 'Method of packing');
-doc.text(79, 131.8, 'Art der Verpackung');
-doc.text(79, 133.6, 'Csomagolás módja');
-
-doc.text(75, 182, 'Letter');
-doc.text(75, 183.8, 'Buchstabe');
-doc.text(75, 185.6, 'Betü');
-
-// 9.
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(101, 133, '9');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(105, 130, 'Nature of the goods');
-doc.text(105, 131.8, 'Bezeichnung des Gutes');
-doc.text(105, 133.6, 'Áru megnevezése');
-
-doc.text(101, 182, '(ADR*)');
-
-// 10. STATISTICAL NUMBER
-doc.rect(127, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(128, 133, '10');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(134, 130, 'Statistical number');
-doc.text(134, 131.8, 'Statistiknummer');
-doc.text(134, 133.6, 'Statisztikai szám');
-
-// 11. GROSS WEIGHT
-doc.rect(150, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(151, 133, '11');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(157, 130, 'Gross weight in kg');
-doc.text(157, 131.8, 'Bruttogewicht in kg');
-doc.text(157, 133.6, 'Bruttó súly (kg)');
-
-// 12. VOLUME
-doc.rect(173, 127, 23, 53);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(174, 133, '12');
-doc.setFontSize(5);
-doc.setFont(FONT, "normal");
-doc.text(180, 130, 'Volume in m3');
-doc.text(180, 131.8, 'Umfang m3');
-doc.text(180, 133.6, 'Térfogat (m3)');
-
-// 13. SENDER'S INSTRUCTIONS
-doc.rect(14, 187, 88, 42);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 192, '13');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 189, 'Senders instructions');
-doc.text(21, 190.8, 'Anweisungen des Absenders');
-doc.text(21, 192.6, 'A feladó rendelkezései');
-
-// 14. CARRIAGE PAYMENT INSTRUCTIONS
-doc.rect(14, 229, 88, 14);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 234, '14');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 231, 'Instruction as to payment for carriage');
-doc.text(21, 232.8, 'Frachtzahlungsanweisungen');
-doc.text(21, 234.6, 'Fuvardíjfizetési rendelkezések');
-doc.text(21, 239.2, 'Carriage paid / Frei / Bérmentve');
-doc.text(21, 241, 'Carriage forward / Unfrei / Bérmentesítés nélkül');
-
-// 15. CASH ON DELIVERY
-doc.rect(102, 243, 94, 9);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 248, '15');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 246, 'Reimbursment');
-doc.text(110, 247.8, 'Rückerstattung');
-doc.text(110, 249.6, 'Visszatérítés');
-
-// 16. CARRIER
-doc.setLineWidth(fat);
-doc.rect(105, 49, 91, 78);
-doc.setLineWidth(thin);
-doc.rect(105, 49, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 54, '16');
-doc.setFontSize(5.5);
-doc.text(112, 71.5, 'REG. NO. / Kennzeichen / Rendszám :');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 51, 'Carrier (name, address, country)');
-doc.text(112, 52.8, 'Frachtführer (Name, Anschrift, Land)');
-doc.text(112, 54.6, 'Fuvarozó (név, cím, ország)');
-
-// 17. SUCCESSIVE CARRIERS
-doc.rect(105, 73, 91, 24);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 78, '17');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 75, 'Successive carriers (name, address, country)');
-doc.text(112, 76.8, 'Nachfolgende Frachtführer (Name, Anschrift, Land)');
-doc.text(112, 78.6, 'További fuvarozók (név, cím, ország)');
-
-// 18. CARRIER'S RESERVATIONS AND OBSERVATIONS
-doc.rect(105, 97, 91, 30);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(106, 102, '18');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(112, 99, 'Carrier’s reservations and observations');
-doc.text(112, 100.8, 'Vorbehalte und Bemerkungen des Frachtführers');
-doc.text(112, 102.6, 'Fuvarozó megjegyzései és fenntartásai');
-
-// 19. SPECIAL AGREEMENTS
-doc.rect(102, 187, 94, 22);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 192, '19');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 189, 'Special agreements');
-doc.text(110, 190.8, 'Besondere Vereinbarungen');
-doc.text(110, 192.6, 'Különleges megállapodások');
-
-// 20. CARRIAGE CHARGES
-doc.setLineWidth(fat);
-doc.rect(102, 209, 94, 34);
-doc.setLineWidth(thin);
-doc.rect(102, 209, 94, 7);
-doc.rect(102, 216, 94, 8);
-doc.rect(102, 224, 94, 10.5);
-doc.rect(102, 234.5, 94, 3.5);
-
-doc.rect(127, 209, 14, 34);
-doc.rect(127, 216, 69, 4);
-doc.rect(127, 224, 69, 3.5);
-doc.rect(127, 227.5, 69, 3.5);
-doc.rect(141, 209, 9, 34);
-doc.setLineWidth(fat);
-doc.rect(150, 209, 24, 34);
-doc.setLineWidth(thin);
-doc.rect(174, 209, 14, 34);
-doc.rect(150, 216, 12, 27);
-
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(103, 214, '20');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(110, 211, 'To be paid by');
-doc.text(110, 212.8, 'Zu zahlen vom');
-doc.text(110, 214.6, 'Fizetendö');
-doc.text(130, 211, 'Sender');
-doc.text(130, 212.8, 'Absender');
-doc.text(130, 214.6, 'Feladó');
-doc.text(158, 211, 'Currency');
-doc.text(158, 212.8, 'Währung');
-doc.text(158, 214.6, 'Pénznem');
-doc.text(176, 211, 'Consignee');
-doc.text(176, 212.8, 'Empfänger');
-doc.text(176, 214.6, 'Átvevö');
-
-doc.setFontSize(5);
-doc.text(103.5, 218, 'Carriage charges');
-doc.text(103.5, 219.5, '/ Fracht / Fuvarozási díj');
-doc.text(103.5, 221.7, 'Deductions / Ermäßigungen');
-doc.text(103.5, 223.2, '/ Kedvezmények');
-doc.text(103.5, 225.8, 'Balance / Zuschläge');
-doc.text(103.5, 227.3, '/ Egyenleg');
-doc.text(103.5, 229.1, 'Supplem. charges / ');
-doc.text(103.5, 230.5, 'Nebengebuhren / Egyéb költ.');
-doc.text(103.5, 232.3, 'Miscellaneous / Sonstiges /');
-doc.text(103.5, 233.8, 'Toldalékok');
-doc.text(103.5, 236.8, 'Insur. / Versicher. / Biztosít.');
-doc.text(103.5, 240.2, 'Total to be paid / ');
-doc.text(103.5, 241.7, 'Gesamtsumme / Végösszeg');
-
-doc.text(136, 217, document.getElementById("paidby_sender").value);
-doc.text(182, 217, document.getElementById("paidby_consignee").value);
-doc.text(162, 217, document.getElementById("currency").value);
-doc.text(112, 219.5, document.getElementById("carriagecharges").value);
-doc.text(112, 223.2, document.getElementById("deductions").value);
-doc.text(112, 227.3, document.getElementById("balance").value);
-doc.text(112, 230.5, document.getElementById("supplcharges").value);
-doc.text(112, 233.8, document.getElementById("miscellaneous").value);
-doc.text(112, 236.8, document.getElementById("insurance").value);
-doc.text(112, 241.7, document.getElementById("totalpaid").value);
-
-// 21. ESTABLISHED IN
-doc.setLineWidth(thin);
-doc.rect(14, 243, 88, 9);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 248, '21');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(21, 245, 'Established in');
-doc.text(21, 246.8, 'Ausgefertigt in');
-doc.text(21, 248.6, 'Kiállítás helye');
-doc.text(67, 245, 'on');
-doc.text(67, 246.8, 'am');
-doc.text(67, 248.6, 'idöpontja');
-
-// 22. SIGNATURE AND STAMP OF THE SENDER
-doc.rect(14, 252, 60, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(15, 257, '22');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(16, 281.6, 'Signature and stamp of the sender');
-doc.text(16, 283.4, 'Unterschrift und Stempel des Absenders');
-doc.text(16, 285.2, 'Feladó aláírása és bélyegzöje');
-
-// 23. SIGNATURE AND STAMP OF THE CARRIER
-doc.setLineWidth(fat);
-doc.rect(74, 252, 60, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(75, 257, '23');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(76, 281.6, 'Signature and stamp of the carrier');
-doc.text(76, 283.4, 'Unterschrift und Stempel des Frachtführers');
-doc.text(76, 285.2, 'Fuvarozó aláírása és bélyegzöje');
-
-// 24. GOODS RECEIVED
-doc.setLineWidth(thin);
-doc.rect(134, 252, 62, 35);
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(136, 257, '24');
-doc.setFontSize(5.5);
-doc.setFont(FONT, "normal");
-doc.text(142, 255, 'Goods received / Gut empfangen');
-doc.text(142, 256.8, '/ Áru átvétele');
-doc.text(136, 261, 'Place');
-doc.text(136, 262.8, 'Ort');
-doc.text(136, 264.6, 'Hely');
-doc.text(164, 261, 'on');
-doc.text(164, 262.8, 'am');
-doc.text(164, 264.6, 'idöpont');
-doc.text(136, 267, document.getElementById("goodsreceivedplace").value);
-doc.text(164, 267, document.getElementById("goodsreceiveddate").value);
-doc.text(136, 281.6, 'Signature and stamp of the consignee');
-doc.text(136, 283.4, 'Unterschrift und Stempel des Empfängers');
-doc.text(136, 285.2, 'Átvevö aláírása és bélyegzöje');
-
-doc.text(14, 289.6, "Sic itur ad astra!");
-
-// VERTICAL TEXT:
-doc.setFontSize(4.5);
-doc.text(8.5, 231, "To be completed on the sender's responsibility", null, 90);
-doc.text(10.3, 231, 'Auszufüllen unter der Verantwortung des Absenders', null, 90);
-doc.text(12.1, 231, 'A feladó felelösségére kitöltendö', null, 90);
-
-doc.text(8.5, 177, 'including and', null, 90);
-doc.text(10.3, 177, 'einschließlich', null, 90);
-doc.text(12.1, 177, 'beleértve és', null, 90);
-
-doc.text(8.5, 132, 'The spaces framed with heavy lines must be filled by the carrier.', null, 90);
-doc.text(10.3, 132, 'Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden.', null, 90);
-doc.text(12.1, 132, 'A vastag vonallal keretezett mezök kitöltése a fuvarozó kötelezettsége.', null, 90);
-
-doc.text(202, 90, '* In case of dangerous goods mention, besides the possible certification, on the last line of the column the particulars of the class, the number and the letter, if any.', null, -90);
-doc.text(200.2, 90, '* Bei gefährlichen Gütern ist, außer der eventuellen Bescheinigung, auf der letzten Linie der Rubrik anzugeben: die Klasse, die Ziffer, sowie gegebenenfalls der Buchstabe.', null, -90);
-doc.text(198.4, 90, '* Veszélyes áruk esetén a lehetséges tanúsítványon kívül a legutolsó sorban meg kell adni: az osztályt, a számot és esetleg a betüt.', null, -90);
-
-doc.setFontSize(13);
-doc.setFont(FONT, "bold");
-doc.text(11.5, 191.5, '1 - 15', null, 90);
-doc.text(11.5, 163, '19 + 20 + 22', null, 90);      
-    
-    
-    // INPUTS:
-    
-    
-    doc.setFontSize(8);
-    doc.setFont(FONT, "normal");
-    doc.setTextColor(1, 1, 1);
-    doc.text(21, 35, document.getElementById("senderaddress").value);
-    doc.text(166, 33, document.getElementById("cmrnumber").value);
-    doc.text(21, 59, document.getElementById("consigneename").value);
-    doc.text(112, 59, document.getElementById("carrieraddress").value);
-    doc.text(150, 71.5, document.getElementById("vehiclereg").value);
-    doc.text(21, 83, document.getElementById("deliveryplace").value);
-    doc.text(112, 83, document.getElementById("nextcarriers").value);
-    doc.text(21, 107, document.getElementById("takingoverplace").value);
-    doc.text(112, 107, document.getElementById("carrierobservations").value);
-    doc.text(70, 107, document.getElementById("datepicker").value);
-    doc.text(21, 122, document.getElementById("documents").value);
-    
-    doc.text(21, 139, document.getElementById("6marks1").value);
-    doc.text(50, 139, document.getElementById("7number1").value);
-    doc.text(79, 139, document.getElementById("8method1").value);
-    doc.text(105, 139, document.getElementById("9nature1").value);
-    doc.text(134, 139, document.getElementById("10number1").value);
-    doc.text(157, 139, document.getElementById("11kg1").value);
-    doc.text(180, 139, document.getElementById("12volume1").value);
-    
-    doc.text(21, 146, document.getElementById("6marks2").value);
-    doc.text(50, 146, document.getElementById("7number2").value);
-    doc.text(79, 146, document.getElementById("8method2").value);
-    doc.text(105, 146, document.getElementById("9nature2").value);
-    doc.text(134, 146, document.getElementById("10number2").value);
-    doc.text(157, 146, document.getElementById("11kg2").value);
-    doc.text(180, 146, document.getElementById("12volume2").value);
-    
-    doc.text(21, 153, document.getElementById("6marks3").value);
-    doc.text(50, 153, document.getElementById("7number3").value);
-    doc.text(79, 153, document.getElementById("8method3").value);
-    doc.text(105, 153, document.getElementById("9nature3").value);
-    doc.text(134, 153, document.getElementById("10number3").value);
-    doc.text(157, 153, document.getElementById("11kg3").value);
-    doc.text(180, 153, document.getElementById("12volume3").value);
-    
-    doc.text(21, 160, document.getElementById("6marks4").value);
-    doc.text(50, 160, document.getElementById("7number4").value);
-    doc.text(79, 160, document.getElementById("8method4").value);
-    doc.text(105, 160, document.getElementById("9nature4").value);
-    doc.text(134, 160, document.getElementById("10number4").value);
-    doc.text(157, 160, document.getElementById("11kg4").value);
-    doc.text(180, 160, document.getElementById("12volume4").value);
-    
-    doc.text(25, 184.5, document.getElementById("6class").value);
-    doc.text(54, 184.5, document.getElementById("7number").value);
-    doc.text(85, 184.5, document.getElementById("8letter").value);
-    doc.text(109, 184.5, document.getElementById("9adr").value);
-    
-    doc.text(21, 197, document.getElementById("sendersinstructions").value);
-    doc.text(110, 197, document.getElementById("specialagreements").value);
-    
-    doc.text(57, 234, document.getElementById("carriageinstructions").value);
-    doc.text(67, 238, document.getElementById("carriagepaid").value);
-    doc.text(67, 242, document.getElementById("carriageforward").value);
-    
-    doc.text(38, 248, document.getElementById("establishedin").value);
-    doc.text(76, 248, document.getElementById("datepicker2").value);
-    doc.text(129, 248, document.getElementById("cashondelivery").value);
-    
-    
-    
-	
-	// Save the PDF (include the CMR number in the filename when provided)
-	var cmrNo = (document.getElementById("cmrnumber").value || "").trim().replace(/[^A-Za-z0-9_-]/g, "");
-	doc.save(cmrNo ? "CMR_" + cmrNo + ".pdf" : "CMR_Consignment_Note.pdf");
-}
+// @ts-check
+(() => {
+    "use strict";
+
+    const PAGE = Object.freeze({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4"
+    });
+
+    const LANGUAGES = Object.freeze(["en", "de", "hu"]);
+
+    const COLORS = Object.freeze({
+        sender: [237, 23, 72],
+        consignee: [0, 130, 200],
+        carrier: [0, 169, 79],
+        extra: [34, 30, 31],
+        value: [0, 0, 0]
+    });
+
+    const LINE_WIDTHS = Object.freeze({
+        thin: 0.1,
+        fat: 0.6
+    });
+
+    const TEXT_METRICS = Object.freeze({
+        pointToMm: 0.3528,
+        ascenderRatio: 0.95,
+        descenderRatio: 0.25,
+        sizeStep: 0.25,
+        numberGutter: 1.2,
+        ellipsis: "…"
+    });
+
+    const lineStep = (size) => size * TEXT_METRICS.pointToMm * FONT.lineHeightFactor;
+
+    const FONT = Object.freeze({
+        family: "CMR",
+        normalFile: "CMR.ttf",
+        boldFile: "CMR-Bold.ttf",
+        lineHeightFactor: 1.15,
+        sizes: Object.freeze({
+            copyNumber: 28,
+            copyLabel: 6.5,
+            documentTitle: 5.5,
+            cmrTitle: 14,
+            cmrNumberLabel: 10,
+            fieldNumber: 13,
+            rangeNote: 6.5,
+            label: 5.5,
+            smallLabel: 5,
+            vertical: 4.5,
+            value: 8,
+            smallValue: 6,
+            minValue: 4.5,
+            minLabel: 4
+        })
+    });
+
+    const COPIES = Object.freeze([
+        Object.freeze({
+            number: 1,
+            color: COLORS.sender,
+            labels: Object.freeze({
+                en: "Copy for sender",
+                de: "Exemplar für den Absender",
+                hu: "Feladó példánya"
+            })
+        }),
+        Object.freeze({
+            number: 2,
+            color: COLORS.consignee,
+            labels: Object.freeze({
+                en: "Copy for consignee",
+                de: "Exemplar für den Empfänger",
+                hu: "Átvevő példánya"
+            })
+        }),
+        Object.freeze({
+            number: 3,
+            color: COLORS.carrier,
+            labels: Object.freeze({
+                en: "Copy for carrier",
+                de: "Exemplar für den Frachtführer",
+                hu: "Fuvarozó példánya"
+            })
+        }),
+        Object.freeze({
+            number: 4,
+            color: COLORS.extra,
+            labels: Object.freeze({
+                en: "Extra copy",
+                de: "Zusätzliches Exemplar",
+                hu: "További példány"
+            })
+        })
+    ]);
+
+    const RECTS = Object.freeze({
+        main: [14, 25, 182, 262],
+        documentHeader: [105, 25, 91, 24],
+        sender: [14, 25, 91, 24],
+        consignee: [14, 49, 91, 24],
+        delivery: [14, 73, 91, 24],
+        takingOver: [14, 97, 91, 15],
+        documents: [14, 112, 91, 15],
+        goods: [14, 127, 113, 53],
+        adr: [14, 180, 113, 7],
+        statisticalNumber: [127, 127, 23, 53],
+        grossWeight: [150, 127, 23, 53],
+        volume: [173, 127, 23, 53],
+        senderInstructions: [14, 187, 88, 42],
+        paymentInstructions: [14, 229, 88, 14],
+        cashOnDelivery: [102, 243, 94, 9],
+        carrierOuter: [105, 49, 91, 78],
+        carrierInner: [105, 49, 91, 24],
+        successiveCarriers: [105, 73, 91, 24],
+        carrierReservations: [105, 97, 91, 30],
+        specialAgreements: [102, 187, 94, 22],
+        chargesOuter: [102, 209, 94, 34],
+        chargesHeader: [102, 209, 94, 7],
+        chargesLabelRule: [135, 209, 135, 243],
+        chargesSenderRule: [155, 209, 155, 216],
+        chargesConsigneeRule: [175, 209, 175, 216],
+        established: [14, 243, 88, 9],
+        senderSignature: [14, 252, 60, 35],
+        carrierSignature: [74, 252, 60, 35],
+        consigneeSignature: [134, 252, 62, 35]
+    });
+
+    /** @type {readonly RectLayoutItem[]} */
+    const RECT_LAYOUT = Object.freeze([
+        Object.freeze({ rect: RECTS.documentHeader, width: "thin" }),
+        Object.freeze({ rect: RECTS.sender, width: "thin" }),
+        Object.freeze({ rect: RECTS.consignee, width: "thin" }),
+        Object.freeze({ rect: RECTS.delivery, width: "thin" }),
+        Object.freeze({ rect: RECTS.takingOver, width: "thin" }),
+        Object.freeze({ rect: RECTS.documents, width: "thin" }),
+        Object.freeze({ rect: RECTS.goods, width: "thin" }),
+        Object.freeze({ rect: RECTS.adr, width: "thin" }),
+        Object.freeze({ rect: RECTS.statisticalNumber, width: "thin" }),
+        Object.freeze({ rect: RECTS.grossWeight, width: "thin" }),
+        Object.freeze({ rect: RECTS.volume, width: "thin" }),
+        Object.freeze({ rect: RECTS.senderInstructions, width: "thin" }),
+        Object.freeze({ rect: RECTS.paymentInstructions, width: "thin" }),
+        Object.freeze({ rect: RECTS.cashOnDelivery, width: "thin" }),
+        Object.freeze({ rect: RECTS.carrierOuter, width: "fat" }),
+        Object.freeze({ rect: RECTS.carrierInner, width: "thin" }),
+        Object.freeze({ rect: RECTS.successiveCarriers, width: "thin" }),
+        Object.freeze({ rect: RECTS.carrierReservations, width: "thin" }),
+        Object.freeze({ rect: RECTS.specialAgreements, width: "thin" }),
+        Object.freeze({ rect: RECTS.chargesOuter, width: "fat" }),
+        Object.freeze({ rect: RECTS.chargesHeader, width: "thin" }),
+        Object.freeze({ line: RECTS.chargesLabelRule, width: "thin" }),
+        Object.freeze({ line: RECTS.chargesSenderRule, width: "thin" }),
+        Object.freeze({ line: RECTS.chargesConsigneeRule, width: "thin" }),
+        Object.freeze({ rect: RECTS.established, width: "thin" }),
+        Object.freeze({ rect: RECTS.senderSignature, width: "thin" }),
+        Object.freeze({ rect: RECTS.carrierSignature, width: "fat" }),
+        Object.freeze({ rect: RECTS.consigneeSignature, width: "thin" })
+    ]);
+
+    const HEADER_LAYOUT = Object.freeze({
+        copyNumberAt: Object.freeze([7, 25]),
+        copyLabelX: 14,
+        copyLabelY: 18.5,
+        documentTitleX: 108,
+        documentTitleY: 27,
+        documentTitleWidth: 86,
+        documentTitleHeight: 3,
+        convention: Object.freeze({
+            x: 108,
+            y: 37.6,
+            maxWidth: 86,
+            maxHeight: 11.4,
+            gap: 0.2,
+            maxLinesPerLanguage: 2,
+            firstSize: 5,
+            minSize: 4.25
+        }),
+        cmrTitleAt: Object.freeze([145, 31.5]),
+        cmrNumberLabelAt: Object.freeze([159, 31])
+    });
+
+    const PDF_TEXT = Object.freeze({
+        on: Object.freeze({ en: "on", de: "am", hu: "időpontja" }),
+        goodsReceived: Object.freeze({
+            en: "Goods received",
+            de: "Gut empfangen",
+            hu: "Áru átvétele"
+        }),
+        leftNote: Object.freeze({
+            en: Object.freeze({
+                prefix: "To be completed on the sender's responsibility: ",
+                mid: " including / and ",
+                suffix: ". The spaces framed with heavy lines must be filled by the carrier."
+            }),
+            de: Object.freeze({
+                prefix: "Auszufüllen unter der Verantwortung des Absenders: ",
+                mid: " einschließlich / und ",
+                suffix: ". Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden."
+            }),
+            hu: Object.freeze({
+                prefix: "A feladó felelősségére kitöltendő: ",
+                mid: " beleértve és ",
+                suffix: ". A vastag vonallal keretezett mezők kitöltése a fuvarozó kötelezettsége."
+            })
+        }),
+        leftNoteRanges: Object.freeze(["1 - 15", "19 + 21 + 22"]),
+        adrNote: Object.freeze({
+            en: "* In case of dangerous goods mention, besides the possible certification, on the last line of the column the particulars of the class, the number and the letter, if any.",
+            de: "* Bei gefährlichen Gütern ist, außer der eventuellen Bescheinigung, auf der letzten Linie der Rubrik anzugeben: die Klasse, die Ziffer, sowie gegebenenfalls der Buchstabe.",
+            hu: "* Veszélyes áruk esetén a lehetséges tanúsítványon kívül a legutolsó sorban meg kell adni: az osztályt, a számot és esetleg a betűt."
+        })
+    });
+
+    const VERTICAL_LAYOUT = Object.freeze({
+        leftX: 7.3,
+        noteStep: 3,
+        columnStep: 1.9,
+        leftAngle: 90,
+        noteTop: 25,
+        noteBottom: 287,
+        adrX: 201,
+        adrY: 90,
+        adrAngle: -90
+    });
+
+    /** @typedef {{rect: number[], width: string} | {line: number[], width: string}} RectLayoutItem */
+    /** @typedef {{number: number, at: number[], labels: LabelSpec[], additionalLabels?: LabelSpec[]}} Field */
+    /** @typedef {{key: string, gutter?: boolean, x?: number, y: number, maxWidth: number, size: number, languages?: string[], source?: string, mode?: string, prefix?: string, suffix?: string, bold?: boolean, maxLines?: number, maxHeight?: number}} LabelSpec */
+    /** @typedef {{id: string, x: number, y: number, maxWidth: number, maxHeight: number, maxLines: number, maxLength?: number, min?: number, max?: number, date?: boolean, size?: number, section20?: string}} ValueField */
+
+    const GUTTER = Object.freeze({ gutter: true });
+
+    /**
+     * @param {string} key
+     * @param {{x: number} | {gutter: true}} position
+     * @param {number} y
+     * @param {number} maxWidth
+     * @param {number} [size]
+     * @param {Partial<LabelSpec>} [extra]
+     * @returns {LabelSpec}
+     */
+    const label = (key, position, y, maxWidth, size = FONT.sizes.label, extra = {}) => ({
+        key,
+        ...position,
+        y,
+        maxWidth,
+        size,
+        ...extra
+    });
+
+    /** @type {readonly Field[]} */
+    const FIELDS = Object.freeze([
+        Object.freeze({ number: 1, at: [17, 30], labels: [label("f1", GUTTER, 27, 80)] }),
+        Object.freeze({ number: 2, at: [17, 54], labels: [label("f2", GUTTER, 51, 80)] }),
+        Object.freeze({ number: 3, at: [17, 78], labels: [label("f3", GUTTER, 75, 80)] }),
+        Object.freeze({ number: 4, at: [17, 102], labels: [label("f4", GUTTER, 99, 78)] }),
+        Object.freeze({ number: 5, at: [17, 117], labels: [label("f5", GUTTER, 114, 80)] }),
+        Object.freeze({
+            number: 6,
+            at: [17, 133],
+            labels: [label("f6", GUTTER, 130, 24, FONT.sizes.smallLabel)],
+            additionalLabels: [label("classLabel", { x: 17 }, 182, 25, FONT.sizes.smallLabel)]
+        }),
+        Object.freeze({
+            number: 7,
+            at: [46, 133],
+            labels: [label("f7", GUTTER, 130, 23, FONT.sizes.smallLabel)],
+            additionalLabels: [label("numberLabel", { x: 46 }, 182, 25, FONT.sizes.smallLabel)]
+        }),
+        Object.freeze({
+            number: 8,
+            at: [75, 133],
+            labels: [label("f8", GUTTER, 130, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("letterLabel", { x: 75 }, 182, 22, FONT.sizes.smallLabel)]
+        }),
+        Object.freeze({
+            number: 9,
+            at: [101, 133],
+            labels: [label("f9", GUTTER, 130, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("adrLabel", { x: 101 }, 182, 24, FONT.sizes.smallLabel, { languages: ["en"] })]
+        }),
+        Object.freeze({ number: 10, at: [128, 133], labels: [label("f10", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 11, at: [151, 133], labels: [label("f11", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 12, at: [174, 133], labels: [label("f12", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 13, at: [15, 192], labels: [label("f13", GUTTER, 189, 79)] }),
+        Object.freeze({
+            number: 14,
+            at: [15, 234],
+            labels: [label("f14", GUTTER, 231.2, 79)],
+            additionalLabels: [
+                label("carriagePaid", { x: 22.6 }, 237.8, 79, FONT.sizes.smallLabel, { mode: "join" }),
+                label("carriageForward", { x: 22.6 }, 240.6, 79, FONT.sizes.smallLabel, { mode: "join" })
+            ]
+        }),
+        Object.freeze({ number: 15, at: [103, 248], labels: [label("f15", GUTTER, 246, 84)] }),
+        Object.freeze({
+            number: 16,
+            at: [106, 54],
+            labels: [label("f16", GUTTER, 51, 82)],
+            additionalLabels: [
+                label("vehicleReg", { x: 113.6 }, 69.3, 32, FONT.sizes.smallLabel, { mode: "join", suffix: " :", bold: true, maxLines: 2, maxHeight: 4.2 })
+            ]
+        }),
+        Object.freeze({ number: 17, at: [106, 78], labels: [label("f17", GUTTER, 75, 82)] }),
+        Object.freeze({ number: 18, at: [106, 102], labels: [label("f18", GUTTER, 99, 82)] }),
+        Object.freeze({ number: 19, at: [103, 192], labels: [label("f19", GUTTER, 189, 84)] }),
+        Object.freeze({
+            number: 20,
+            at: [103, 214],
+            labels: [label("f20", GUTTER, 211, 23, FONT.sizes.smallLabel)],
+            additionalLabels: [
+                label("paidBySender", { x: 137 }, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                label("currencyLabel", { x: 157 }, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                label("paidByConsignee", { x: 177 }, 211.2, 18, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 })
+            ]
+        }),
+        Object.freeze({
+            number: 21,
+            at: [15, 248],
+            labels: [label("f21", GUTTER, 244.8, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("on", { x: 73 }, 244.8, 10, FONT.sizes.smallLabel, { source: "pdf" })]
+        }),
+        Object.freeze({ number: 22, at: [15, 257], labels: [label("f22", GUTTER, 281.6, 50)] }),
+        Object.freeze({ number: 23, at: [75, 257], labels: [label("f23", GUTTER, 281.6, 50)] }),
+        Object.freeze({
+            number: 24,
+            at: [136, 257],
+            labels: [label("f24", GUTTER, 281.6, 51)],
+            additionalLabels: [
+                label("goodsReceived", { x: 143.6 }, 254.5, 51, FONT.sizes.smallLabel, { source: "pdf", mode: "join" }),
+                label("goodsReceivedPlace", { x: 136 }, 260.3, 26, FONT.sizes.smallLabel),
+                label("goodsReceivedDate", { x: 164 }, 260.3, 30, FONT.sizes.smallLabel)
+            ]
+        })
+    ]);
+
+    const SECTION20_LAYOUT = Object.freeze({
+        labelX: 103.5,
+        labelWidth: 30.5,
+        valueX: 137,
+        valueWidth: 57,
+        rowsTop: 216,
+        rowsBottom: 243,
+        rowGap: 0.4,
+        minRowHeight: 3.4,
+        firstSize: 5,
+        minSize: 4.25
+    });
+
+    const SECTION20_ROWS = Object.freeze([
+        Object.freeze({ key: "carriageCharges", id: "carriagecharges" }),
+        Object.freeze({ key: "deductionsLabel", id: "deductions" }),
+        Object.freeze({ key: "balanceLabel", id: "balance" }),
+        Object.freeze({ key: "supplCharges", id: "supplcharges" }),
+        Object.freeze({ key: "miscellaneousLabel", id: "miscellaneous" }),
+        Object.freeze({ key: "insuranceLabel", id: "insurance" }),
+        Object.freeze({ key: "totalPaid", id: "totalpaid" })
+    ]);
+
+    /**
+     * @param {string} id
+     * @param {number} x
+     * @param {number} y
+     * @param {number} maxWidth
+     * @param {number} maxHeight
+     * @param {number} [maxLines]
+     * @param {Partial<ValueField>} [rules]
+     * @returns {ValueField}
+     */
+    const valueField = (id, x, y, maxWidth, maxHeight, maxLines = 1, rules = {}) => ({
+        id,
+        x,
+        y,
+        maxWidth,
+        maxHeight,
+        maxLines,
+        ...rules
+    });
+
+    const VALUE_FIELDS = Object.freeze([
+        valueField("senderaddress", 22.6, 35, 80, 12, 6),
+        valueField("cmrnumber", 168.5, 31, 26, 4, 1, { maxLength: 12 }),
+        valueField("consigneename", 22.6, 59, 80, 12, 6),
+        valueField("carrieraddress", 113.6, 58.5, 81, 8.5, 4),
+        valueField("vehiclereg", 149, 70.6, 45, 3),
+        valueField("deliveryplace", 22.6, 83, 80, 12, 6),
+        valueField("nextcarriers", 113.6, 83, 81, 12, 6),
+        valueField("takingoverplace", 21, 107, 47, 4, 2),
+        valueField("datepicker", 70, 107, 30, 4, 1, { date: true }),
+        valueField("carrierobservations", 113.6, 107, 81, 18, 7),
+        valueField("documents", 22.6, 122, 77, 3, 2),
+        ...[1, 2, 3, 4].flatMap((row) => {
+            const y = 139 + (row - 1) * 7;
+            return [
+                valueField(`6marks${row}`, 21, y, 25, 6, 2, { maxLength: 16 }),
+                valueField(`7number${row}`, 50, y, 21, 6, 2, { min: 1, max: 99999 }),
+                valueField(`8method${row}`, 79, y, 22, 6, 2, { maxLength: 16 }),
+                valueField(`9nature${row}`, 105, y, 20, 6, 2, { maxLength: 16 }),
+                valueField(`10number${row}`, 134, y, 14, 6, 2),
+                valueField(`11kg${row}`, 157, y, 14, 6, 2, { min: 1, max: 28000 }),
+                valueField(`12volume${row}`, 180, y, 14, 6, 2, { min: 0.001, max: 28000 })
+            ];
+        }),
+        valueField("6class", 25, 184.5, 21, 2),
+        valueField("7number", 54, 184.5, 23, 2, 1, { min: 1, max: 99999 }),
+        valueField("8letter", 85, 184.5, 16, 2),
+        valueField("9adr", 109, 184.5, 17, 2),
+        valueField("sendersinstructions", 22.6, 197, 77, 28, 10),
+        valueField("specialagreements", 112, 197, 82, 8, 3),
+        valueField("carriageinstructions", 62, 232.5, 38, 3),
+        valueField("carriagepaid", 82, 237.8, 18, 3, 1, { size: 6.5 }),
+        valueField("carriageforward", 82, 240.6, 18, 1, 1, { size: 6.5 }),
+        valueField("paidby_sender", 137, 215.4, 16, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("currency", 157, 215.4, 16, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("paidby_consignee", 177, 215.4, 18, 2, 1, { size: FONT.sizes.smallValue }),
+        ...SECTION20_ROWS.map((row) => valueField(row.id, SECTION20_LAYOUT.valueX, 0, SECTION20_LAYOUT.valueWidth, 3, 1, { section20: row.id, size: 6.5 })),
+        valueField("establishedin", 44, 247.5, 26, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("datepicker2", 84, 247.5, 16, 2, 1, { date: true, size: FONT.sizes.smallValue }),
+        valueField("cashondelivery", 129, 248, 63, 2),
+        valueField("goodsreceivedplace", 136, 267.8, 26, 4),
+        valueField("goodsreceiveddate", 164, 267.8, 30, 4, 1, { date: true })
+    ]);
+
+    const I18N_KEYS = Object.freeze([
+        "docTitle",
+        "conventionText",
+        ...Array.from({ length: 24 }, (_, index) => `f${index + 1}`),
+        "classLabel",
+        "numberLabel",
+        "letterLabel",
+        "adrLabel",
+        "vehicleReg",
+        "carriagePaid",
+        "carriageForward",
+        "paidBySender",
+        "currencyLabel",
+        "paidByConsignee",
+        "carriageCharges",
+        "deductionsLabel",
+        "balanceLabel",
+        "supplCharges",
+        "miscellaneousLabel",
+        "insuranceLabel",
+        "totalPaid",
+        "goodsReceivedPlace",
+        "goodsReceivedDate"
+    ]);
+
+    const createTranslator = () => {
+        const dictionaries = globalThis.translations;
+        const missing = [];
+
+        if (!dictionaries) {
+            throw new Error("CMR translations are unavailable; ensure cmr.htm is loaded before generating the PDF.");
+        }
+
+        for (const language of LANGUAGES) {
+            for (const key of I18N_KEYS) {
+                if (typeof dictionaries[language]?.[key] !== "string") {
+                    missing.push(`${language}.${key}`);
+                }
+            }
+        }
+
+        if (missing.length > 0) {
+            throw new Error(`Missing CMR translations: ${missing.join(", ")}`);
+        }
+
+        return (language, key) => dictionaries[language][key];
+    };
+
+    const formatDate = (value) => {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        return match ? `${match[3]}.${match[2]}.${match[1]}` : value;
+    };
+
+    const readFormValues = () => {
+        const values = {};
+        const errors = [];
+
+        for (const field of VALUE_FIELDS) {
+            const element = /** @type {HTMLInputElement | null} */ (document.getElementById(field.id));
+
+            if (!element) {
+                errors.push(`${field.id}: element not found`);
+                continue;
+            }
+
+            const rawValue = String(element.value ?? "").replace(/\r\n?/g, "\n");
+
+            if (field.maxLength && rawValue.length > field.maxLength) {
+                errors.push(`${field.id}: maximum length is ${field.maxLength} characters`);
+            }
+
+            if (rawValue && (field.min !== undefined || field.max !== undefined)) {
+                const numericValue = Number(rawValue);
+
+                if (!Number.isFinite(numericValue)) {
+                    errors.push(`${field.id}: expected a number`);
+                } else if (field.min !== undefined && numericValue < field.min) {
+                    errors.push(`${field.id}: minimum value is ${field.min}`);
+                } else if (field.max !== undefined && numericValue > field.max) {
+                    errors.push(`${field.id}: maximum value is ${field.max}`);
+                }
+            }
+
+            values[field.id] = field.date ? formatDate(rawValue) : rawValue;
+        }
+
+        if (errors.length > 0) {
+            throw new Error(`CMR form validation failed:\n${errors.map((error) => `- ${error}`).join("\n")}`);
+        }
+
+        return values;
+    };
+
+    const getJsPDFConstructor = () => {
+        const Constructor = globalThis.jspdf?.jsPDF ?? globalThis.jsPDF;
+
+        if (typeof Constructor !== "function") {
+            throw new Error("jsPDF is unavailable; ensure cmr_files/jspdf.umd.min.js is loaded.");
+        }
+
+        return Constructor;
+    };
+
+    const registerFonts = (doc) => {
+        const normalFont = globalThis.CMR_FONT_NORMAL_B64;
+        const boldFont = globalThis.CMR_FONT_BOLD_B64;
+
+        if (typeof normalFont !== "string" || typeof boldFont !== "string") {
+            throw new Error("CMR fonts are unavailable; ensure cmr_files/font.js loads both normal and bold fonts.");
+        }
+
+        doc.addFileToVFS(FONT.normalFile, normalFont);
+        doc.addFont(FONT.normalFile, FONT.family, "normal");
+        doc.addFileToVFS(FONT.boldFile, boldFont);
+        doc.addFont(FONT.boldFile, FONT.family, "bold");
+        doc.setFont(FONT.family, "normal");
+
+        return FONT.family;
+    };
+
+    const splitLongLine = (doc, line, maxWidth) => {
+        const pieces = [];
+        let remaining = line;
+
+        while (remaining && doc.getTextWidth(remaining) > maxWidth) {
+            let low = 1;
+            let high = remaining.length;
+            let fit = 1;
+
+            while (low <= high) {
+                const middle = Math.floor((low + high) / 2);
+
+                if (doc.getTextWidth(remaining.slice(0, middle)) <= maxWidth) {
+                    fit = middle;
+                    low = middle + 1;
+                } else {
+                    high = middle - 1;
+                }
+            }
+
+            pieces.push(remaining.slice(0, fit));
+            remaining = remaining.slice(fit);
+        }
+
+        if (remaining) {
+            pieces.push(remaining);
+        }
+
+        return pieces;
+    };
+
+    const wrapText = (doc, text, maxWidth) => text
+        .split("\n")
+        .flatMap((paragraph) => {
+            if (!paragraph) {
+                return [""];
+            }
+
+            return doc.splitTextToSize(paragraph, maxWidth)
+                .flatMap((line) => splitLongLine(doc, line, maxWidth));
+        });
+
+    const ellipsize = (doc, line, maxWidth) => {
+        const suffix = TEXT_METRICS.ellipsis;
+
+        if (doc.getTextWidth(`${line}${suffix}`) <= maxWidth) {
+            return `${line}${suffix}`;
+        }
+
+        let low = 0;
+        let high = line.length;
+        let fit = 0;
+
+        while (low <= high) {
+            const middle = Math.floor((low + high) / 2);
+
+            if (doc.getTextWidth(`${line.slice(0, middle)}${suffix}`) <= maxWidth) {
+                fit = middle;
+                low = middle + 1;
+            } else {
+                high = middle - 1;
+            }
+        }
+
+        return fit > 0 ? `${line.slice(0, fit)}${suffix}` : "";
+    };
+
+    const wrapCache = new Map();
+
+    const wrapCached = (doc, text, maxWidth, size, bold) => {
+        const key = `${bold ? "b" : "n"}|${size}|${maxWidth}|${text}`;
+        let lines = wrapCache.get(key);
+
+        if (!lines) {
+            doc.setFont(FONT.family, bold ? "bold" : "normal");
+            doc.setFontSize(size);
+            lines = wrapText(doc, text, maxWidth);
+            wrapCache.set(key, lines);
+        }
+
+        return lines;
+    };
+
+    const widthCache = new Map();
+
+    const textWidth = (doc, text, size, bold) => {
+        const key = `${bold ? "b" : "n"}|${size}|${text}`;
+        let width = widthCache.get(key);
+
+        if (width === undefined) {
+            doc.setFont(FONT.family, bold ? "bold" : "normal");
+            doc.setFontSize(size);
+            width = doc.getTextWidth(text);
+            widthCache.set(key, width);
+        }
+
+        return width;
+    };
+
+    const withText = (doc, style, fn) => {
+        doc.setFont(FONT.family, style.bold ? "bold" : "normal");
+
+        if (style.size !== undefined) {
+            doc.setFontSize(style.size);
+        }
+
+        if (style.color) {
+            doc.setTextColor(...style.color);
+        }
+
+        return fn();
+    };
+
+    const blockHeight = (size, lineCount, step) => (lineCount - 1) * step
+        + (TEXT_METRICS.ascenderRatio + TEXT_METRICS.descenderRatio) * size * TEXT_METRICS.pointToMm;
+
+    const fitTextBlocks = (doc, items, options) => {
+        const minSize = options.minSize ?? FONT.sizes.minLabel;
+        const maxLines = options.maxLines ?? 1;
+        const bold = options.bold ?? false;
+        const gap = options.gap ?? 0;
+        const rowHeight = options.rowHeight ?? ((block) => block + gap);
+        const totalMaxHeight = options.totalMaxHeight ?? Infinity;
+
+        for (let size = options.size; size >= minSize - 1e-9; size -= TEXT_METRICS.sizeStep) {
+            const step = lineStep(size);
+            const wrapped = items.map((item) => ({
+                ...item,
+                lines: wrapCached(doc, item.text, item.maxWidth, size, bold)
+            }));
+            const fits = wrapped.every((item) => {
+                const lines = item.lines.length;
+
+                return lines <= (item.maxLines ?? maxLines)
+                    && (!item.maxHeight || blockHeight(size, lines, step) <= item.maxHeight);
+            });
+            const total = wrapped.reduce((sum, item) => sum + rowHeight(blockHeight(size, item.lines.length, step)), 0);
+
+            if (fits && total <= totalMaxHeight) {
+                return { size, step, items: wrapped };
+            }
+        }
+
+        const size = minSize;
+
+        return {
+            size,
+            step: lineStep(size),
+            items: items.map((item) => ({ ...item, lines: wrapCached(doc, item.text, item.maxWidth, size, bold) }))
+        };
+    };
+
+    const layoutText = (doc, text, options) => {
+        const normalizedText = String(text ?? "").replace(/\r\n?/g, "\n").trim();
+
+        if (!normalizedText) {
+            return null;
+        }
+
+        const minimumSize = options.minSize ?? FONT.sizes.minValue;
+        const bold = options.bold ?? false;
+        let selected = null;
+
+        for (let size = options.size; size >= minimumSize; size -= TEXT_METRICS.sizeStep) {
+            const lines = wrapCached(doc, normalizedText, options.maxWidth, size, bold);
+            const fontHeight = size * TEXT_METRICS.pointToMm;
+            const lineHeight = fontHeight * FONT.lineHeightFactor;
+            const heightLimitedLines = Math.max(
+                1,
+                Math.floor((options.maxHeight - fontHeight * TEXT_METRICS.descenderRatio) / lineHeight) + 1
+            );
+            const allowedLines = Math.min(options.maxLines ?? lines.length, heightLimitedLines);
+
+            selected = { size, lines, lineHeight, allowedLines };
+
+            if (lines.length <= allowedLines) {
+                break;
+            }
+        }
+
+        if (selected.lines.length > selected.allowedLines) {
+            doc.setFont(FONT.family, bold ? "bold" : "normal");
+            doc.setFontSize(selected.size);
+            selected.lines = selected.lines.slice(0, selected.allowedLines);
+            const lastIndex = selected.lines.length - 1;
+            selected.lines[lastIndex] = ellipsize(doc, selected.lines[lastIndex], options.maxWidth);
+        }
+
+        return selected;
+    };
+
+    const drawTextFit = (doc, text, options) => withText(doc, { bold: options.bold, color: options.color ?? COLORS.value }, () => {
+        const layout = layoutText(doc, text, options);
+
+        if (!layout) {
+            return;
+        }
+
+        doc.setFontSize(layout.size);
+
+        layout.lines.forEach((line, index) => {
+            doc.text(options.x, options.y + index * layout.lineHeight, line);
+        });
+    });
+
+    const drawRects = (doc, copy) => {
+        doc.setDrawColor(...copy.color);
+        doc.setLineWidth(LINE_WIDTHS.thin);
+        doc.rect(...RECTS.main);
+
+        for (const item of RECT_LAYOUT) {
+            doc.setLineWidth(LINE_WIDTHS[item.width]);
+
+            if ("line" in item) {
+                doc.line(...item.line);
+            } else {
+                doc.rect(...item.rect);
+            }
+        }
+    };
+
+    const drawHeader = (doc, copy, translate) => {
+        withText(doc, { bold: true, size: FONT.sizes.copyNumber, color: copy.color }, () => {
+            doc.text(...HEADER_LAYOUT.copyNumberAt, String(copy.number));
+        });
+
+        const copyStep = lineStep(FONT.sizes.copyLabel);
+        withText(doc, { size: FONT.sizes.copyLabel, color: copy.color }, () => {
+            LANGUAGES.forEach((language, index) => {
+                doc.text(
+                    HEADER_LAYOUT.copyLabelX,
+                    HEADER_LAYOUT.copyLabelY + index * copyStep,
+                    copy.labels[language]
+                );
+            });
+        });
+
+        const titleStep = lineStep(FONT.sizes.documentTitle);
+        LANGUAGES.forEach((language, index) => {
+            drawTextFit(doc, translate(language, "docTitle"), {
+                x: HEADER_LAYOUT.documentTitleX,
+                y: HEADER_LAYOUT.documentTitleY + index * titleStep,
+                maxWidth: HEADER_LAYOUT.documentTitleWidth,
+                maxHeight: HEADER_LAYOUT.documentTitleHeight,
+                maxLines: 1,
+                size: FONT.sizes.documentTitle,
+                minSize: FONT.sizes.minLabel,
+                color: copy.color
+            });
+        });
+
+        const conv = HEADER_LAYOUT.convention;
+        const convFit = fitTextBlocks(
+            doc,
+            LANGUAGES.map((language) => ({
+                text: translate(language, "conventionText"),
+                maxWidth: conv.maxWidth,
+                maxLines: conv.maxLinesPerLanguage
+            })),
+            {
+                size: conv.firstSize,
+                minSize: conv.minSize,
+                maxLines: conv.maxLinesPerLanguage,
+                gap: conv.gap,
+                totalMaxHeight: conv.maxHeight + conv.gap
+            }
+        );
+
+        withText(doc, { size: convFit.size, color: copy.color }, () => {
+            const ascent = TEXT_METRICS.ascenderRatio * convFit.size * TEXT_METRICS.pointToMm;
+            const descent = TEXT_METRICS.descenderRatio * convFit.size * TEXT_METRICS.pointToMm;
+            let convCursor = conv.y;
+
+            for (const item of convFit.items) {
+                item.lines.forEach((line, index) => {
+                    doc.text(conv.x, convCursor + ascent + index * convFit.step, line);
+                });
+                convCursor += (item.lines.length - 1) * convFit.step + ascent + descent + conv.gap;
+            }
+        });
+
+        withText(doc, { bold: true, size: FONT.sizes.cmrTitle, color: copy.color }, () => {
+            doc.text(...HEADER_LAYOUT.cmrTitleAt, "CMR");
+        });
+        withText(doc, { bold: true, size: FONT.sizes.cmrNumberLabel, color: copy.color }, () => {
+            doc.text(...HEADER_LAYOUT.cmrNumberLabelAt, "No:");
+        });
+    };
+
+    const drawLabel = (doc, spec, copy, translate, gutterX) => {
+        const languages = spec.languages ?? LANGUAGES;
+        const source = spec.source === "pdf" ? PDF_TEXT : null;
+        const read = (language) => source ? source[spec.key][language] : translate(language, spec.key);
+        const bold = spec.bold ?? false;
+        const maxLines = spec.maxLines ?? 1;
+        const x = spec.gutter ? gutterX : spec.x;
+
+        if (spec.mode === "join") {
+            drawTextFit(doc, `${spec.prefix ?? ""}${languages.map(read).join(" / ")}${spec.suffix ?? ""}`, {
+                x,
+                y: spec.y,
+                maxWidth: spec.maxWidth,
+                maxHeight: spec.maxHeight ?? lineStep(spec.size) + spec.size * TEXT_METRICS.pointToMm,
+                maxLines,
+                size: spec.size,
+                minSize: FONT.sizes.minLabel,
+                color: copy.color,
+                bold
+            });
+            return;
+        }
+
+        const fit = fitTextBlocks(
+            doc,
+            languages.map((language) => ({
+                text: `${spec.prefix ?? ""}${read(language)}${spec.suffix ?? ""}`,
+                maxWidth: spec.maxWidth,
+                maxHeight: spec.maxHeight,
+                maxLines
+            })),
+            { size: spec.size, minSize: FONT.sizes.minLabel, maxLines, bold }
+        );
+
+        withText(doc, { bold, size: fit.size, color: copy.color }, () => {
+            let cursor = spec.y;
+
+            for (const item of fit.items) {
+                item.lines.forEach((line, index) => {
+                    doc.text(x, cursor + index * fit.step, line);
+                });
+                cursor += item.lines.length * fit.step;
+            }
+        });
+    };
+
+    const drawSection20 = (doc, copy, translate) => {
+        const layout = SECTION20_LAYOUT;
+        const rowHeight = (block) => Math.max(block + layout.rowGap, layout.minRowHeight);
+        const chosen = fitTextBlocks(
+            doc,
+            SECTION20_ROWS.map((row) => ({
+                id: row.id,
+                text: LANGUAGES.map((language) => translate(language, row.key)).join(" / "),
+                maxWidth: layout.labelWidth
+            })),
+            {
+                size: layout.firstSize,
+                minSize: layout.minSize,
+                maxLines: 3,
+                rowHeight,
+                totalMaxHeight: layout.rowsBottom - layout.rowsTop
+            }
+        );
+
+        return withText(doc, { size: chosen.size, color: copy.color }, () => {
+            const ascent = TEXT_METRICS.ascenderRatio * chosen.size * TEXT_METRICS.pointToMm;
+            const descent = TEXT_METRICS.descenderRatio * chosen.size * TEXT_METRICS.pointToMm;
+            let cursor = /** @type {number} */ (layout.rowsTop);
+            const rows = [];
+
+            chosen.items.forEach((item, index) => {
+                const block = (item.lines.length - 1) * chosen.step + ascent + descent;
+                const height = rowHeight(block);
+                const top = cursor;
+                const bottom = index === chosen.items.length - 1 ? layout.rowsBottom : top + height;
+
+                item.lines.forEach((line, lineIndex) => {
+                    doc.text(layout.labelX, top + (height - block) / 2 + ascent + lineIndex * chosen.step, line);
+                });
+
+                if (index < chosen.items.length - 1) {
+                    doc.setLineWidth(LINE_WIDTHS.thin);
+                    doc.line(102, bottom, 196, bottom);
+                }
+
+                rows.push({ id: item.id, top, bottom, valueY: bottom - 0.7 });
+                cursor = bottom;
+            });
+
+            return rows;
+        });
+    };
+
+    const drawFields = (doc, copy, translate) => {
+        for (const field of FIELDS) {
+            const numberText = String(field.number);
+
+            withText(doc, { bold: true, size: FONT.sizes.fieldNumber, color: copy.color }, () => {
+                doc.text(field.at[0], field.at[1], numberText);
+            });
+
+            const labelX = field.at[0] + textWidth(doc, numberText, FONT.sizes.fieldNumber, true) + TEXT_METRICS.numberGutter;
+
+            for (const spec of [...field.labels, ...(field.additionalLabels ?? [])]) {
+                drawLabel(doc, spec, copy, translate, labelX);
+            }
+        }
+    };
+
+    const drawVerticalText = (doc, copy) => {
+        withText(doc, { size: FONT.sizes.vertical, color: copy.color }, () => {
+            const note = PDF_TEXT.leftNote;
+            const ranges = PDF_TEXT.leftNoteRanges;
+            const centerY = (VERTICAL_LAYOUT.noteTop + VERTICAL_LAYOUT.noteBottom) / 2;
+
+            LANGUAGES.forEach((language, index) => {
+                const parts = note[language];
+                const segments = [
+                    { text: parts.prefix, size: FONT.sizes.vertical, bold: false },
+                    { text: ranges[0], size: FONT.sizes.rangeNote, bold: true },
+                    { text: parts.mid, size: FONT.sizes.vertical, bold: false },
+                    { text: ranges[1], size: FONT.sizes.rangeNote, bold: true },
+                    { text: parts.suffix, size: FONT.sizes.vertical, bold: false }
+                ];
+                const widths = segments.map((segment) => textWidth(doc, segment.text, segment.size, segment.bold));
+                const total = widths.reduce((sum, width) => sum + width, 0);
+                const x = VERTICAL_LAYOUT.leftX + index * VERTICAL_LAYOUT.noteStep;
+                let anchor = centerY + total / 2;
+
+                segments.forEach((segment, segmentIndex) => {
+                    doc.setFont(FONT.family, segment.bold ? "bold" : "normal");
+                    doc.setFontSize(segment.size);
+                    doc.text(x, anchor, segment.text, null, VERTICAL_LAYOUT.leftAngle);
+                    anchor -= widths[segmentIndex];
+                });
+            });
+
+            LANGUAGES.forEach((language, index) => {
+                doc.text(
+                    VERTICAL_LAYOUT.adrX - index * VERTICAL_LAYOUT.columnStep,
+                    VERTICAL_LAYOUT.adrY,
+                    PDF_TEXT.adrNote[language],
+                    null,
+                    VERTICAL_LAYOUT.adrAngle
+                );
+            });
+        });
+    };
+
+    const drawValues = (doc, values, section20Rows) => {
+        const section20ById = new Map((section20Rows ?? []).map((row) => [row.id, row]));
+
+        for (const field of VALUE_FIELDS) {
+            const row = field.section20 ? section20ById.get(field.section20) : null;
+
+            drawTextFit(doc, values[field.id], {
+                x: field.x,
+                y: row ? row.valueY : field.y,
+                maxWidth: field.maxWidth,
+                maxHeight: row ? row.bottom - row.top - 0.2 : field.maxHeight,
+                maxLines: field.maxLines,
+                size: field.size ?? FONT.sizes.value,
+                minSize: FONT.sizes.minValue,
+                color: COLORS.value
+            });
+        }
+    };
+
+    const drawComplianceNote = (doc, copy, translate) => {
+        const size = 4;
+        const step = lineStep(size);
+        withText(doc, { size, color: copy.color }, () => {
+            LANGUAGES.forEach((language, index) => {
+                doc.text(14, 288.4 + index * step, translate(language, "complianceNote"));
+            });
+        });
+    };
+
+    const drawCopy = (doc, copy, values, translate) => {
+        drawRects(doc, copy);
+        drawHeader(doc, copy, translate);
+        const section20Rows = drawSection20(doc, copy, translate);
+        drawFields(doc, copy, translate);
+        drawVerticalText(doc, copy);
+        drawValues(doc, values, section20Rows);
+        drawComplianceNote(doc, copy, translate);
+    };
+
+    const generatePDF = () => {
+        const translate = createTranslator();
+        const values = readFormValues();
+        const JsPDFConstructor = getJsPDFConstructor();
+        const doc = new JsPDFConstructor(PAGE);
+
+        registerFonts(doc);
+        doc.setLineHeightFactor(FONT.lineHeightFactor);
+
+        COPIES.forEach((copy, index) => {
+            if (index > 0) {
+                doc.addPage();
+            }
+
+            drawCopy(doc, copy, values, translate);
+        });
+
+        const cmrNumber = values.cmrnumber.trim().replace(/[^A-Za-z0-9_-]/g, "");
+        doc.save(cmrNumber ? `CMR_${cmrNumber}.pdf` : "CMR_Consignment_Note.pdf");
+
+        return doc;
+    };
+
+    globalThis.generatePDF = generatePDF;
+})();
