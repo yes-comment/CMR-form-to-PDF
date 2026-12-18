@@ -68,8 +68,7 @@ function emptySample() {
     return out;
 }
 
-function loadGlobals(sample) {
-    vm.runInThisContext(fs.readFileSync(path.join(ROOT, "cmr_files/font.js"), "utf8"), { filename: "font.js" });
+function setFormValues(sample) {
     globalThis.document = {
         getElementById: (id) => ({
             value: Object.prototype.hasOwnProperty.call(sample, id) ? sample[id] : "",
@@ -80,6 +79,11 @@ function loadGlobals(sample) {
         querySelectorAll: () => [],
         documentElement: {}
     };
+}
+
+function loadGlobals() {
+    setFormValues({});
+    vm.runInThisContext(fs.readFileSync(path.join(ROOT, "cmr_files/font.js"), "utf8"), { filename: "font.js" });
     const uiPath = path.join(ROOT, "cmr_files/ui.js");
     if (fs.existsSync(uiPath)) {
         vm.runInThisContext(fs.readFileSync(uiPath, "utf8"), { filename: "ui.js" });
@@ -94,6 +98,7 @@ function loadGlobals(sample) {
     vm.runInThisContext(fs.readFileSync(path.join(ROOT, "cmr_files/basic.js"), "utf8"), { filename: "basic.js" });
     if (typeof globalThis.generatePDF !== "function") throw new Error("generatePDF not loaded");
 }
+
 
 const EM = 0.3528;
 const ASCENT = 0.95, DESCENT = 0.25;
@@ -146,7 +151,7 @@ function runOnce(sample) {
         }
     }
     globalThis.jspdf = { jsPDF: Instrumented };
-    loadGlobals(sample);
+    setFormValues(sample);
     globalThis.generatePDF();
     return { texts, rules };
 }
@@ -207,6 +212,8 @@ function audit({ texts, rules }) {
     }
     return problems;
 }
+
+loadGlobals();
 
 const modes = { sample: SAMPLE, empty: emptySample(), stress: stressSample() };
 let failed = 0;

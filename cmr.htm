@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <meta name="description" content="CMR International Consignment Note Form">
 <title>CMR — International Consignment Note</title>
 <script src="cmr_files/jspdf.umd.min.js"></script>
@@ -324,6 +325,17 @@
   .btn-generate:focus { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
   .btn-generate:active { background: #a80f30; }
 
+  .form-error {
+    background: #fde8ec;
+    border: 1px solid var(--accent);
+    color: var(--accent-dark);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    white-space: pre-line;
+  }
+
   /* ── Responsive ───────────────────────────────────────── */
   @media (max-width: 768px) {
     .page { padding: 12px 8px 32px; }
@@ -636,316 +648,12 @@
   <!-- ══════════ FOOTER ══════════ -->
   <footer class="doc-footer">
     <p data-i18n="footerNote">This program will generate four copies (sender, carrier, consignee, plus 1 extra copy).</p>
+    <div id="form-error" class="form-error" role="alert" hidden></div>
     <button type="button" class="btn-generate" id="btn-pdf" data-i18n="generatePdf">Generate PDF</button>
   </footer>
 
 </div>
 
-<script>
-/* ═══════════════════════════════════════════════════════
-   i18n — UI label/placeholder translations (en / de / hu)
-   PDF output in basic.js remains trilingual regardless.
-   ═══════════════════════════════════════════════════════ */
-var translations = {
-  en: {
-    langLabel: "Language",
-    copyLabel: "Copy for sender",
-    docTitle: "INTERNATIONAL CONSIGNMENT",
-    cmrNo: "CMR no.",
-    cmrNoPh: "Enter number",
-    conventionText: "This carriage is subject notwithstanding any clause to the contrary, to the Convention on the Contract for the International Carriage of goods by road",
-    f1: "Sender (name, address, country)",
-    f1Ph: "Enter sender name, address, country",
-    f2: "Consignee (name, address, country)",
-    f2Ph: "Enter consignee name, address, country",
-    f3: "Place of delivery of the goods (place, country)",
-    f3Ph: "Enter delivery place and country",
-    f4: "Place and date taking over the goods (place, country, date)",
-    f4PlacePh: "Place of loading",
-    f5: "Documents attached",
-    f5Ph: "List attached documents",
-    f6: "Marks and Nos",
-    f6Ph: "Marks and numbers",
-    f7: "Number of packages",
-    f7Ph: "No. of packages",
-    f8: "Method of packing",
-    f8Ph: "Packing method",
-    f9: "Nature of the goods",
-    f9Ph: "Description of goods",
-    f10: "Statistical number",
-    f10Ph: "Statistical number",
-    f11: "Gross weight (kg)",
-    f11Ph: "Gross weight (kg)",
-    f12: "Volume (m³)",
-    f12Ph: "Volume (m³)",
-    classLabel: "Class",
-    classPh: "Class",
-    numberLabel: "Number",
-    numberPh: "Number",
-    letterLabel: "Letter",
-    letterPh: "Letter",
-    adrLabel: "(ADR*)",
-    adrPh: "UN number, ADR shipping name",
-    f13: "Sender's instructions",
-    f13Ph: "Enter sender's instructions",
-    f14: "Instruction as to payment for carriage",
-    f14Ph: "Enter payment instructions for carriage",
-    carriagePaid: "Carriage paid:",
-    carriagePaidPh: "Paid",
-    carriageForward: "Carriage forward:",
-    carriageForwardPh: "To be paid",
-    f15: "Cash on delivery",
-    f15Ph: "Cash on delivery amount",
-    f16: "Carrier (name, address, country)",
-    f16Ph: "Enter carrier name, address, country",
-    vehicleReg: "Vehicle Reg. no.",
-    vehicleRegPh: "Vehicle registration number",
-    f17: "Successive carriers (name, address, country)",
-    f17Ph: "Enter successive carriers",
-    f18: "Carrier's reservations and observations",
-    f18Ph: "Enter carrier's reservations and observations",
-    f19: "Special agreements",
-    f19Ph: "Enter special agreements",
-    f20: "To be paid by",
-    paidBySender: "Sender",
-    paidBySenderPh: "Sender",
-    paidByConsignee: "Consignee",
-    paidByConsigneePh: "Consignee",
-    currencyLabel: "Currency",
-    currencyPh: "Currency",
-    carriageCharges: "Carriage charges",
-    carriageChargesPh: "Carriage charges",
-    deductionsLabel: "Deductions",
-    deductionsPh: "Deductions",
-    balanceLabel: "Balance",
-    balancePh: "Balance",
-    supplCharges: "Suppl. charges",
-    supplChargesPh: "Supplemental charges",
-    miscellaneousLabel: "Miscellaneous",
-    miscellaneousPh: "Miscellaneous",
-    insuranceLabel: "Insurance",
-    insurancePh: "Insurance",
-    totalPaid: "Total to be paid",
-    totalPaidPh: "Total amount",
-    f21: "Established in",
-    f21Ph: "Place of issue",
-    f22: "Signature and stamp of the sender",
-    f23: "Signature and stamp of the carrier",
-    f24: "Signature and stamp of the consignee",
-    goodsReceivedPlace: "Place",
-    goodsReceivedPlacePh: "Enter place",
-    goodsReceivedDate: "Date",
-    footerNote: "This program will generate four copies (sender, carrier, consignee, plus 1 extra copy).",
-    generatePdf: "Generate PDF"
-  },
-  de: {
-    langLabel: "Sprache",
-    copyLabel: "Exemplar für den Absender",
-    docTitle: "INTERNATIONALER FRACHTBRIEF",
-    cmrNo: "CMR-Nr.",
-    cmrNoPh: "Nummer eingeben",
-    conventionText: "Diese Beförderung unterliegt trotz einer gegenteiligen Abmachung den Bestimmungen des Übereinkommens über den Beförderungsvertrag im internationalen Straßengüterverkehr (CMR)",
-    f1: "Absender (Name, Anschrift, Land)",
-    f1Ph: "Name, Anschrift, Land des Absenders",
-    f2: "Empfänger (Name, Anschrift, Land)",
-    f2Ph: "Name, Anschrift, Land des Empfängers",
-    f3: "Auslieferungsort des Gutes (Ort, Land)",
-    f3Ph: "Auslieferungsort und Land eingeben",
-    f4: "Ort und Tag der Übernahme des Gutes (Ort, Land, Datum)",
-    f4PlacePh: "Ladeort",
-    f5: "Beigefügte Dokumente",
-    f5Ph: "Beigefügte Dokumente auflisten",
-    f6: "Kennzeichen und Nummern",
-    f6Ph: "Kennzeichen und Nummern",
-    f7: "Anzahl der Packstücke",
-    f7Ph: "Anzahl Packstücke",
-    f8: "Art der Verpackung",
-    f8Ph: "Verpackungsart",
-    f9: "Bezeichnung des Gutes",
-    f9Ph: "Bezeichnung des Gutes",
-    f10: "Statistiknummer",
-    f10Ph: "Statistiknummer",
-    f11: "Bruttogewicht (kg)",
-    f11Ph: "Bruttogewicht (kg)",
-    f12: "Umfang (m³)",
-    f12Ph: "Umfang (m³)",
-    classLabel: "Klasse",
-    classPh: "Klasse",
-    numberLabel: "Ziffer",
-    numberPh: "Ziffer",
-    letterLabel: "Buchstabe",
-    letterPh: "Buchstabe",
-    adrLabel: "(ADR*)",
-    adrPh: "UN-Nummer, ADR-Versandbezeichnung",
-    f13: "Anweisungen des Absenders",
-    f13Ph: "Anweisungen des Absenders eingeben",
-    f14: "Frachtzahlungsanweisungen",
-    f14Ph: "Frachtzahlungsanweisungen eingeben",
-    carriagePaid: "Fracht bezahlt:",
-    carriagePaidPh: "Bezahlt",
-    carriageForward: "Fracht nachnahme:",
-    carriageForwardPh: "Nachnahme",
-    f15: "Nachnahme",
-    f15Ph: "Nachnahmebetrag",
-    f16: "Frachtführer (Name, Anschrift, Land)",
-    f16Ph: "Name, Anschrift, Land des Frachtführers",
-    vehicleReg: "Kennzeichen des Fahrzeugs",
-    vehicleRegPh: "Amtliches Kennzeichen",
-    f17: "Nachfolgende Frachtführer (Name, Anschrift, Land)",
-    f17Ph: "Nachfolgende Frachtführer eingeben",
-    f18: "Vorbehalte und Bemerkungen des Frachtführers",
-    f18Ph: "Vorbehalte des Frachtführers eingeben",
-    f19: "Besondere Vereinbarungen",
-    f19Ph: "Besondere Vereinbarungen eingeben",
-    f20: "Zu zahlen vom",
-    paidBySender: "Absender",
-    paidBySenderPh: "Absender",
-    paidByConsignee: "Empfänger",
-    paidByConsigneePh: "Empfänger",
-    currencyLabel: "Währung",
-    currencyPh: "Währung",
-    carriageCharges: "Fracht",
-    carriageChargesPh: "Frachtkosten",
-    deductionsLabel: "Ermäßigungen",
-    deductionsPh: "Ermäßigungen",
-    balanceLabel: "Zuschläge",
-    balancePh: "Zuschlag",
-    supplCharges: "Nebengebühren",
-    supplChargesPh: "Nebengebühren",
-    miscellaneousLabel: "Sonstiges",
-    miscellaneousPh: "Sonstiges",
-    insuranceLabel: "Versicherung",
-    insurancePh: "Versicherung",
-    totalPaid: "Gesamtsumme",
-    totalPaidPh: "Gesamtbetrag",
-    f21: "Ausgefertigt in",
-    f21Ph: "Ausstellungsort",
-    f22: "Unterschrift und Stempel des Absenders",
-    f23: "Unterschrift und Stempel des Frachtführers",
-    f24: "Unterschrift und Stempel des Empfängers",
-    goodsReceivedPlace: "Ort",
-    goodsReceivedPlacePh: "Ort eingeben",
-    goodsReceivedDate: "Datum",
-    footerNote: "Dieses Programm erzeugt vier Exemplare (Absender, Frachtführer, Empfänger, plus 1 weiteres Exemplar).",
-    generatePdf: "PDF erstellen"
-  },
-  hu: {
-    langLabel: "Nyelv",
-    copyLabel: "Feladó példánya",
-    docTitle: "NEMZETKÖZI FUVARLEVÉL",
-    cmrNo: "CMR szám",
-    cmrNoPh: "Írja be a számot",
-    conventionText: "A fuvarozásra eltérő megállapodás esetén is a Nemzetközi Árufuvarozási Egyezmény (CMR) rendelkezései az irányadók",
-    f1: "Feladó (név, cím, ország)",
-    f1Ph: "Feladó neve, címe, országa",
-    f2: "Átvevő (név, cím, ország)",
-    f2Ph: "Átvevő neve, címe, országa",
-    f3: "Az áru kiszolgáltatási helye (hely, ország)",
-    f3Ph: "Kiszállítási hely és ország megadása",
-    f4: "Áru átvételének helye és időpontja (hely, ország, időpont)",
-    f4PlacePh: "Rakodóhely",
-    f5: "Mellékelt okmányok",
-    f5Ph: "Csatolt okmányok felsorolása",
-    f6: "Jelzés és számok",
-    f6Ph: "Jelek és számok",
-    f7: "Csomagok száma",
-    f7Ph: "Csomagok száma",
-    f8: "Csomagolás módja",
-    f8Ph: "Csomagolás módja",
-    f9: "Áru megnevezése",
-    f9Ph: "Áru megnevezése",
-    f10: "Statisztikai szám",
-    f10Ph: "Statisztikai szám",
-    f11: "Bruttó súly (kg)",
-    f11Ph: "Bruttó súly (kg)",
-    f12: "Térfogat (m³)",
-    f12Ph: "Térfogat (m³)",
-    classLabel: "Osztály",
-    classPh: "Osztály",
-    numberLabel: "Szám",
-    numberPh: "Szám",
-    letterLabel: "Betű",
-    letterPh: "Betű",
-    adrLabel: "(ADR*)",
-    adrPh: "UN szám, ADR szállítási megnevezés",
-    f13: "A feladó rendelkezései",
-    f13Ph: "Írja be a feladó utasításait",
-    f14: "Fuvardíjfizetési rendelkezések",
-    f14Ph: "Írja be a fuvardíj fizetésére vonatkozó utasításokat",
-    carriagePaid: "Fuvardíj fizetve:",
-    carriagePaidPh: "Fizetve",
-    carriageForward: "Fuvardíj fizetendő:",
-    carriageForwardPh: "Fizetendő",
-    f15: "Utánvét",
-    f15Ph: "Utánvét összege",
-    f16: "Fuvarozó (név, cím, ország)",
-    f16Ph: "Fuvarozó neve, címe, országa",
-    vehicleReg: "Jármű rendszáma",
-    vehicleRegPh: "Jármű rendszáma",
-    f17: "További fuvarozók (név, cím, ország)",
-    f17Ph: "További fuvarozók adatai",
-    f18: "Fuvarozó megjegyzései és fenntartásai",
-    f18Ph: "Írja be a fuvarozó esetleges fenntartásait, megjegyzéseit",
-    f19: "Különleges megállapodások",
-    f19Ph: "Írja be a külön utasításokat",
-    f20: "Fizetendő",
-    paidBySender: "Feladó",
-    paidBySenderPh: "Feladó",
-    paidByConsignee: "Átvevő",
-    paidByConsigneePh: "Átvevő",
-    currencyLabel: "Pénznem",
-    currencyPh: "Pénznem",
-    carriageCharges: "Fuvarozási díj",
-    carriageChargesPh: "Fuvarozási díj",
-    deductionsLabel: "Kedvezmények",
-    deductionsPh: "Kedvezmények",
-    balanceLabel: "Egyenleg",
-    balancePh: "Egyenleg",
-    supplCharges: "Egyéb költségek",
-    supplChargesPh: "Egyéb költség",
-    miscellaneousLabel: "Toldalékok",
-    miscellaneousPh: "Toldalékok",
-    insuranceLabel: "Biztosítás",
-    insurancePh: "Biztosítás",
-    totalPaid: "Végösszeg",
-    totalPaidPh: "Végösszeg",
-    f21: "Kiállítás helye",
-    f21Ph: "Kiállítva",
-    f22: "Feladó aláírása és bélyegzője",
-    f23: "Fuvarozó aláírása és bélyegzője",
-    f24: "Átvevő aláírása és bélyegzője",
-    goodsReceivedPlace: "Hely",
-    goodsReceivedPlacePh: "Hely megadása",
-    goodsReceivedDate: "Időpont",
-    footerNote: "A program négy példányt fog generálni (feladó, fuvarozó, címzett, plusz 1 példányt).",
-    generatePdf: "PDF generálás"
-  }
-};
-
-function setLanguage(lang) {
-  var dict = translations[lang] || translations.en;
-  document.querySelectorAll("[data-i18n]").forEach(function (el) {
-    var key = el.getAttribute("data-i18n");
-    if (dict[key]) el.textContent = dict[key];
-  });
-  document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
-    var key = el.getAttribute("data-i18n-ph");
-    if (dict[key]) el.setAttribute("placeholder", dict[key]);
-  });
-  document.documentElement.lang = lang;
-}
-
-document.getElementById("lang-select").addEventListener("change", function () {
-  setLanguage(this.value);
-});
-
-/* ═══════════════════════════════════════════════════════
-   PDF generation — diacritics are preserved via the embedded
-   DejaVu Sans font (see basic.js), no transliteration needed
-   ═══════════════════════════════════════════════════════ */
-document.getElementById("btn-pdf").addEventListener("click", function () {
-  generatePDF();
-});
-</script>
+<script src="cmr_files/ui.js" defer></script>
 </body>
 </html>
