@@ -46,7 +46,7 @@
             cmrTitle: 14,
             cmrNumberLabel: 10,
             fieldNumber: 13,
-            marker: 11,
+            marker: 12,
             label: 5.5,
             smallLabel: 5,
             vertical: 4.5,
@@ -189,20 +189,10 @@
             de: "Gut empfangen",
             hu: "Áru átvétele"
         }),
-        responsibility: Object.freeze({
-            en: "To be completed on the sender's responsibility",
-            de: "Auszufüllen unter der Verantwortung des Absenders",
-            hu: "A feladó felelősségére kitöltendő"
-        }),
-        including: Object.freeze({
-            en: "including and",
-            de: "einschließlich",
-            hu: "beleértve és"
-        }),
-        carrierFields: Object.freeze({
-            en: "The spaces framed with heavy lines must be filled by the carrier.",
-            de: "Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden.",
-            hu: "A vastag vonallal keretezett mezők kitöltése a fuvarozó kötelezettsége."
+        leftNote: Object.freeze({
+            en: "To be completed on the sender's responsibility · including and · The spaces framed with heavy lines must be filled by the carrier.",
+            de: "Auszufüllen unter der Verantwortung des Absenders · einschließlich · Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden.",
+            hu: "A feladó felelősségére kitöltendő · beleértve és · A vastag vonallal keretezett mezők kitöltése a fuvarozó kötelezettsége."
         }),
         adrNote: Object.freeze({
             en: "* In case of dangerous goods mention, besides the possible certification, on the last line of the column the particulars of the class, the number and the letter, if any.",
@@ -212,18 +202,16 @@
     });
 
     const VERTICAL_LAYOUT = Object.freeze({
-        leftX: 4.6,
-        columnStep: 2,
+        leftX: 4.2,
+        columnStep: 1.9,
         leftAngle: 90,
         blocks: Object.freeze([
-            Object.freeze({ key: "carrierFields", top: 49, bottom: 127 }),
-            Object.freeze({ key: "including", top: 127, bottom: 187 }),
-            Object.freeze({ key: "responsibility", top: 187, bottom: 257 })
+            Object.freeze({ key: "leftNote", top: 25, bottom: 287 })
         ]),
         adrX: 202,
         adrY: 90,
         adrAngle: -90,
-        markerX: 12.9,
+        markerX: 12.7,
         markers: Object.freeze([
             Object.freeze({ text: "1 - 15", fields: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }),
             Object.freeze({ text: "19 + 20 + 22", fields: [19, 20, 22] })
