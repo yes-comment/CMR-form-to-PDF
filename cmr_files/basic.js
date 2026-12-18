@@ -223,7 +223,7 @@
 
     const VERTICAL_LAYOUT = Object.freeze({
         leftX: 7.3,
-        noteStep: 3,
+        noteStep: (TEXT_METRICS.ascenderRatio + TEXT_METRICS.descenderRatio) * FONT.sizes.rangeNote * TEXT_METRICS.pointToMm + 0.2,
         columnStep: 1.9,
         leftAngle: 90,
         noteTop: edge.top(RECTS.main),
@@ -1013,8 +1013,11 @@
         const size = 4;
         const step = lineStep(size);
         withText(doc, { size, color: copy.color }, () => {
+            const right = edge.right(RECTS.main);
+            const top = edge.top(RECTS.main);
             LANGUAGES.forEach((language, index) => {
-                doc.text(edge.left(RECTS.main), edge.bottom(RECTS.main) + 1.4 + index * step, translate(language, "complianceNote"));
+                const text = translate(language, "complianceNote");
+                doc.text(right - textWidth(doc, text, size), top - 0.7 - (LANGUAGES.length - 1 - index) * step, text);
             });
         });
     };
