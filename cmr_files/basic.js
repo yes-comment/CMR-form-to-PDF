@@ -42,7 +42,6 @@
             copyNumber: 28,
             copyLabel: 6.5,
             documentTitle: 5.5,
-            convention: 5,
             cmrTitle: 14,
             cmrNumberLabel: 10,
             fieldNumber: 13,
@@ -229,17 +228,11 @@
         ])
     });
 
-    const label = (key, y, maxWidth, size = FONT.sizes.label, extra = {}) => ({
-        key,
-        y,
-        maxWidth,
-        size,
-        ...extra
-    });
+    const GUTTER = Object.freeze({ gutter: true });
 
-    const labelAt = (key, x, y, maxWidth, size = FONT.sizes.label, extra = {}) => ({
+    const label = (key, position, y, maxWidth, size = FONT.sizes.label, extra = {}) => ({
         key,
-        x,
+        ...position,
         y,
         maxWidth,
         size,
@@ -247,86 +240,86 @@
     });
 
     const FIELDS = Object.freeze([
-        Object.freeze({ number: 1, at: [17, 30], labels: [label("f1", 27, 80)] }),
-        Object.freeze({ number: 2, at: [17, 54], labels: [label("f2", 51, 80)] }),
-        Object.freeze({ number: 3, at: [17, 78], labels: [label("f3", 75, 80)] }),
-        Object.freeze({ number: 4, at: [17, 102], labels: [label("f4", 99, 78)] }),
-        Object.freeze({ number: 5, at: [17, 117], labels: [label("f5", 114, 80)] }),
+        Object.freeze({ number: 1, at: [17, 30], labels: [label("f1", GUTTER, 27, 80)] }),
+        Object.freeze({ number: 2, at: [17, 54], labels: [label("f2", GUTTER, 51, 80)] }),
+        Object.freeze({ number: 3, at: [17, 78], labels: [label("f3", GUTTER, 75, 80)] }),
+        Object.freeze({ number: 4, at: [17, 102], labels: [label("f4", GUTTER, 99, 78)] }),
+        Object.freeze({ number: 5, at: [17, 117], labels: [label("f5", GUTTER, 114, 80)] }),
         Object.freeze({
             number: 6,
             at: [17, 133],
-            labels: [label("f6", 130, 24, FONT.sizes.smallLabel)],
-            additionalLabels: [labelAt("classLabel", 17, 182, 25, FONT.sizes.smallLabel)]
+            labels: [label("f6", GUTTER, 130, 24, FONT.sizes.smallLabel)],
+            additionalLabels: [label("classLabel", { x: 17 }, 182, 25, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 7,
             at: [46, 133],
-            labels: [label("f7", 130, 23, FONT.sizes.smallLabel)],
-            additionalLabels: [labelAt("numberLabel", 46, 182, 25, FONT.sizes.smallLabel)]
+            labels: [label("f7", GUTTER, 130, 23, FONT.sizes.smallLabel)],
+            additionalLabels: [label("numberLabel", { x: 46 }, 182, 25, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 8,
             at: [75, 133],
-            labels: [label("f8", 130, 20, FONT.sizes.smallLabel)],
-            additionalLabels: [labelAt("letterLabel", 75, 182, 22, FONT.sizes.smallLabel)]
+            labels: [label("f8", GUTTER, 130, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("letterLabel", { x: 75 }, 182, 22, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 9,
             at: [101, 133],
-            labels: [label("f9", 130, 20, FONT.sizes.smallLabel)],
-            additionalLabels: [labelAt("adrLabel", 101, 182, 24, FONT.sizes.smallLabel, { languages: ["en"] })]
+            labels: [label("f9", GUTTER, 130, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("adrLabel", { x: 101 }, 182, 24, FONT.sizes.smallLabel, { languages: ["en"] })]
         }),
-        Object.freeze({ number: 10, at: [128, 133], labels: [label("f10", 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 11, at: [151, 133], labels: [label("f11", 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 12, at: [174, 133], labels: [label("f12", 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 13, at: [15, 192], labels: [label("f13", 189, 79)] }),
+        Object.freeze({ number: 10, at: [128, 133], labels: [label("f10", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 11, at: [151, 133], labels: [label("f11", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 12, at: [174, 133], labels: [label("f12", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 13, at: [15, 192], labels: [label("f13", GUTTER, 189, 79)] }),
         Object.freeze({
             number: 14,
             at: [15, 234],
-            labels: [label("f14", 231.2, 79)],
+            labels: [label("f14", GUTTER, 231.2, 79)],
             additionalLabels: [
-                labelAt("carriagePaid", 22.6, 237.8, 79, FONT.sizes.smallLabel, { mode: "join" }),
-                labelAt("carriageForward", 22.6, 240.6, 79, FONT.sizes.smallLabel, { mode: "join" })
+                label("carriagePaid", { x: 22.6 }, 237.8, 79, FONT.sizes.smallLabel, { mode: "join" }),
+                label("carriageForward", { x: 22.6 }, 240.6, 79, FONT.sizes.smallLabel, { mode: "join" })
             ]
         }),
-        Object.freeze({ number: 15, at: [103, 248], labels: [label("f15", 246, 84)] }),
+        Object.freeze({ number: 15, at: [103, 248], labels: [label("f15", GUTTER, 246, 84)] }),
         Object.freeze({
             number: 16,
             at: [106, 54],
-            labels: [label("f16", 51, 82)],
+            labels: [label("f16", GUTTER, 51, 82)],
             additionalLabels: [
-                labelAt("vehicleReg", 113.6, 69.3, 32, FONT.sizes.smallLabel, { mode: "join", suffix: " :", bold: true, maxLines: 2, maxHeight: 4.2 })
+                label("vehicleReg", { x: 113.6 }, 69.3, 32, FONT.sizes.smallLabel, { mode: "join", suffix: " :", bold: true, maxLines: 2, maxHeight: 4.2 })
             ]
         }),
-        Object.freeze({ number: 17, at: [106, 78], labels: [label("f17", 75, 82)] }),
-        Object.freeze({ number: 18, at: [106, 102], labels: [label("f18", 99, 82)] }),
-        Object.freeze({ number: 19, at: [103, 192], labels: [label("f19", 189, 84)] }),
+        Object.freeze({ number: 17, at: [106, 78], labels: [label("f17", GUTTER, 75, 82)] }),
+        Object.freeze({ number: 18, at: [106, 102], labels: [label("f18", GUTTER, 99, 82)] }),
+        Object.freeze({ number: 19, at: [103, 192], labels: [label("f19", GUTTER, 189, 84)] }),
         Object.freeze({
             number: 20,
             at: [103, 214],
-            labels: [label("f20", 211, 23, FONT.sizes.smallLabel)],
+            labels: [label("f20", GUTTER, 211, 23, FONT.sizes.smallLabel)],
             additionalLabels: [
-                labelAt("paidBySender", 137, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
-                labelAt("currencyLabel", 157, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
-                labelAt("paidByConsignee", 177, 211.2, 18, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 })
+                label("paidBySender", { x: 137 }, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                label("currencyLabel", { x: 157 }, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                label("paidByConsignee", { x: 177 }, 211.2, 18, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 })
             ]
         }),
         Object.freeze({
             number: 21,
             at: [15, 248],
-            labels: [label("f21", 244.8, 20, FONT.sizes.smallLabel)],
-            additionalLabels: [labelAt("on", 73, 244.8, 10, FONT.sizes.smallLabel, { source: "pdf" })]
+            labels: [label("f21", GUTTER, 244.8, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("on", { x: 73 }, 244.8, 10, FONT.sizes.smallLabel, { source: "pdf" })]
         }),
-        Object.freeze({ number: 22, at: [15, 257], labels: [label("f22", 281.6, 50)] }),
-        Object.freeze({ number: 23, at: [75, 257], labels: [label("f23", 281.6, 50)] }),
+        Object.freeze({ number: 22, at: [15, 257], labels: [label("f22", GUTTER, 281.6, 50)] }),
+        Object.freeze({ number: 23, at: [75, 257], labels: [label("f23", GUTTER, 281.6, 50)] }),
         Object.freeze({
             number: 24,
             at: [136, 257],
-            labels: [label("f24", 281.6, 51)],
+            labels: [label("f24", GUTTER, 281.6, 51)],
             additionalLabels: [
-                labelAt("goodsReceived", 143.6, 254.5, 51, FONT.sizes.smallLabel, { source: "pdf", mode: "join" }),
-                labelAt("goodsReceivedPlace", 136, 260.3, 26, FONT.sizes.smallLabel),
-                labelAt("goodsReceivedDate", 164, 260.3, 30, FONT.sizes.smallLabel)
+                label("goodsReceived", { x: 143.6 }, 254.5, 51, FONT.sizes.smallLabel, { source: "pdf", mode: "join" }),
+                label("goodsReceivedPlace", { x: 136 }, 260.3, 26, FONT.sizes.smallLabel),
+                label("goodsReceivedDate", { x: 164 }, 260.3, 30, FONT.sizes.smallLabel)
             ]
         })
     ]);
@@ -595,6 +588,91 @@
         return fit > 0 ? `${line.slice(0, fit)}${suffix}` : "";
     };
 
+    const wrapCache = new Map();
+
+    const wrapCached = (doc, text, maxWidth, size, bold) => {
+        const key = `${bold ? "b" : "n"}|${size}|${maxWidth}|${text}`;
+        let lines = wrapCache.get(key);
+
+        if (!lines) {
+            doc.setFont(FONT.family, bold ? "bold" : "normal");
+            doc.setFontSize(size);
+            lines = wrapText(doc, text, maxWidth);
+            wrapCache.set(key, lines);
+        }
+
+        return lines;
+    };
+
+    const widthCache = new Map();
+
+    const textWidth = (doc, text, size, bold) => {
+        const key = `${bold ? "b" : "n"}|${size}|${text}`;
+        let width = widthCache.get(key);
+
+        if (width === undefined) {
+            doc.setFont(FONT.family, bold ? "bold" : "normal");
+            doc.setFontSize(size);
+            width = doc.getTextWidth(text);
+            widthCache.set(key, width);
+        }
+
+        return width;
+    };
+
+    const withText = (doc, style, fn) => {
+        doc.setFont(FONT.family, style.bold ? "bold" : "normal");
+
+        if (style.size !== undefined) {
+            doc.setFontSize(style.size);
+        }
+
+        if (style.color) {
+            doc.setTextColor(...style.color);
+        }
+
+        return fn();
+    };
+
+    const blockHeight = (size, lineCount, step) => (lineCount - 1) * step
+        + (TEXT_METRICS.ascenderRatio + TEXT_METRICS.descenderRatio) * size * TEXT_METRICS.pointToMm;
+
+    const fitTextBlocks = (doc, items, options) => {
+        const minSize = options.minSize ?? FONT.sizes.minLabel;
+        const maxLines = options.maxLines ?? 1;
+        const bold = options.bold ?? false;
+        const gap = options.gap ?? 0;
+        const rowHeight = options.rowHeight ?? ((block) => block + gap);
+        const totalMaxHeight = options.totalMaxHeight ?? Infinity;
+
+        for (let size = options.size; size >= minSize - 1e-9; size -= TEXT_METRICS.sizeStep) {
+            const step = lineStep(size);
+            const wrapped = items.map((item) => ({
+                ...item,
+                lines: wrapCached(doc, item.text, item.maxWidth, size, bold)
+            }));
+            const fits = wrapped.every((item) => {
+                const lines = item.lines.length;
+
+                return lines <= (item.maxLines ?? maxLines)
+                    && (!item.maxHeight || blockHeight(size, lines, step) <= item.maxHeight);
+            });
+            const total = wrapped.reduce((sum, item) => sum + rowHeight(blockHeight(size, item.lines.length, step)), 0);
+
+            if (fits && total <= totalMaxHeight) {
+                return { size, step, items: wrapped };
+            }
+        }
+
+        const size = minSize;
+
+        return {
+            size,
+            step: lineStep(size),
+            items: items.map((item) => ({ ...item, lines: wrapCached(doc, item.text, item.maxWidth, size, bold) }))
+        };
+    };
+
     const layoutText = (doc, text, options) => {
         const normalizedText = String(text ?? "").replace(/\r\n?/g, "\n").trim();
 
@@ -603,11 +681,11 @@
         }
 
         const minimumSize = options.minSize ?? FONT.sizes.minValue;
+        const bold = options.bold ?? false;
         let selected = null;
 
         for (let size = options.size; size >= minimumSize; size -= TEXT_METRICS.sizeStep) {
-            doc.setFontSize(size);
-            const lines = wrapText(doc, normalizedText, options.maxWidth);
+            const lines = wrapCached(doc, normalizedText, options.maxWidth, size, bold);
             const fontHeight = size * TEXT_METRICS.pointToMm;
             const lineHeight = fontHeight * FONT.lineHeightFactor;
             const heightLimitedLines = Math.max(
@@ -624,6 +702,7 @@
         }
 
         if (selected.lines.length > selected.allowedLines) {
+            doc.setFont(FONT.family, bold ? "bold" : "normal");
             doc.setFontSize(selected.size);
             selected.lines = selected.lines.slice(0, selected.allowedLines);
             const lastIndex = selected.lines.length - 1;
@@ -633,10 +712,7 @@
         return selected;
     };
 
-    const drawTextFit = (doc, text, options) => {
-        doc.setFont(options.fontFamily ?? FONT.family, options.bold ? "bold" : "normal");
-        doc.setTextColor(...(options.color ?? COLORS.value));
-
+    const drawTextFit = (doc, text, options) => withText(doc, { bold: options.bold, color: options.color ?? COLORS.value }, () => {
         const layout = layoutText(doc, text, options);
 
         if (!layout) {
@@ -648,51 +724,7 @@
         layout.lines.forEach((line, index) => {
             doc.text(options.x, options.y + index * layout.lineHeight, line);
         });
-    };
-
-    const fitTextGroup = (doc, items, options) => {
-        const bold = options.bold ?? false;
-        const maxLines = options.maxLines ?? 1;
-        const minSize = options.minSize ?? FONT.sizes.minLabel;
-        let chosen = null;
-
-        for (let size = options.size; size >= minSize - 1e-9; size -= TEXT_METRICS.sizeStep) {
-            doc.setFont(FONT.family, bold ? "bold" : "normal");
-            doc.setFontSize(size);
-            const step = lineStep(size);
-            const fontHeight = size * TEXT_METRICS.pointToMm * (TEXT_METRICS.ascenderRatio + TEXT_METRICS.descenderRatio);
-            const wrapped = items.map((item) => ({
-                ...item,
-                lines: wrapText(doc, item.text, item.maxWidth)
-            }));
-            const fits = wrapped.every((item) => {
-                if (item.lines.length > (item.maxLines ?? maxLines)) {
-                    return false;
-                }
-
-                const blockHeight = (item.lines.length - 1) * step + fontHeight;
-
-                return !item.maxHeight || blockHeight <= item.maxHeight;
-            });
-
-            if (fits) {
-                chosen = { size, step, items: wrapped };
-                break;
-            }
-        }
-
-        if (!chosen) {
-            doc.setFont(FONT.family, bold ? "bold" : "normal");
-            doc.setFontSize(minSize);
-            chosen = {
-                size: minSize,
-                step: lineStep(minSize),
-                items: items.map((item) => ({ ...item, lines: wrapText(doc, item.text, item.maxWidth) }))
-            };
-        }
-
-        return chosen;
-    };
+    });
 
     const drawRects = (doc, copy) => {
         doc.setDrawColor(...copy.color);
@@ -711,20 +743,19 @@
     };
 
     const drawHeader = (doc, copy, translate) => {
-        doc.setTextColor(...copy.color);
-        doc.setFont(FONT.family, "bold");
-        doc.setFontSize(FONT.sizes.copyNumber);
-        doc.text(...HEADER_LAYOUT.copyNumberAt, String(copy.number));
+        withText(doc, { bold: true, size: FONT.sizes.copyNumber, color: copy.color }, () => {
+            doc.text(...HEADER_LAYOUT.copyNumberAt, String(copy.number));
+        });
 
         const copyStep = lineStep(FONT.sizes.copyLabel);
-        doc.setFont(FONT.family, "normal");
-        LANGUAGES.forEach((language, index) => {
-            doc.setFontSize(FONT.sizes.copyLabel);
-            doc.text(
-                HEADER_LAYOUT.copyLabelX,
-                HEADER_LAYOUT.copyLabelY + index * copyStep,
-                copy.labels[language]
-            );
+        withText(doc, { size: FONT.sizes.copyLabel, color: copy.color }, () => {
+            LANGUAGES.forEach((language, index) => {
+                doc.text(
+                    HEADER_LAYOUT.copyLabelX,
+                    HEADER_LAYOUT.copyLabelY + index * copyStep,
+                    copy.labels[language]
+                );
+            });
         });
 
         const titleStep = lineStep(FONT.sizes.documentTitle);
@@ -742,71 +773,50 @@
         });
 
         const conv = HEADER_LAYOUT.convention;
-        let convFit = null;
-
-        for (let size = conv.firstSize; size >= conv.minSize - 1e-9; size -= TEXT_METRICS.sizeStep) {
-            doc.setFont(FONT.family, "normal");
-            doc.setFontSize(size);
-            const step = lineStep(size);
-            const ascent = TEXT_METRICS.ascenderRatio * size * TEXT_METRICS.pointToMm;
-            const descent = TEXT_METRICS.descenderRatio * size * TEXT_METRICS.pointToMm;
-            const items = LANGUAGES.map((language) => ({
-                lines: wrapText(doc, translate(language, "conventionText"), conv.maxWidth)
-            }));
-            const fitsLines = items.every((item) => item.lines.length <= conv.maxLinesPerLanguage);
-            const total = items.reduce(
-                (sum, item) => sum + (item.lines.length - 1) * step + ascent + descent + conv.gap,
-                -conv.gap
-            );
-
-            if (fitsLines && total <= conv.maxHeight) {
-                convFit = { size, step, ascent, items };
-                break;
+        const convFit = fitTextBlocks(
+            doc,
+            LANGUAGES.map((language) => ({
+                text: translate(language, "conventionText"),
+                maxWidth: conv.maxWidth,
+                maxLines: conv.maxLinesPerLanguage
+            })),
+            {
+                size: conv.firstSize,
+                minSize: conv.minSize,
+                maxLines: conv.maxLinesPerLanguage,
+                gap: conv.gap,
+                totalMaxHeight: conv.maxHeight + conv.gap
             }
-        }
+        );
 
-        if (!convFit) {
-            doc.setFont(FONT.family, "normal");
-            doc.setFontSize(conv.minSize);
-            const step = lineStep(conv.minSize);
-            const ascent = TEXT_METRICS.ascenderRatio * conv.minSize * TEXT_METRICS.pointToMm;
-            convFit = {
-                size: conv.minSize,
-                step,
-                ascent,
-                items: LANGUAGES.map((language) => ({
-                    lines: wrapText(doc, translate(language, "conventionText"), conv.maxWidth)
-                }))
-            };
-        }
+        withText(doc, { size: convFit.size, color: copy.color }, () => {
+            const ascent = TEXT_METRICS.ascenderRatio * convFit.size * TEXT_METRICS.pointToMm;
+            const descent = TEXT_METRICS.descenderRatio * convFit.size * TEXT_METRICS.pointToMm;
+            let convCursor = conv.y;
 
-        doc.setFont(FONT.family, "normal");
-        doc.setTextColor(...copy.color);
-        doc.setFontSize(convFit.size);
+            for (const item of convFit.items) {
+                item.lines.forEach((line, index) => {
+                    doc.text(conv.x, convCursor + ascent + index * convFit.step, line);
+                });
+                convCursor += (item.lines.length - 1) * convFit.step + ascent + descent + conv.gap;
+            }
+        });
 
-        let convCursor = conv.y;
-
-        for (const item of convFit.items) {
-            item.lines.forEach((line, index) => {
-                doc.text(conv.x, convCursor + convFit.ascent + index * convFit.step, line);
-            });
-            convCursor += (item.lines.length - 1) * convFit.step + convFit.ascent
-                + TEXT_METRICS.descenderRatio * convFit.size * TEXT_METRICS.pointToMm + conv.gap;
-        }
-
-        doc.setFont(FONT.family, "bold");
-        doc.setFontSize(FONT.sizes.cmrTitle);
-        doc.text(...HEADER_LAYOUT.cmrTitleAt, "CMR");
-        doc.setFontSize(FONT.sizes.cmrNumberLabel);
-        doc.text(...HEADER_LAYOUT.cmrNumberLabelAt, "No:");
+        withText(doc, { bold: true, size: FONT.sizes.cmrTitle, color: copy.color }, () => {
+            doc.text(...HEADER_LAYOUT.cmrTitleAt, "CMR");
+        });
+        withText(doc, { bold: true, size: FONT.sizes.cmrNumberLabel, color: copy.color }, () => {
+            doc.text(...HEADER_LAYOUT.cmrNumberLabelAt, "No:");
+        });
     };
 
-    const drawLabel = (doc, spec, copy, translate, x) => {
+    const drawLabel = (doc, spec, copy, translate, gutterX) => {
         const languages = spec.languages ?? LANGUAGES;
         const source = spec.source === "pdf" ? PDF_TEXT : null;
         const read = (language) => source ? source[spec.key][language] : translate(language, spec.key);
         const bold = spec.bold ?? false;
         const maxLines = spec.maxLines ?? 1;
+        const x = spec.gutter ? gutterX : spec.x;
 
         if (spec.mode === "join") {
             drawTextFit(doc, `${spec.prefix ?? ""}${languages.map(read).join(" / ")}${spec.suffix ?? ""}`, {
@@ -823,7 +833,7 @@
             return;
         }
 
-        const fit = fitTextGroup(
+        const fit = fitTextBlocks(
             doc,
             languages.map((language) => ({
                 text: `${spec.prefix ?? ""}${read(language)}${spec.suffix ?? ""}`,
@@ -834,148 +844,114 @@
             { size: spec.size, minSize: FONT.sizes.minLabel, maxLines, bold }
         );
 
-        doc.setFont(FONT.family, bold ? "bold" : "normal");
-        doc.setTextColor(...copy.color);
-        doc.setFontSize(fit.size);
+        withText(doc, { bold, size: fit.size, color: copy.color }, () => {
+            let cursor = spec.y;
 
-        let cursor = spec.y;
-
-        for (const item of fit.items) {
-            item.lines.forEach((line, index) => {
-                doc.text(x, cursor + index * fit.step, line);
-            });
-            cursor += item.lines.length * fit.step;
-        }
+            for (const item of fit.items) {
+                item.lines.forEach((line, index) => {
+                    doc.text(x, cursor + index * fit.step, line);
+                });
+                cursor += item.lines.length * fit.step;
+            }
+        });
     };
 
     const drawSection20 = (doc, copy, translate) => {
         const layout = SECTION20_LAYOUT;
-        const available = layout.rowsBottom - layout.rowsTop;
         const rowHeight = (block) => Math.max(block + layout.rowGap, layout.minRowHeight);
-        let chosen = null;
-
-        for (let size = layout.firstSize; size >= layout.minSize - 1e-9; size -= TEXT_METRICS.sizeStep) {
-            doc.setFont(FONT.family, "normal");
-            doc.setFontSize(size);
-            const step = lineStep(size);
-            const ascent = TEXT_METRICS.ascenderRatio * size * TEXT_METRICS.pointToMm;
-            const descent = TEXT_METRICS.descenderRatio * size * TEXT_METRICS.pointToMm;
-            const items = SECTION20_ROWS.map((row) => ({
+        const chosen = fitTextBlocks(
+            doc,
+            SECTION20_ROWS.map((row) => ({
                 id: row.id,
-                lines: wrapText(doc, LANGUAGES.map((language) => translate(language, row.key)).join(" / "), layout.labelWidth)
-            }));
-            const fits = items.every((item) => item.lines.length <= 3);
-            const total = items.reduce((sum, item) => sum + rowHeight((item.lines.length - 1) * step + ascent + descent), 0);
-
-            if (fits && total <= available) {
-                chosen = { size, step, ascent, descent, items };
-                break;
+                text: LANGUAGES.map((language) => translate(language, row.key)).join(" / "),
+                maxWidth: layout.labelWidth
+            })),
+            {
+                size: layout.firstSize,
+                minSize: layout.minSize,
+                maxLines: 3,
+                rowHeight,
+                totalMaxHeight: layout.rowsBottom - layout.rowsTop
             }
-        }
+        );
 
-        if (!chosen) {
-            doc.setFont(FONT.family, "normal");
-            doc.setFontSize(layout.minSize);
-            const step = lineStep(layout.minSize);
-            const ascent = TEXT_METRICS.ascenderRatio * layout.minSize * TEXT_METRICS.pointToMm;
-            const descent = TEXT_METRICS.descenderRatio * layout.minSize * TEXT_METRICS.pointToMm;
-            chosen = {
-                size: layout.minSize,
-                step,
-                ascent,
-                descent,
-                items: SECTION20_ROWS.map((row) => ({
-                    id: row.id,
-                    lines: wrapText(doc, LANGUAGES.map((language) => translate(language, row.key)).join(" / "), layout.labelWidth)
-                }))
-            };
-        }
+        return withText(doc, { size: chosen.size, color: copy.color }, () => {
+            const ascent = TEXT_METRICS.ascenderRatio * chosen.size * TEXT_METRICS.pointToMm;
+            const descent = TEXT_METRICS.descenderRatio * chosen.size * TEXT_METRICS.pointToMm;
+            let cursor = layout.rowsTop;
+            const rows = [];
 
-        doc.setFont(FONT.family, "normal");
-        doc.setTextColor(...copy.color);
-        doc.setFontSize(chosen.size);
+            chosen.items.forEach((item, index) => {
+                const block = (item.lines.length - 1) * chosen.step + ascent + descent;
+                const height = rowHeight(block);
+                const top = cursor;
+                const bottom = index === chosen.items.length - 1 ? layout.rowsBottom : top + height;
 
-        let cursor = layout.rowsTop;
-        const rows = [];
+                item.lines.forEach((line, lineIndex) => {
+                    doc.text(layout.labelX, top + (height - block) / 2 + ascent + lineIndex * chosen.step, line);
+                });
 
-        chosen.items.forEach((item, index) => {
-            const block = (item.lines.length - 1) * chosen.step + chosen.ascent + chosen.descent;
-            const height = rowHeight(block);
-            const top = cursor;
-            const bottom = index === chosen.items.length - 1 ? layout.rowsBottom : top + height;
+                if (index < chosen.items.length - 1) {
+                    doc.setLineWidth(LINE_WIDTHS.thin);
+                    doc.line(102, bottom, 196, bottom);
+                }
 
-            item.lines.forEach((line, lineIndex) => {
-                doc.text(layout.labelX, top + (height - block) / 2 + chosen.ascent + lineIndex * chosen.step, line);
+                rows.push({ id: item.id, top, bottom, valueY: bottom - 0.7 });
+                cursor = bottom;
             });
 
-            if (index < chosen.items.length - 1) {
-                doc.setLineWidth(LINE_WIDTHS.thin);
-                doc.line(102, bottom, 196, bottom);
-            }
-
-            rows.push({ id: item.id, top, bottom, valueY: bottom - 0.7 });
-            cursor = bottom;
+            return rows;
         });
-
-        return rows;
     };
 
     const drawFields = (doc, copy, translate) => {
-        doc.setTextColor(...copy.color);
-
         for (const field of FIELDS) {
-            doc.setFont(FONT.family, "bold");
-            doc.setFontSize(FONT.sizes.fieldNumber);
             const numberText = String(field.number);
-            doc.text(field.at[0], field.at[1], numberText);
-            const labelX = field.at[0] + doc.getTextWidth(numberText) + TEXT_METRICS.numberGutter;
-            doc.setFont(FONT.family, "normal");
 
-            for (const spec of field.labels) {
+            withText(doc, { bold: true, size: FONT.sizes.fieldNumber, color: copy.color }, () => {
+                doc.text(field.at[0], field.at[1], numberText);
+            });
+
+            const labelX = field.at[0] + textWidth(doc, numberText, FONT.sizes.fieldNumber, true) + TEXT_METRICS.numberGutter;
+
+            for (const spec of [...field.labels, ...(field.additionalLabels ?? [])]) {
                 drawLabel(doc, spec, copy, translate, labelX);
-            }
-
-            for (const spec of field.additionalLabels ?? []) {
-                drawLabel(doc, spec, copy, translate, spec.x);
             }
         }
     };
 
     const drawVerticalText = (doc, copy) => {
-        doc.setTextColor(...copy.color);
-        doc.setFont(FONT.family, "normal");
-        doc.setFontSize(FONT.sizes.vertical);
+        withText(doc, { size: FONT.sizes.vertical, color: copy.color }, () => {
+            for (const block of VERTICAL_LAYOUT.blocks) {
+                LANGUAGES.forEach((language, index) => {
+                    doc.text(
+                        VERTICAL_LAYOUT.leftX + index * VERTICAL_LAYOUT.columnStep,
+                        block.y,
+                        PDF_TEXT[block.key][language],
+                        null,
+                        VERTICAL_LAYOUT.leftAngle
+                    );
+                });
+            }
 
-        for (const block of VERTICAL_LAYOUT.blocks) {
             LANGUAGES.forEach((language, index) => {
                 doc.text(
-                    VERTICAL_LAYOUT.leftX + index * VERTICAL_LAYOUT.columnStep,
-                    block.y,
-                    PDF_TEXT[block.key][language],
+                    VERTICAL_LAYOUT.adrX - index * VERTICAL_LAYOUT.columnStep,
+                    VERTICAL_LAYOUT.adrY,
+                    PDF_TEXT.adrNote[language],
                     null,
-                    VERTICAL_LAYOUT.leftAngle
+                    VERTICAL_LAYOUT.adrAngle
                 );
             });
-        }
-
-        LANGUAGES.forEach((language, index) => {
-            doc.text(
-                VERTICAL_LAYOUT.adrX - index * VERTICAL_LAYOUT.columnStep,
-                VERTICAL_LAYOUT.adrY,
-                PDF_TEXT.adrNote[language],
-                null,
-                VERTICAL_LAYOUT.adrAngle
-            );
         });
 
-        doc.setFont(FONT.family, "bold");
-        doc.setFontSize(FONT.sizes.marker);
-
-        for (const marker of VERTICAL_LAYOUT.markers) {
-            const width = doc.getTextWidth(marker.text);
-            const centerY = (marker.top + marker.bottom) / 2;
-            doc.text(VERTICAL_LAYOUT.markerX, centerY + width / 2, marker.text, null, VERTICAL_LAYOUT.leftAngle);
-        }
+        withText(doc, { bold: true, size: FONT.sizes.marker, color: copy.color }, () => {
+            for (const marker of VERTICAL_LAYOUT.markers) {
+                const width = textWidth(doc, marker.text, FONT.sizes.marker, true);
+                const centerY = (marker.top + marker.bottom) / 2;
+                doc.text(VERTICAL_LAYOUT.markerX, centerY + width / 2, marker.text, null, VERTICAL_LAYOUT.leftAngle);
+            }
+        });
     };
 
     const drawValues = (doc, values, section20Rows) => {
