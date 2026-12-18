@@ -209,6 +209,22 @@ function audit({ texts, rules }) {
                 }
             }
         }
+        const SAFE = 5, MEAS_EPS = 0.1;
+        for (const t of pageTexts) {
+            const b = t.bbox;
+            const margins = [b.x0, 210 - b.x1, b.y0, 297 - b.y1];
+            if (Math.min(...margins) < SAFE - MEAS_EPS) {
+                problems.push({ page, kind: "printer-margin", text: t.text, bbox: b, margins: margins.map((m) => +m.toFixed(2)) });
+            }
+        }
+        for (const r of pageRules) {
+            for (const e of r.edges) {
+                const margins = [Math.min(e.x0, e.x1), 210 - Math.max(e.x0, e.x1), Math.min(e.y0, e.y1), 297 - Math.max(e.y0, e.y1)];
+                if (Math.min(...margins) < SAFE - MEAS_EPS) {
+                    problems.push({ page, kind: "printer-margin", rule: e, margins: margins.map((m) => +m.toFixed(2)) });
+                }
+            }
+        }
     }
     return problems;
 }

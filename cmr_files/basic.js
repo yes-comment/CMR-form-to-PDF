@@ -215,13 +215,13 @@
     });
 
     const VERTICAL_LAYOUT = Object.freeze({
-        leftX: 2.5,
+        leftX: 7.3,
         noteStep: 3,
         columnStep: 1.9,
         leftAngle: 90,
         noteTop: 25,
         noteBottom: 287,
-        adrX: 202,
+        adrX: 201,
         adrY: 90,
         adrAngle: -90
     });
@@ -1003,11 +1003,11 @@
     };
 
     const drawComplianceNote = (doc, copy, translate) => {
-        const size = 4.5;
+        const size = 4;
         const step = lineStep(size);
         withText(doc, { size, color: copy.color }, () => {
             LANGUAGES.forEach((language, index) => {
-                doc.text(14, 290.5 + index * step, translate(language, "complianceNote"));
+                doc.text(14, 288.4 + index * step, translate(language, "complianceNote"));
             });
         });
     };
