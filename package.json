@@ -1,0 +1,10 @@
+{
+  "name": "cmr-form-to-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CMR international consignment note form that runs fully offline in the browser and generates a 4-page PDF.",
+  "scripts": {
+    "test": "node test/layout.test.js",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
