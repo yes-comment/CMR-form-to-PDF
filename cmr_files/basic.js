@@ -24,15 +24,14 @@
 
     const TEXT_METRICS = Object.freeze({
         pointToMm: 0.3528,
+        ascenderRatio: 0.95,
         descenderRatio: 0.25,
         sizeStep: 0.25,
+        numberGutter: 1.2,
         ellipsis: "…"
     });
 
-    const LABEL_LAYOUT = Object.freeze({
-        stackStep: 1.8,
-        maxHeight: 3
-    });
+    const lineStep = (size) => size * TEXT_METRICS.pointToMm * FONT.lineHeightFactor;
 
     const FONT = Object.freeze({
         family: "CMR",
@@ -47,10 +46,12 @@
             cmrTitle: 14,
             cmrNumberLabel: 10,
             fieldNumber: 13,
+            marker: 11,
             label: 5.5,
             smallLabel: 5,
             vertical: 4.5,
             value: 8,
+            smallValue: 6,
             minValue: 4.5,
             minLabel: 4
         })
@@ -118,17 +119,9 @@
         specialAgreements: [102, 187, 94, 22],
         chargesOuter: [102, 209, 94, 34],
         chargesHeader: [102, 209, 94, 7],
-        chargesRows: [102, 216, 94, 8],
-        chargesMiddle: [102, 224, 94, 10.5],
-        chargesInsurance: [102, 234.5, 94, 3.5],
-        chargesSenderColumn: [127, 209, 14, 34],
-        chargesSenderRow: [127, 216, 69, 4],
-        chargesDeductionsRow: [127, 224, 69, 3.5],
-        chargesBalanceRow: [127, 227.5, 69, 3.5],
-        chargesSeparator: [141, 209, 9, 34],
-        chargesCurrencyColumn: [150, 209, 24, 34],
-        chargesConsigneeColumn: [174, 209, 14, 34],
-        chargesCurrencyRows: [150, 216, 12, 27],
+        chargesLabelRule: [135, 209, 135, 243],
+        chargesSenderRule: [155, 209, 155, 216],
+        chargesConsigneeRule: [175, 209, 175, 216],
         established: [14, 243, 88, 9],
         senderSignature: [14, 252, 60, 35],
         carrierSignature: [74, 252, 60, 35],
@@ -157,17 +150,9 @@
         Object.freeze({ rect: RECTS.specialAgreements, width: "thin" }),
         Object.freeze({ rect: RECTS.chargesOuter, width: "fat" }),
         Object.freeze({ rect: RECTS.chargesHeader, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesRows, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesMiddle, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesInsurance, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesSenderColumn, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesSenderRow, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesDeductionsRow, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesBalanceRow, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesSeparator, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesCurrencyColumn, width: "fat" }),
-        Object.freeze({ rect: RECTS.chargesConsigneeColumn, width: "thin" }),
-        Object.freeze({ rect: RECTS.chargesCurrencyRows, width: "thin" }),
+        Object.freeze({ line: RECTS.chargesLabelRule, width: "thin" }),
+        Object.freeze({ line: RECTS.chargesSenderRule, width: "thin" }),
+        Object.freeze({ line: RECTS.chargesConsigneeRule, width: "thin" }),
         Object.freeze({ rect: RECTS.established, width: "thin" }),
         Object.freeze({ rect: RECTS.senderSignature, width: "thin" }),
         Object.freeze({ rect: RECTS.carrierSignature, width: "fat" }),
@@ -177,11 +162,9 @@
     const HEADER_LAYOUT = Object.freeze({
         copyNumberAt: Object.freeze([7, 25]),
         copyLabelX: 14,
-        copyLabelY: 20,
-        copyLabelStep: 2,
+        copyLabelY: 18.5,
         documentTitleX: 108,
         documentTitleY: 27,
-        documentTitleStep: 2,
         documentTitleWidth: 86,
         documentTitleHeight: 3,
         convention: Object.freeze([
@@ -223,8 +206,8 @@
     });
 
     const VERTICAL_LAYOUT = Object.freeze({
-        leftX: 8.5,
-        columnStep: 1.8,
+        leftX: 4.6,
+        columnStep: 2,
         leftAngle: 90,
         blocks: Object.freeze([
             Object.freeze({ key: "responsibility", y: 231 }),
@@ -234,13 +217,22 @@
         adrX: 202,
         adrY: 90,
         adrAngle: -90,
+        markerX: 12.9,
         markers: Object.freeze([
-            Object.freeze({ text: "1 - 15", at: Object.freeze([11.5, 191.5]) }),
-            Object.freeze({ text: "19 + 20 + 22", at: Object.freeze([11.5, 163]) })
+            Object.freeze({ text: "1 - 15", y: 191.5 }),
+            Object.freeze({ text: "19 + 20 + 22", y: 163 })
         ])
     });
 
-    const label = (key, x, y, maxWidth, size = FONT.sizes.label, extra = {}) => ({
+    const label = (key, y, maxWidth, size = FONT.sizes.label, extra = {}) => ({
+        key,
+        y,
+        maxWidth,
+        size,
+        ...extra
+    });
+
+    const labelAt = (key, x, y, maxWidth, size = FONT.sizes.label, extra = {}) => ({
         key,
         x,
         y,
@@ -250,146 +242,111 @@
     });
 
     const FIELDS = Object.freeze([
-        Object.freeze({ number: 1, at: [17, 30], labels: [label("f1", 21, 27, 82)] }),
-        Object.freeze({ number: 2, at: [17, 54], labels: [label("f2", 21, 51, 82)] }),
-        Object.freeze({ number: 3, at: [17, 78], labels: [label("f3", 21, 75, 82)] }),
-        Object.freeze({ number: 4, at: [17, 102], labels: [label("f4", 21, 99, 82)] }),
-        Object.freeze({ number: 5, at: [17, 117], labels: [label("f5", 21, 114, 82)] }),
+        Object.freeze({ number: 1, at: [17, 30], labels: [label("f1", 27, 80)] }),
+        Object.freeze({ number: 2, at: [17, 54], labels: [label("f2", 51, 80)] }),
+        Object.freeze({ number: 3, at: [17, 78], labels: [label("f3", 75, 80)] }),
+        Object.freeze({ number: 4, at: [17, 102], labels: [label("f4", 99, 78)] }),
+        Object.freeze({ number: 5, at: [17, 117], labels: [label("f5", 114, 80)] }),
         Object.freeze({
             number: 6,
             at: [17, 133],
-            labels: [label("f6", 21, 130, 25, FONT.sizes.smallLabel)],
-            additionalLabels: [label("classLabel", 17, 182, 25, FONT.sizes.smallLabel)]
+            labels: [label("f6", 130, 24, FONT.sizes.smallLabel)],
+            additionalLabels: [labelAt("classLabel", 17, 182, 25, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 7,
             at: [46, 133],
-            labels: [label("f7", 50, 130, 23, FONT.sizes.smallLabel)],
-            additionalLabels: [label("numberLabel", 46, 182, 25, FONT.sizes.smallLabel)]
+            labels: [label("f7", 130, 23, FONT.sizes.smallLabel)],
+            additionalLabels: [labelAt("numberLabel", 46, 182, 25, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 8,
             at: [75, 133],
-            labels: [label("f8", 79, 130, 20, FONT.sizes.smallLabel)],
-            additionalLabels: [label("letterLabel", 75, 182, 22, FONT.sizes.smallLabel)]
+            labels: [label("f8", 130, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [labelAt("letterLabel", 75, 182, 22, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 9,
             at: [101, 133],
-            labels: [label("f9", 105, 130, 20, FONT.sizes.smallLabel)],
-            additionalLabels: [label("adrLabel", 101, 182, 24, FONT.sizes.smallLabel, { languages: ["en"] })]
+            labels: [label("f9", 130, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [labelAt("adrLabel", 101, 182, 24, FONT.sizes.smallLabel, { languages: ["en"] })]
         }),
-        Object.freeze({ number: 10, at: [128, 133], labels: [label("f10", 134, 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 11, at: [151, 133], labels: [label("f11", 157, 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 12, at: [174, 133], labels: [label("f12", 180, 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 13, at: [15, 192], labels: [label("f13", 21, 189, 79)] }),
+        Object.freeze({ number: 10, at: [128, 133], labels: [label("f10", 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 11, at: [151, 133], labels: [label("f11", 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 12, at: [174, 133], labels: [label("f12", 130, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 13, at: [15, 192], labels: [label("f13", 189, 79)] }),
         Object.freeze({
             number: 14,
             at: [15, 234],
-            labels: [label("f14", 21, 231, 79)],
+            labels: [label("f14", 230.5, 79)],
             additionalLabels: [
-                label("carriagePaid", 21, 239.2, 79, FONT.sizes.label, { mode: "join" }),
-                label("carriageForward", 21, 241, 79, FONT.sizes.label, { mode: "join" })
+                labelAt("carriagePaid", 22.6, 237.6, 79, FONT.sizes.label, { mode: "join" }),
+                labelAt("carriageForward", 22.6, 240.9, 79, FONT.sizes.label, { mode: "join" })
             ]
         }),
-        Object.freeze({ number: 15, at: [103, 248], labels: [label("f15", 110, 246, 84)] }),
+        Object.freeze({ number: 15, at: [103, 248], labels: [label("f15", 246, 84)] }),
         Object.freeze({
             number: 16,
             at: [106, 54],
-            labels: [label("f16", 112, 51, 82)],
-            additionalLabels: [label("vehicleReg", 112, 71.5, 82, FONT.sizes.label, { mode: "join", suffix: " :", bold: true })]
+            labels: [label("f16", 51, 82)],
+            additionalLabels: [
+                labelAt("vehicleReg", 113.6, 69.3, 32, FONT.sizes.smallLabel, { mode: "join", suffix: " :", bold: true, maxLines: 2, maxHeight: 4.2 })
+            ]
         }),
-        Object.freeze({ number: 17, at: [106, 78], labels: [label("f17", 112, 75, 82)] }),
-        Object.freeze({ number: 18, at: [106, 102], labels: [label("f18", 112, 99, 82)] }),
-        Object.freeze({ number: 19, at: [103, 192], labels: [label("f19", 110, 189, 84)] }),
+        Object.freeze({ number: 17, at: [106, 78], labels: [label("f17", 75, 82)] }),
+        Object.freeze({ number: 18, at: [106, 102], labels: [label("f18", 99, 82)] }),
+        Object.freeze({ number: 19, at: [103, 192], labels: [label("f19", 189, 84)] }),
         Object.freeze({
             number: 20,
             at: [103, 214],
-            labels: [label("f20", 110, 211, 18)],
+            labels: [label("f20", 211, 23, FONT.sizes.smallLabel)],
             additionalLabels: [
-                label("paidBySender", 130, 211, 26),
-                label("currencyLabel", 158, 211, 16),
-                label("paidByConsignee", 176, 211, 18)
+                labelAt("paidBySender", 137, 210.3, 16, FONT.sizes.smallLabel, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                labelAt("currencyLabel", 157, 210.3, 16, FONT.sizes.smallLabel, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                labelAt("paidByConsignee", 177, 210.3, 18, FONT.sizes.smallLabel, { mode: "join", maxLines: 2, maxHeight: 4 })
             ]
         }),
         Object.freeze({
             number: 21,
             at: [15, 248],
-            labels: [label("f21", 21, 245, 44)],
-            additionalLabels: [label("on", 67, 245, 33, FONT.sizes.label, { source: "pdf" })]
+            labels: [label("f21", 244.6, 43, FONT.sizes.smallLabel)],
+            additionalLabels: [labelAt("on", 67, 244.6, 33, FONT.sizes.smallLabel, { source: "pdf" })]
         }),
-        Object.freeze({ number: 22, at: [15, 257], labels: [label("f22", 16, 281.6, 56)] }),
-        Object.freeze({ number: 23, at: [75, 257], labels: [label("f23", 76, 281.6, 56)] }),
+        Object.freeze({ number: 22, at: [15, 257], labels: [label("f22", 281.6, 50)] }),
+        Object.freeze({ number: 23, at: [75, 257], labels: [label("f23", 281.6, 50)] }),
         Object.freeze({
             number: 24,
             at: [136, 257],
-            labels: [label("f24", 136, 281.6, 58)],
+            labels: [label("f24", 271, 51)],
             additionalLabels: [
-                label("goodsReceived", 142, 255, 52, FONT.sizes.label, { source: "pdf", mode: "join", languages: ["en", "de"] }),
-                label("goodsReceived", 142, 256.8, 52, FONT.sizes.label, { source: "pdf", languages: ["hu"], prefix: "/ " }),
-                label("goodsReceivedPlace", 136, 261, 26),
-                label("goodsReceivedDate", 164, 261, 30)
+                labelAt("goodsReceived", 143.6, 254.5, 51, FONT.sizes.smallLabel, { source: "pdf", mode: "join" }),
+                labelAt("goodsReceivedPlace", 136, 260.3, 26, FONT.sizes.smallLabel),
+                labelAt("goodsReceivedDate", 164, 260.3, 30, FONT.sizes.smallLabel)
             ]
         })
     ]);
 
     const SECTION20_LAYOUT = Object.freeze({
         labelX: 103.5,
-        labelWidth: 42,
-        labelHeight: 2,
-        valueX: 152,
-        valueWidth: 42
+        labelWidth: 30.5,
+        valueX: 137,
+        valueWidth: 57,
+        rowsTop: 216,
+        rowsBottom: 243,
+        rowGap: 0.4,
+        minRowHeight: 3.4,
+        firstSize: 5,
+        minSize: 4.25
     });
 
     const SECTION20_ROWS = Object.freeze([
-        Object.freeze({
-            key: "carriageCharges",
-            lines: Object.freeze([
-                Object.freeze({ y: 218, languages: ["en"] }),
-                Object.freeze({ y: 219.5, languages: ["de", "hu"], prefix: "/ " })
-            ])
-        }),
-        Object.freeze({
-            key: "deductionsLabel",
-            lines: Object.freeze([
-                Object.freeze({ y: 221.7, languages: ["en", "de"] }),
-                Object.freeze({ y: 223.2, languages: ["hu"], prefix: "/ " })
-            ])
-        }),
-        Object.freeze({
-            key: "balanceLabel",
-            lines: Object.freeze([
-                Object.freeze({ y: 225.8, languages: ["en", "de"] }),
-                Object.freeze({ y: 227.3, languages: ["hu"], prefix: "/ " })
-            ])
-        }),
-        Object.freeze({
-            key: "supplCharges",
-            lines: Object.freeze([
-                Object.freeze({ y: 229.1, languages: ["en"], suffix: " /" }),
-                Object.freeze({ y: 230.5, languages: ["de", "hu"] })
-            ])
-        }),
-        Object.freeze({
-            key: "miscellaneousLabel",
-            lines: Object.freeze([
-                Object.freeze({ y: 232.3, languages: ["en", "de"], suffix: " /" }),
-                Object.freeze({ y: 233.8, languages: ["hu"] })
-            ])
-        }),
-        Object.freeze({
-            key: "insuranceLabel",
-            lines: Object.freeze([
-                Object.freeze({ y: 236.8, languages: ["en", "de", "hu"] })
-            ])
-        }),
-        Object.freeze({
-            key: "totalPaid",
-            lines: Object.freeze([
-                Object.freeze({ y: 240.2, languages: ["en"], suffix: " /" }),
-                Object.freeze({ y: 241.7, languages: ["de", "hu"] })
-            ])
-        })
+        Object.freeze({ key: "carriageCharges", id: "carriagecharges" }),
+        Object.freeze({ key: "deductionsLabel", id: "deductions" }),
+        Object.freeze({ key: "balanceLabel", id: "balance" }),
+        Object.freeze({ key: "supplCharges", id: "supplcharges" }),
+        Object.freeze({ key: "miscellaneousLabel", id: "miscellaneous" }),
+        Object.freeze({ key: "insuranceLabel", id: "insurance" }),
+        Object.freeze({ key: "totalPaid", id: "totalpaid" })
     ]);
 
     const valueField = (id, x, y, maxWidth, maxHeight, maxLines = 1, rules = {}) => ({
@@ -403,17 +360,17 @@
     });
 
     const VALUE_FIELDS = Object.freeze([
-        valueField("senderaddress", 21, 35, 82, 12, 6),
-        valueField("cmrnumber", 166, 33, 28, 4, 1, { maxLength: 12 }),
-        valueField("consigneename", 21, 59, 82, 12, 6),
-        valueField("carrieraddress", 112, 59, 82, 10, 5),
-        valueField("vehiclereg", 150, 71.5, 44, 5),
-        valueField("deliveryplace", 21, 83, 82, 12, 6),
-        valueField("nextcarriers", 112, 83, 82, 12, 6),
+        valueField("senderaddress", 22.6, 35, 80, 12, 6),
+        valueField("cmrnumber", 168.5, 33, 26, 4, 1, { maxLength: 12 }),
+        valueField("consigneename", 22.6, 59, 80, 12, 6),
+        valueField("carrieraddress", 113.6, 58.5, 81, 8.5, 4),
+        valueField("vehiclereg", 149, 70.6, 45, 3),
+        valueField("deliveryplace", 22.6, 83, 80, 12, 6),
+        valueField("nextcarriers", 113.6, 83, 81, 12, 6),
         valueField("takingoverplace", 21, 107, 47, 4, 2),
         valueField("datepicker", 70, 107, 30, 4, 1, { date: true }),
-        valueField("carrierobservations", 112, 107, 82, 18, 7),
-        valueField("documents", 21, 122, 79, 3, 2),
+        valueField("carrierobservations", 113.6, 107, 81, 18, 7),
+        valueField("documents", 22.6, 122, 77, 3, 2),
         ...[1, 2, 3, 4].flatMap((row) => {
             const y = 139 + (row - 1) * 7;
             return [
@@ -430,26 +387,20 @@
         valueField("7number", 54, 184.5, 23, 2, 1, { min: 1, max: 99999 }),
         valueField("8letter", 85, 184.5, 16, 2),
         valueField("9adr", 109, 184.5, 83, 2),
-        valueField("sendersinstructions", 21, 197, 79, 28, 10),
-        valueField("specialagreements", 110, 197, 82, 8, 3),
-        valueField("carriageinstructions", 57, 234, 43, 3),
-        valueField("carriagepaid", 67, 238, 33, 3),
-        valueField("carriageforward", 67, 242, 33, 1),
-        valueField("paidby_sender", 136, 217, 24, 4),
-        valueField("paidby_consignee", 182, 217, 12, 4),
-        valueField("currency", 162, 217, 18, 4),
-        valueField("carriagecharges", SECTION20_LAYOUT.valueX, 219.5, SECTION20_LAYOUT.valueWidth, 2),
-        valueField("deductions", SECTION20_LAYOUT.valueX, 223.2, SECTION20_LAYOUT.valueWidth, 2),
-        valueField("balance", SECTION20_LAYOUT.valueX, 227.3, SECTION20_LAYOUT.valueWidth, 1.5),
-        valueField("supplcharges", SECTION20_LAYOUT.valueX, 230.5, SECTION20_LAYOUT.valueWidth, 1.5),
-        valueField("miscellaneous", SECTION20_LAYOUT.valueX, 233.8, SECTION20_LAYOUT.valueWidth, 2.5),
-        valueField("insurance", SECTION20_LAYOUT.valueX, 236.8, SECTION20_LAYOUT.valueWidth, 3),
-        valueField("totalpaid", SECTION20_LAYOUT.valueX, 241.7, SECTION20_LAYOUT.valueWidth, 1.3),
-        valueField("establishedin", 38, 248, 25, 2),
-        valueField("datepicker2", 76, 248, 24, 2, 1, { date: true }),
+        valueField("sendersinstructions", 22.6, 197, 77, 28, 10),
+        valueField("specialagreements", 112, 197, 82, 8, 3),
+        valueField("carriageinstructions", 62, 232.5, 38, 3),
+        valueField("carriagepaid", 82, 237.6, 18, 3, 1, { size: 6.5 }),
+        valueField("carriageforward", 82, 240.9, 18, 1, 1, { size: 6.5 }),
+        valueField("paidby_sender", 137, 215, 16, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("currency", 157, 215, 16, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("paidby_consignee", 177, 215, 18, 2, 1, { size: FONT.sizes.smallValue }),
+        ...SECTION20_ROWS.map((row) => valueField(row.id, SECTION20_LAYOUT.valueX, 0, SECTION20_LAYOUT.valueWidth, 3, 1, { section20: row.id, size: 6.5 })),
+        valueField("establishedin", 22.6, 251.2, 40, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("datepicker2", 79, 251.2, 21, 2, 1, { date: true, size: FONT.sizes.smallValue }),
         valueField("cashondelivery", 129, 248, 63, 2),
-        valueField("goodsreceivedplace", 136, 267, 26, 4),
-        valueField("goodsreceiveddate", 164, 267, 30, 4, 1, { date: true })
+        valueField("goodsreceivedplace", 136, 267.8, 26, 4),
+        valueField("goodsreceiveddate", 164, 267.8, 30, 4, 1, { date: true })
     ]);
 
     const I18N_KEYS = Object.freeze([
@@ -694,6 +645,50 @@
         });
     };
 
+    const fitTextGroup = (doc, items, options) => {
+        const bold = options.bold ?? false;
+        const maxLines = options.maxLines ?? 1;
+        const minSize = options.minSize ?? FONT.sizes.minLabel;
+        let chosen = null;
+
+        for (let size = options.size; size >= minSize - 1e-9; size -= TEXT_METRICS.sizeStep) {
+            doc.setFont(FONT.family, bold ? "bold" : "normal");
+            doc.setFontSize(size);
+            const step = lineStep(size);
+            const fontHeight = size * TEXT_METRICS.pointToMm * (TEXT_METRICS.ascenderRatio + TEXT_METRICS.descenderRatio);
+            const wrapped = items.map((item) => ({
+                ...item,
+                lines: wrapText(doc, item.text, item.maxWidth)
+            }));
+            const fits = wrapped.every((item) => {
+                if (item.lines.length > (item.maxLines ?? maxLines)) {
+                    return false;
+                }
+
+                const blockHeight = (item.lines.length - 1) * step + fontHeight;
+
+                return !item.maxHeight || blockHeight <= item.maxHeight;
+            });
+
+            if (fits) {
+                chosen = { size, step, items: wrapped };
+                break;
+            }
+        }
+
+        if (!chosen) {
+            doc.setFont(FONT.family, bold ? "bold" : "normal");
+            doc.setFontSize(minSize);
+            chosen = {
+                size: minSize,
+                step: lineStep(minSize),
+                items: items.map((item) => ({ ...item, lines: wrapText(doc, item.text, item.maxWidth) }))
+            };
+        }
+
+        return chosen;
+    };
+
     const drawRects = (doc, copy) => {
         doc.setDrawColor(...copy.color);
         doc.setLineWidth(LINE_WIDTHS.thin);
@@ -701,7 +696,12 @@
 
         for (const item of RECT_LAYOUT) {
             doc.setLineWidth(LINE_WIDTHS[item.width]);
-            doc.rect(...item.rect);
+
+            if (item.line) {
+                doc.line(...item.line);
+            } else {
+                doc.rect(...item.rect);
+            }
         }
     };
 
@@ -711,20 +711,22 @@
         doc.setFontSize(FONT.sizes.copyNumber);
         doc.text(...HEADER_LAYOUT.copyNumberAt, String(copy.number));
 
+        const copyStep = lineStep(FONT.sizes.copyLabel);
+        doc.setFont(FONT.family, "normal");
         LANGUAGES.forEach((language, index) => {
             doc.setFontSize(FONT.sizes.copyLabel);
             doc.text(
                 HEADER_LAYOUT.copyLabelX,
-                HEADER_LAYOUT.copyLabelY + index * HEADER_LAYOUT.copyLabelStep,
+                HEADER_LAYOUT.copyLabelY + index * copyStep,
                 copy.labels[language]
             );
         });
 
-        doc.setFont(FONT.family, "normal");
+        const titleStep = lineStep(FONT.sizes.documentTitle);
         LANGUAGES.forEach((language, index) => {
             drawTextFit(doc, translate(language, "docTitle"), {
                 x: HEADER_LAYOUT.documentTitleX,
-                y: HEADER_LAYOUT.documentTitleY + index * HEADER_LAYOUT.documentTitleStep,
+                y: HEADER_LAYOUT.documentTitleY + index * titleStep,
                 maxWidth: HEADER_LAYOUT.documentTitleWidth,
                 maxHeight: HEADER_LAYOUT.documentTitleHeight,
                 maxLines: 1,
@@ -734,12 +736,22 @@
             });
         });
 
-        for (const layout of HEADER_LAYOUT.convention) {
-            drawTextFit(doc, translate(layout.language, "conventionText"), {
-                ...layout,
-                size: FONT.sizes.convention,
-                minSize: FONT.sizes.minLabel,
-                color: copy.color
+        const conventionItems = HEADER_LAYOUT.convention.map((layout) => ({
+            ...layout,
+            text: translate(layout.language, "conventionText")
+        }));
+        const conventionFit = fitTextGroup(doc, conventionItems, {
+            size: FONT.sizes.convention,
+            minSize: FONT.sizes.minLabel,
+            maxLines: 4
+        });
+
+        for (const item of conventionFit.items) {
+            doc.setFont(FONT.family, "normal");
+            doc.setTextColor(...copy.color);
+            doc.setFontSize(conventionFit.size);
+            item.lines.forEach((line, index) => {
+                doc.text(item.x, item.y + index * conventionFit.step, line);
             });
         }
 
@@ -750,36 +762,123 @@
         doc.text(...HEADER_LAYOUT.cmrNumberLabelAt, "No:");
     };
 
-    const drawLabel = (doc, spec, copy, translate) => {
+    const drawLabel = (doc, spec, copy, translate, x) => {
         const languages = spec.languages ?? LANGUAGES;
         const source = spec.source === "pdf" ? PDF_TEXT : null;
         const read = (language) => source ? source[spec.key][language] : translate(language, spec.key);
-        const baseOptions = {
-            x: spec.x,
-            maxWidth: spec.maxWidth,
-            maxHeight: LABEL_LAYOUT.maxHeight,
-            maxLines: 1,
-            size: spec.size,
-            minSize: FONT.sizes.minLabel,
-            color: copy.color,
-            bold: spec.bold ?? false
-        };
+        const bold = spec.bold ?? false;
+        const maxLines = spec.maxLines ?? 1;
 
         if (spec.mode === "join") {
-            const joined = languages.map(read).join(" / ");
-            drawTextFit(doc, `${spec.prefix ?? ""}${joined}${spec.suffix ?? ""}`, {
-                ...baseOptions,
-                y: spec.y
+            drawTextFit(doc, `${spec.prefix ?? ""}${languages.map(read).join(" / ")}${spec.suffix ?? ""}`, {
+                x,
+                y: spec.y,
+                maxWidth: spec.maxWidth,
+                maxHeight: spec.maxHeight ?? lineStep(spec.size) + spec.size * TEXT_METRICS.pointToMm,
+                maxLines,
+                size: spec.size,
+                minSize: FONT.sizes.minLabel,
+                color: copy.color,
+                bold
             });
             return;
         }
 
-        languages.forEach((language, index) => {
-            drawTextFit(doc, `${spec.prefix ?? ""}${read(language)}${spec.suffix ?? ""}`, {
-                ...baseOptions,
-                y: spec.y + index * LABEL_LAYOUT.stackStep
+        const fit = fitTextGroup(
+            doc,
+            languages.map((language) => ({
+                text: `${spec.prefix ?? ""}${read(language)}${spec.suffix ?? ""}`,
+                maxWidth: spec.maxWidth,
+                maxHeight: spec.maxHeight,
+                maxLines
+            })),
+            { size: spec.size, minSize: FONT.sizes.minLabel, maxLines, bold }
+        );
+
+        doc.setFont(FONT.family, bold ? "bold" : "normal");
+        doc.setTextColor(...copy.color);
+        doc.setFontSize(fit.size);
+
+        let cursor = spec.y;
+
+        for (const item of fit.items) {
+            item.lines.forEach((line, index) => {
+                doc.text(x, cursor + index * fit.step, line);
             });
+            cursor += item.lines.length * fit.step;
+        }
+    };
+
+    const drawSection20 = (doc, copy, translate) => {
+        const layout = SECTION20_LAYOUT;
+        const available = layout.rowsBottom - layout.rowsTop;
+        const rowHeight = (block) => Math.max(block + layout.rowGap, layout.minRowHeight);
+        let chosen = null;
+
+        for (let size = layout.firstSize; size >= layout.minSize - 1e-9; size -= TEXT_METRICS.sizeStep) {
+            doc.setFont(FONT.family, "normal");
+            doc.setFontSize(size);
+            const step = lineStep(size);
+            const ascent = TEXT_METRICS.ascenderRatio * size * TEXT_METRICS.pointToMm;
+            const descent = TEXT_METRICS.descenderRatio * size * TEXT_METRICS.pointToMm;
+            const items = SECTION20_ROWS.map((row) => ({
+                id: row.id,
+                lines: wrapText(doc, LANGUAGES.map((language) => translate(language, row.key)).join(" / "), layout.labelWidth)
+            }));
+            const fits = items.every((item) => item.lines.length <= 3);
+            const total = items.reduce((sum, item) => sum + rowHeight((item.lines.length - 1) * step + ascent + descent), 0);
+
+            if (fits && total <= available) {
+                chosen = { size, step, ascent, descent, items };
+                break;
+            }
+        }
+
+        if (!chosen) {
+            doc.setFont(FONT.family, "normal");
+            doc.setFontSize(layout.minSize);
+            const step = lineStep(layout.minSize);
+            const ascent = TEXT_METRICS.ascenderRatio * layout.minSize * TEXT_METRICS.pointToMm;
+            const descent = TEXT_METRICS.descenderRatio * layout.minSize * TEXT_METRICS.pointToMm;
+            chosen = {
+                size: layout.minSize,
+                step,
+                ascent,
+                descent,
+                items: SECTION20_ROWS.map((row) => ({
+                    id: row.id,
+                    lines: wrapText(doc, LANGUAGES.map((language) => translate(language, row.key)).join(" / "), layout.labelWidth)
+                }))
+            };
+        }
+
+        doc.setFont(FONT.family, "normal");
+        doc.setTextColor(...copy.color);
+        doc.setFontSize(chosen.size);
+
+        let cursor = layout.rowsTop;
+        const rows = [];
+
+        chosen.items.forEach((item, index) => {
+            const block = (item.lines.length - 1) * chosen.step + chosen.ascent + chosen.descent;
+            const height = rowHeight(block);
+            const top = cursor;
+            const bottom = index === chosen.items.length - 1 ? layout.rowsBottom : top + height;
+
+            item.lines.forEach((line, lineIndex) => {
+                doc.text(layout.labelX, top + (height - block) / 2 + chosen.ascent + lineIndex * chosen.step, line);
+            });
+
+            if (index < chosen.items.length - 1) {
+                doc.setLineWidth(LINE_WIDTHS.thin);
+                doc.line(102, bottom, 196, bottom);
+            }
+
+            rows.push({ id: item.id, top, bottom, valueY: bottom - 0.7 });
+            cursor = bottom;
         });
+
+        return rows;
     };
 
     const drawFields = (doc, copy, translate) => {
@@ -788,27 +887,17 @@
         for (const field of FIELDS) {
             doc.setFont(FONT.family, "bold");
             doc.setFontSize(FONT.sizes.fieldNumber);
-            doc.text(field.at[0], field.at[1], String(field.number));
+            const numberText = String(field.number);
+            doc.text(field.at[0], field.at[1], numberText);
+            const labelX = field.at[0] + doc.getTextWidth(numberText) + TEXT_METRICS.numberGutter;
             doc.setFont(FONT.family, "normal");
 
-            for (const spec of [...field.labels, ...(field.additionalLabels ?? [])]) {
-                drawLabel(doc, spec, copy, translate);
+            for (const spec of field.labels) {
+                drawLabel(doc, spec, copy, translate, labelX);
             }
-        }
 
-        for (const row of SECTION20_ROWS) {
-            for (const line of row.lines) {
-                const joined = line.languages.map((language) => translate(language, row.key)).join(" / ");
-                drawTextFit(doc, `${line.prefix ?? ""}${joined}${line.suffix ?? ""}`, {
-                    x: SECTION20_LAYOUT.labelX,
-                    y: line.y,
-                    maxWidth: SECTION20_LAYOUT.labelWidth,
-                    maxHeight: SECTION20_LAYOUT.labelHeight,
-                    maxLines: 1,
-                    size: FONT.sizes.smallLabel,
-                    minSize: FONT.sizes.minLabel,
-                    color: copy.color
-                });
+            for (const spec of field.additionalLabels ?? []) {
+                drawLabel(doc, spec, copy, translate, spec.x);
             }
         }
     };
@@ -841,22 +930,26 @@
         });
 
         doc.setFont(FONT.family, "bold");
-        doc.setFontSize(FONT.sizes.fieldNumber);
+        doc.setFontSize(FONT.sizes.marker);
 
         for (const marker of VERTICAL_LAYOUT.markers) {
-            doc.text(...marker.at, marker.text, null, VERTICAL_LAYOUT.leftAngle);
+            doc.text(VERTICAL_LAYOUT.markerX, marker.y, marker.text, null, VERTICAL_LAYOUT.leftAngle);
         }
     };
 
-    const drawValues = (doc, values) => {
+    const drawValues = (doc, values, section20Rows) => {
+        const section20ById = new Map((section20Rows ?? []).map((row) => [row.id, row]));
+
         for (const field of VALUE_FIELDS) {
+            const row = field.section20 ? section20ById.get(field.section20) : null;
+
             drawTextFit(doc, values[field.id], {
                 x: field.x,
-                y: field.y,
+                y: row ? row.valueY : field.y,
                 maxWidth: field.maxWidth,
-                maxHeight: field.maxHeight,
+                maxHeight: row ? row.bottom - row.top - 0.2 : field.maxHeight,
                 maxLines: field.maxLines,
-                size: FONT.sizes.value,
+                size: field.size ?? FONT.sizes.value,
                 minSize: FONT.sizes.minValue,
                 color: COLORS.value
             });
@@ -866,9 +959,10 @@
     const drawCopy = (doc, copy, values, translate) => {
         drawRects(doc, copy);
         drawHeader(doc, copy, translate);
+        const section20Rows = drawSection20(doc, copy, translate);
         drawFields(doc, copy, translate);
         drawVerticalText(doc, copy);
-        drawValues(doc, values);
+        drawValues(doc, values, section20Rows);
     };
 
     const generatePDF = () => {
