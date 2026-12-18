@@ -46,7 +46,7 @@
             cmrTitle: 14,
             cmrNumberLabel: 10,
             fieldNumber: 13,
-            marker: 12,
+            rangeNote: 6.5,
             label: 5.5,
             smallLabel: 5,
             vertical: 4.5,
@@ -190,10 +190,23 @@
             hu: "Áru átvétele"
         }),
         leftNote: Object.freeze({
-            en: "To be completed on the sender's responsibility · including and · The spaces framed with heavy lines must be filled by the carrier.",
-            de: "Auszufüllen unter der Verantwortung des Absenders · einschließlich · Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden.",
-            hu: "A feladó felelősségére kitöltendő · beleértve és · A vastag vonallal keretezett mezők kitöltése a fuvarozó kötelezettsége."
+            en: Object.freeze({
+                prefix: "To be completed on the sender's responsibility: ",
+                mid: " including / and ",
+                suffix: ". The spaces framed with heavy lines must be filled by the carrier."
+            }),
+            de: Object.freeze({
+                prefix: "Auszufüllen unter der Verantwortung des Absenders: ",
+                mid: " einschließlich / und ",
+                suffix: ". Die mit fett gedruckten Linien eingerahmten Rubriken müssen vom Frachtführer ausgefüllt werden."
+            }),
+            hu: Object.freeze({
+                prefix: "A feladó felelősségére kitöltendő: ",
+                mid: " beleértve és ",
+                suffix: ". A vastag vonallal keretezett mezők kitöltése a fuvarozó kötelezettsége."
+            })
         }),
+        leftNoteRanges: Object.freeze(["1 - 15", "19 + 20 + 22"]),
         adrNote: Object.freeze({
             en: "* In case of dangerous goods mention, besides the possible certification, on the last line of the column the particulars of the class, the number and the letter, if any.",
             de: "* Bei gefährlichen Gütern ist, außer der eventuellen Bescheinigung, auf der letzten Linie der Rubrik anzugeben: die Klasse, die Ziffer, sowie gegebenenfalls der Buchstabe.",
@@ -202,20 +215,15 @@
     });
 
     const VERTICAL_LAYOUT = Object.freeze({
-        leftX: 4.2,
+        leftX: 2.5,
+        noteStep: 3,
         columnStep: 1.9,
         leftAngle: 90,
-        blocks: Object.freeze([
-            Object.freeze({ key: "leftNote", top: 25, bottom: 287 })
-        ]),
+        noteTop: 25,
+        noteBottom: 287,
         adrX: 202,
         adrY: 90,
-        adrAngle: -90,
-        markerX: 12.7,
-        markers: Object.freeze([
-            Object.freeze({ text: "1 - 15", fields: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }),
-            Object.freeze({ text: "19 + 20 + 22", fields: [19, 20, 22] })
-        ])
+        adrAngle: -90
     });
 
     /** @typedef {{rect: number[], width: string} | {line: number[], width: string}} RectLayoutItem */
@@ -937,21 +945,31 @@
 
     const drawVerticalText = (doc, copy) => {
         withText(doc, { size: FONT.sizes.vertical, color: copy.color }, () => {
-            for (const block of VERTICAL_LAYOUT.blocks) {
-                const centerY = (block.top + block.bottom) / 2;
+            const note = PDF_TEXT.leftNote;
+            const ranges = PDF_TEXT.leftNoteRanges;
+            const centerY = (VERTICAL_LAYOUT.noteTop + VERTICAL_LAYOUT.noteBottom) / 2;
 
-                LANGUAGES.forEach((language, index) => {
-                    const text = PDF_TEXT[block.key][language];
-                    const width = textWidth(doc, text, FONT.sizes.vertical, false);
-                    doc.text(
-                        VERTICAL_LAYOUT.leftX + index * VERTICAL_LAYOUT.columnStep,
-                        centerY + width / 2,
-                        text,
-                        null,
-                        VERTICAL_LAYOUT.leftAngle
-                    );
+            LANGUAGES.forEach((language, index) => {
+                const parts = note[language];
+                const segments = [
+                    { text: parts.prefix, size: FONT.sizes.vertical, bold: false },
+                    { text: ranges[0], size: FONT.sizes.rangeNote, bold: true },
+                    { text: parts.mid, size: FONT.sizes.vertical, bold: false },
+                    { text: ranges[1], size: FONT.sizes.rangeNote, bold: true },
+                    { text: parts.suffix, size: FONT.sizes.vertical, bold: false }
+                ];
+                const widths = segments.map((segment) => textWidth(doc, segment.text, segment.size, segment.bold));
+                const total = widths.reduce((sum, width) => sum + width, 0);
+                const x = VERTICAL_LAYOUT.leftX + index * VERTICAL_LAYOUT.noteStep;
+                let anchor = centerY + total / 2;
+
+                segments.forEach((segment, segmentIndex) => {
+                    doc.setFont(FONT.family, segment.bold ? "bold" : "normal");
+                    doc.setFontSize(segment.size);
+                    doc.text(x, anchor, segment.text, null, VERTICAL_LAYOUT.leftAngle);
+                    anchor -= widths[segmentIndex];
                 });
-            }
+            });
 
             LANGUAGES.forEach((language, index) => {
                 doc.text(
@@ -962,15 +980,6 @@
                     VERTICAL_LAYOUT.adrAngle
                 );
             });
-        });
-
-        withText(doc, { bold: true, size: FONT.sizes.marker, color: copy.color }, () => {
-            for (const marker of VERTICAL_LAYOUT.markers) {
-                const ys = marker.fields.map((number) => FIELDS.find((field) => field.number === number).at[1]);
-                const centerY = (Math.min(...ys) + Math.max(...ys)) / 2;
-                const width = textWidth(doc, marker.text, FONT.sizes.marker, true);
-                doc.text(VERTICAL_LAYOUT.markerX, centerY + width / 2, marker.text, null, VERTICAL_LAYOUT.leftAngle);
-            }
         });
     };
 
