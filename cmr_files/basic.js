@@ -1,3 +1,4 @@
+// @ts-check
 (() => {
     "use strict";
 
@@ -127,6 +128,7 @@
         consigneeSignature: [134, 252, 62, 35]
     });
 
+    /** @type {readonly RectLayoutItem[]} */
     const RECT_LAYOUT = Object.freeze([
         Object.freeze({ rect: RECTS.documentHeader, width: "thin" }),
         Object.freeze({ rect: RECTS.sender, width: "thin" }),
@@ -228,8 +230,22 @@
         ])
     });
 
+    /** @typedef {{rect: number[], width: string} | {line: number[], width: string}} RectLayoutItem */
+    /** @typedef {{number: number, at: number[], labels: LabelSpec[], additionalLabels?: LabelSpec[]}} Field */
+    /** @typedef {{key: string, gutter?: boolean, x?: number, y: number, maxWidth: number, size: number, languages?: string[], source?: string, mode?: string, prefix?: string, suffix?: string, bold?: boolean, maxLines?: number, maxHeight?: number}} LabelSpec */
+    /** @typedef {{id: string, x: number, y: number, maxWidth: number, maxHeight: number, maxLines: number, maxLength?: number, min?: number, max?: number, date?: boolean, size?: number, section20?: string}} ValueField */
+
     const GUTTER = Object.freeze({ gutter: true });
 
+    /**
+     * @param {string} key
+     * @param {{x: number} | {gutter: true}} position
+     * @param {number} y
+     * @param {number} maxWidth
+     * @param {number} [size]
+     * @param {Partial<LabelSpec>} [extra]
+     * @returns {LabelSpec}
+     */
     const label = (key, position, y, maxWidth, size = FONT.sizes.label, extra = {}) => ({
         key,
         ...position,
@@ -239,6 +255,7 @@
         ...extra
     });
 
+    /** @type {readonly Field[]} */
     const FIELDS = Object.freeze([
         Object.freeze({ number: 1, at: [17, 30], labels: [label("f1", GUTTER, 27, 80)] }),
         Object.freeze({ number: 2, at: [17, 54], labels: [label("f2", GUTTER, 51, 80)] }),
@@ -347,6 +364,16 @@
         Object.freeze({ key: "totalPaid", id: "totalpaid" })
     ]);
 
+    /**
+     * @param {string} id
+     * @param {number} x
+     * @param {number} y
+     * @param {number} maxWidth
+     * @param {number} maxHeight
+     * @param {number} [maxLines]
+     * @param {Partial<ValueField>} [rules]
+     * @returns {ValueField}
+     */
     const valueField = (id, x, y, maxWidth, maxHeight, maxLines = 1, rules = {}) => ({
         id,
         x,
@@ -459,7 +486,7 @@
         const errors = [];
 
         for (const field of VALUE_FIELDS) {
-            const element = document.getElementById(field.id);
+            const element = /** @type {HTMLInputElement | null} */ (document.getElementById(field.id));
 
             if (!element) {
                 errors.push(`${field.id}: element not found`);
@@ -734,7 +761,7 @@
         for (const item of RECT_LAYOUT) {
             doc.setLineWidth(LINE_WIDTHS[item.width]);
 
-            if (item.line) {
+            if ("line" in item) {
                 doc.line(...item.line);
             } else {
                 doc.rect(...item.rect);
@@ -878,7 +905,7 @@
         return withText(doc, { size: chosen.size, color: copy.color }, () => {
             const ascent = TEXT_METRICS.ascenderRatio * chosen.size * TEXT_METRICS.pointToMm;
             const descent = TEXT_METRICS.descenderRatio * chosen.size * TEXT_METRICS.pointToMm;
-            let cursor = layout.rowsTop;
+            let cursor = /** @type {number} */ (layout.rowsTop);
             const rows = [];
 
             chosen.items.forEach((item, index) => {

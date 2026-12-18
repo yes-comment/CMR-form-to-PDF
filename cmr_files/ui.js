@@ -1,3 +1,4 @@
+// @ts-check
 /* UI script for cmr.htm: i18n for the form (en / de / hu) and the Generate PDF button.
    Loaded as a classic script with defer so it works offline over file://.
    The PDF output in basic.js remains trilingual regardless of the UI language. */
@@ -295,7 +296,7 @@ const setLanguage = (lang) => {
 }
 
 document.getElementById("lang-select").addEventListener("change", (event) => {
-  setLanguage(event.target.value);
+  setLanguage(/** @type {HTMLSelectElement} */ (event.target).value);
 });
 
 /* ═══════════════════════════════════════════════════════
