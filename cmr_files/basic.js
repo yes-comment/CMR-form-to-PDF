@@ -128,6 +128,13 @@
         consigneeSignature: [134, 252, 62, 35]
     });
 
+    const edge = Object.freeze({
+        left: (r) => r[0],
+        top: (r) => r[1],
+        right: (r) => r[0] + r[2],
+        bottom: (r) => r[1] + r[3]
+    });
+
     /** @type {readonly RectLayoutItem[]} */
     const RECT_LAYOUT = Object.freeze([
         Object.freeze({ rect: RECTS.documentHeader, width: "thin" }),
@@ -216,11 +223,11 @@
 
     const VERTICAL_LAYOUT = Object.freeze({
         leftX: 7.3,
-        noteStep: 3,
+        noteStep: (TEXT_METRICS.ascenderRatio + TEXT_METRICS.descenderRatio) * FONT.sizes.rangeNote * TEXT_METRICS.pointToMm + 0.2,
         columnStep: 1.9,
         leftAngle: 90,
-        noteTop: 25,
-        noteBottom: 287,
+        noteTop: edge.top(RECTS.main),
+        noteBottom: edge.bottom(RECTS.main),
         adrX: 201,
         adrY: 90,
         adrAngle: -90
@@ -253,86 +260,86 @@
 
     /** @type {readonly Field[]} */
     const FIELDS = Object.freeze([
-        Object.freeze({ number: 1, at: [17, 30], labels: [label("f1", GUTTER, 27, 80)] }),
-        Object.freeze({ number: 2, at: [17, 54], labels: [label("f2", GUTTER, 51, 80)] }),
-        Object.freeze({ number: 3, at: [17, 78], labels: [label("f3", GUTTER, 75, 80)] }),
-        Object.freeze({ number: 4, at: [17, 102], labels: [label("f4", GUTTER, 99, 78)] }),
-        Object.freeze({ number: 5, at: [17, 117], labels: [label("f5", GUTTER, 114, 80)] }),
+        Object.freeze({ number: 1, at: [edge.left(RECTS.sender) + 3, edge.top(RECTS.sender) + 5], labels: [label("f1", GUTTER, edge.top(RECTS.sender) + 2, 80)] }),
+        Object.freeze({ number: 2, at: [edge.left(RECTS.consignee) + 3, edge.top(RECTS.consignee) + 5], labels: [label("f2", GUTTER, edge.top(RECTS.consignee) + 2, 80)] }),
+        Object.freeze({ number: 3, at: [edge.left(RECTS.delivery) + 3, edge.top(RECTS.delivery) + 5], labels: [label("f3", GUTTER, edge.top(RECTS.delivery) + 2, 80)] }),
+        Object.freeze({ number: 4, at: [edge.left(RECTS.takingOver) + 3, edge.top(RECTS.takingOver) + 5], labels: [label("f4", GUTTER, edge.top(RECTS.takingOver) + 2, 78)] }),
+        Object.freeze({ number: 5, at: [edge.left(RECTS.documents) + 3, edge.top(RECTS.documents) + 5], labels: [label("f5", GUTTER, edge.top(RECTS.documents) + 2, 80)] }),
         Object.freeze({
             number: 6,
-            at: [17, 133],
-            labels: [label("f6", GUTTER, 130, 24, FONT.sizes.smallLabel)],
-            additionalLabels: [label("classLabel", { x: 17 }, 182, 25, FONT.sizes.smallLabel)]
+            at: [edge.left(RECTS.goods) + 3, edge.top(RECTS.goods) + 6],
+            labels: [label("f6", GUTTER, edge.top(RECTS.goods) + 3, 24, FONT.sizes.smallLabel)],
+            additionalLabels: [label("classLabel", { x: edge.left(RECTS.goods) + 3 }, edge.top(RECTS.adr) + 2, 25, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 7,
-            at: [46, 133],
-            labels: [label("f7", GUTTER, 130, 23, FONT.sizes.smallLabel)],
-            additionalLabels: [label("numberLabel", { x: 46 }, 182, 25, FONT.sizes.smallLabel)]
+            at: [edge.left(RECTS.goods) + 32, edge.top(RECTS.goods) + 6],
+            labels: [label("f7", GUTTER, edge.top(RECTS.goods) + 3, 23, FONT.sizes.smallLabel)],
+            additionalLabels: [label("numberLabel", { x: edge.left(RECTS.goods) + 32 }, edge.top(RECTS.adr) + 2, 25, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 8,
-            at: [75, 133],
-            labels: [label("f8", GUTTER, 130, 20, FONT.sizes.smallLabel)],
-            additionalLabels: [label("letterLabel", { x: 75 }, 182, 22, FONT.sizes.smallLabel)]
+            at: [edge.left(RECTS.goods) + 61, edge.top(RECTS.goods) + 6],
+            labels: [label("f8", GUTTER, edge.top(RECTS.goods) + 3, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("letterLabel", { x: edge.left(RECTS.goods) + 61 }, edge.top(RECTS.adr) + 2, 22, FONT.sizes.smallLabel)]
         }),
         Object.freeze({
             number: 9,
-            at: [101, 133],
-            labels: [label("f9", GUTTER, 130, 20, FONT.sizes.smallLabel)],
-            additionalLabels: [label("adrLabel", { x: 101 }, 182, 24, FONT.sizes.smallLabel, { languages: ["en"] })]
+            at: [edge.left(RECTS.goods) + 87, edge.top(RECTS.goods) + 6],
+            labels: [label("f9", GUTTER, edge.top(RECTS.goods) + 3, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("adrLabel", { x: edge.left(RECTS.goods) + 87 }, edge.top(RECTS.adr) + 2, 24, FONT.sizes.smallLabel, { languages: ["en"] })]
         }),
-        Object.freeze({ number: 10, at: [128, 133], labels: [label("f10", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 11, at: [151, 133], labels: [label("f11", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 12, at: [174, 133], labels: [label("f12", GUTTER, 130, 14, FONT.sizes.smallLabel)] }),
-        Object.freeze({ number: 13, at: [15, 192], labels: [label("f13", GUTTER, 189, 79)] }),
+        Object.freeze({ number: 10, at: [edge.left(RECTS.statisticalNumber) + 1, edge.top(RECTS.goods) + 6], labels: [label("f10", GUTTER, edge.top(RECTS.goods) + 3, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 11, at: [edge.left(RECTS.grossWeight) + 1, edge.top(RECTS.goods) + 6], labels: [label("f11", GUTTER, edge.top(RECTS.goods) + 3, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 12, at: [edge.left(RECTS.volume) + 1, edge.top(RECTS.goods) + 6], labels: [label("f12", GUTTER, edge.top(RECTS.goods) + 3, 14, FONT.sizes.smallLabel)] }),
+        Object.freeze({ number: 13, at: [edge.left(RECTS.senderInstructions) + 1, edge.top(RECTS.senderInstructions) + 5], labels: [label("f13", GUTTER, edge.top(RECTS.senderInstructions) + 2, 79)] }),
         Object.freeze({
             number: 14,
-            at: [15, 234],
-            labels: [label("f14", GUTTER, 231.2, 79)],
+            at: [edge.left(RECTS.paymentInstructions) + 1, edge.top(RECTS.paymentInstructions) + 5],
+            labels: [label("f14", GUTTER, edge.top(RECTS.paymentInstructions) + 2.2, 79)],
             additionalLabels: [
-                label("carriagePaid", { x: 22.6 }, 237.8, 79, FONT.sizes.smallLabel, { mode: "join" }),
-                label("carriageForward", { x: 22.6 }, 240.6, 79, FONT.sizes.smallLabel, { mode: "join" })
+                label("carriagePaid", { x: edge.left(RECTS.paymentInstructions) + 8.6 }, edge.top(RECTS.paymentInstructions) + 8.8, 79, FONT.sizes.smallLabel, { mode: "join" }),
+                label("carriageForward", { x: edge.left(RECTS.paymentInstructions) + 8.6 }, edge.top(RECTS.paymentInstructions) + 11.6, 79, FONT.sizes.smallLabel, { mode: "join" })
             ]
         }),
-        Object.freeze({ number: 15, at: [103, 248], labels: [label("f15", GUTTER, 246, 84)] }),
+        Object.freeze({ number: 15, at: [edge.left(RECTS.cashOnDelivery) + 1, edge.top(RECTS.cashOnDelivery) + 5], labels: [label("f15", GUTTER, edge.top(RECTS.cashOnDelivery) + 3, 84)] }),
         Object.freeze({
             number: 16,
-            at: [106, 54],
-            labels: [label("f16", GUTTER, 51, 82)],
+            at: [edge.left(RECTS.carrierInner) + 1, edge.top(RECTS.carrierInner) + 5],
+            labels: [label("f16", GUTTER, edge.top(RECTS.carrierInner) + 2, 82)],
             additionalLabels: [
-                label("vehicleReg", { x: 113.6 }, 69.3, 32, FONT.sizes.smallLabel, { mode: "join", suffix: " :", bold: true, maxLines: 2, maxHeight: 4.2 })
+                label("vehicleReg", { x: edge.left(RECTS.carrierInner) + 8.6 }, edge.bottom(RECTS.carrierInner) - 3.7, 32, FONT.sizes.smallLabel, { mode: "join", suffix: " :", bold: true, maxLines: 2, maxHeight: 4.2 })
             ]
         }),
-        Object.freeze({ number: 17, at: [106, 78], labels: [label("f17", GUTTER, 75, 82)] }),
-        Object.freeze({ number: 18, at: [106, 102], labels: [label("f18", GUTTER, 99, 82)] }),
-        Object.freeze({ number: 19, at: [103, 192], labels: [label("f19", GUTTER, 189, 84)] }),
+        Object.freeze({ number: 17, at: [edge.left(RECTS.successiveCarriers) + 1, edge.top(RECTS.successiveCarriers) + 5], labels: [label("f17", GUTTER, edge.top(RECTS.successiveCarriers) + 2, 82)] }),
+        Object.freeze({ number: 18, at: [edge.left(RECTS.carrierReservations) + 1, edge.top(RECTS.carrierReservations) + 5], labels: [label("f18", GUTTER, edge.top(RECTS.carrierReservations) + 2, 82)] }),
+        Object.freeze({ number: 19, at: [edge.left(RECTS.specialAgreements) + 1, edge.top(RECTS.specialAgreements) + 5], labels: [label("f19", GUTTER, edge.top(RECTS.specialAgreements) + 2, 84)] }),
         Object.freeze({
             number: 20,
-            at: [103, 214],
-            labels: [label("f20", GUTTER, 211, 23, FONT.sizes.smallLabel)],
+            at: [edge.left(RECTS.chargesHeader) + 1, edge.top(RECTS.chargesHeader) + 5],
+            labels: [label("f20", GUTTER, edge.top(RECTS.chargesHeader) + 2, 23, FONT.sizes.smallLabel)],
             additionalLabels: [
-                label("paidBySender", { x: 137 }, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
-                label("currencyLabel", { x: 157 }, 211.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
-                label("paidByConsignee", { x: 177 }, 211.2, 18, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 })
+                label("paidBySender", { x: RECTS.chargesLabelRule[0] + 2 }, edge.top(RECTS.chargesHeader) + 2.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                label("currencyLabel", { x: RECTS.chargesSenderRule[0] + 2 }, edge.top(RECTS.chargesHeader) + 2.2, 16, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 }),
+                label("paidByConsignee", { x: RECTS.chargesConsigneeRule[0] + 2 }, edge.top(RECTS.chargesHeader) + 2.2, 18, 4.5, { mode: "join", maxLines: 2, maxHeight: 4 })
             ]
         }),
         Object.freeze({
             number: 21,
-            at: [15, 248],
-            labels: [label("f21", GUTTER, 244.8, 20, FONT.sizes.smallLabel)],
-            additionalLabels: [label("on", { x: 73 }, 244.8, 10, FONT.sizes.smallLabel, { source: "pdf" })]
+            at: [edge.left(RECTS.established) + 1, edge.top(RECTS.established) + 5],
+            labels: [label("f21", GUTTER, edge.top(RECTS.established) + 1.8, 20, FONT.sizes.smallLabel)],
+            additionalLabels: [label("on", { x: edge.left(RECTS.established) + 59 }, edge.top(RECTS.established) + 1.8, 10, FONT.sizes.smallLabel, { source: "pdf" })]
         }),
-        Object.freeze({ number: 22, at: [15, 257], labels: [label("f22", GUTTER, 281.6, 50)] }),
-        Object.freeze({ number: 23, at: [75, 257], labels: [label("f23", GUTTER, 281.6, 50)] }),
+        Object.freeze({ number: 22, at: [edge.left(RECTS.senderSignature) + 1, edge.top(RECTS.senderSignature) + 5], labels: [label("f22", GUTTER, edge.bottom(RECTS.senderSignature) - 5.4, 50)] }),
+        Object.freeze({ number: 23, at: [edge.left(RECTS.carrierSignature) + 1, edge.top(RECTS.carrierSignature) + 5], labels: [label("f23", GUTTER, edge.bottom(RECTS.carrierSignature) - 5.4, 50)] }),
         Object.freeze({
             number: 24,
-            at: [136, 257],
-            labels: [label("f24", GUTTER, 281.6, 51)],
+            at: [edge.left(RECTS.consigneeSignature) + 2, edge.top(RECTS.consigneeSignature) + 5],
+            labels: [label("f24", GUTTER, edge.bottom(RECTS.consigneeSignature) - 5.4, 51)],
             additionalLabels: [
-                label("goodsReceived", { x: 143.6 }, 254.5, 51, FONT.sizes.smallLabel, { source: "pdf", mode: "join" }),
-                label("goodsReceivedPlace", { x: 136 }, 260.3, 26, FONT.sizes.smallLabel),
-                label("goodsReceivedDate", { x: 164 }, 260.3, 30, FONT.sizes.smallLabel)
+                label("goodsReceived", { x: edge.left(RECTS.consigneeSignature) + 9.6 }, edge.top(RECTS.consigneeSignature) + 2.5, 51, FONT.sizes.smallLabel, { source: "pdf", mode: "join" }),
+                label("goodsReceivedPlace", { x: edge.left(RECTS.consigneeSignature) + 2 }, edge.top(RECTS.consigneeSignature) + 8.3, 26, FONT.sizes.smallLabel),
+                label("goodsReceivedDate", { x: edge.left(RECTS.consigneeSignature) + 30 }, edge.top(RECTS.consigneeSignature) + 8.3, 30, FONT.sizes.smallLabel)
             ]
         })
     ]);
@@ -381,47 +388,47 @@
     });
 
     const VALUE_FIELDS = Object.freeze([
-        valueField("senderaddress", 22.6, 35, 80, 12, 6),
-        valueField("cmrnumber", 168.5, 31, 26, 4, 1, { maxLength: 12 }),
-        valueField("consigneename", 22.6, 59, 80, 12, 6),
-        valueField("carrieraddress", 113.6, 58.5, 81, 8.5, 4),
-        valueField("vehiclereg", 149, 70.6, 45, 3),
-        valueField("deliveryplace", 22.6, 83, 80, 12, 6),
-        valueField("nextcarriers", 113.6, 83, 81, 12, 6),
-        valueField("takingoverplace", 21, 107, 47, 4, 2),
-        valueField("datepicker", 70, 107, 30, 4, 1, { date: true }),
-        valueField("carrierobservations", 113.6, 107, 81, 18, 7),
-        valueField("documents", 22.6, 122, 77, 3, 2),
+        valueField("senderaddress", edge.left(RECTS.sender) + 8.6, edge.top(RECTS.sender) + 10, 80, 12, 6),
+        valueField("cmrnumber", edge.left(RECTS.documentHeader) + 63.5, edge.top(RECTS.documentHeader) + 6, 26, 4, 1, { maxLength: 12 }),
+        valueField("consigneename", edge.left(RECTS.consignee) + 8.6, edge.top(RECTS.consignee) + 10, 80, 12, 6),
+        valueField("carrieraddress", edge.left(RECTS.carrierInner) + 8.6, edge.top(RECTS.carrierInner) + 9.5, 81, 8.5, 4),
+        valueField("vehiclereg", edge.right(RECTS.carrierInner) - 47, edge.bottom(RECTS.carrierInner) - 2.4, 45, 3),
+        valueField("deliveryplace", edge.left(RECTS.delivery) + 8.6, edge.top(RECTS.delivery) + 10, 80, 12, 6),
+        valueField("nextcarriers", edge.left(RECTS.successiveCarriers) + 8.6, edge.top(RECTS.successiveCarriers) + 10, 81, 12, 6),
+        valueField("takingoverplace", edge.left(RECTS.takingOver) + 7, edge.top(RECTS.takingOver) + 10, 47, 4, 2),
+        valueField("datepicker", edge.left(RECTS.takingOver) + 56, edge.top(RECTS.takingOver) + 10, 30, 4, 1, { date: true }),
+        valueField("carrierobservations", edge.left(RECTS.carrierReservations) + 8.6, edge.top(RECTS.carrierReservations) + 10, 81, 18, 7),
+        valueField("documents", edge.left(RECTS.documents) + 8.6, edge.top(RECTS.documents) + 10, 77, 3, 2),
         ...[1, 2, 3, 4].flatMap((row) => {
-            const y = 139 + (row - 1) * 7;
+            const y = edge.top(RECTS.goods) + 12 + (row - 1) * 7;
             return [
-                valueField(`6marks${row}`, 21, y, 25, 6, 2, { maxLength: 16 }),
-                valueField(`7number${row}`, 50, y, 21, 6, 2, { min: 1, max: 99999 }),
-                valueField(`8method${row}`, 79, y, 22, 6, 2, { maxLength: 16 }),
-                valueField(`9nature${row}`, 105, y, 20, 6, 2, { maxLength: 16 }),
-                valueField(`10number${row}`, 134, y, 14, 6, 2),
-                valueField(`11kg${row}`, 157, y, 14, 6, 2, { min: 1, max: 28000 }),
-                valueField(`12volume${row}`, 180, y, 14, 6, 2, { min: 0.001, max: 28000 })
+                valueField(`6marks${row}`, edge.left(RECTS.goods) + 7, y, 25, 6, 2, { maxLength: 16 }),
+                valueField(`7number${row}`, edge.left(RECTS.goods) + 36, y, 21, 6, 2, { min: 1, max: 99999 }),
+                valueField(`8method${row}`, edge.left(RECTS.goods) + 65, y, 22, 6, 2, { maxLength: 16 }),
+                valueField(`9nature${row}`, edge.left(RECTS.goods) + 91, y, 20, 6, 2, { maxLength: 16 }),
+                valueField(`10number${row}`, edge.left(RECTS.statisticalNumber) + 7, y, 14, 6, 2),
+                valueField(`11kg${row}`, edge.left(RECTS.grossWeight) + 7, y, 14, 6, 2, { min: 1, max: 28000 }),
+                valueField(`12volume${row}`, edge.left(RECTS.volume) + 7, y, 14, 6, 2, { min: 0.001, max: 28000 })
             ];
         }),
-        valueField("6class", 25, 184.5, 21, 2),
-        valueField("7number", 54, 184.5, 23, 2, 1, { min: 1, max: 99999 }),
-        valueField("8letter", 85, 184.5, 16, 2),
-        valueField("9adr", 109, 184.5, 17, 2),
-        valueField("sendersinstructions", 22.6, 197, 77, 28, 10),
-        valueField("specialagreements", 112, 197, 82, 8, 3),
-        valueField("carriageinstructions", 62, 232.5, 38, 3),
-        valueField("carriagepaid", 82, 237.8, 18, 3, 1, { size: 6.5 }),
-        valueField("carriageforward", 82, 240.6, 18, 1, 1, { size: 6.5 }),
-        valueField("paidby_sender", 137, 215.4, 16, 2, 1, { size: FONT.sizes.smallValue }),
-        valueField("currency", 157, 215.4, 16, 2, 1, { size: FONT.sizes.smallValue }),
-        valueField("paidby_consignee", 177, 215.4, 18, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("6class", edge.left(RECTS.goods) + 11, edge.top(RECTS.adr) + 4.5, 21, 2),
+        valueField("7number", edge.left(RECTS.goods) + 40, edge.top(RECTS.adr) + 4.5, 23, 2, 1, { min: 1, max: 99999 }),
+        valueField("8letter", edge.left(RECTS.goods) + 71, edge.top(RECTS.adr) + 4.5, 16, 2),
+        valueField("9adr", edge.left(RECTS.goods) + 95, edge.top(RECTS.adr) + 4.5, 17, 2),
+        valueField("sendersinstructions", edge.left(RECTS.senderInstructions) + 8.6, edge.top(RECTS.senderInstructions) + 10, 77, 28, 10),
+        valueField("specialagreements", edge.left(RECTS.specialAgreements) + 10, edge.top(RECTS.specialAgreements) + 10, 82, 8, 3),
+        valueField("carriageinstructions", edge.left(RECTS.paymentInstructions) + 48, edge.top(RECTS.paymentInstructions) + 3.5, 38, 3),
+        valueField("carriagepaid", edge.left(RECTS.paymentInstructions) + 68, edge.top(RECTS.paymentInstructions) + 8.8, 18, 3, 1, { size: 6.5 }),
+        valueField("carriageforward", edge.left(RECTS.paymentInstructions) + 68, edge.top(RECTS.paymentInstructions) + 11.6, 18, 1, 1, { size: 6.5 }),
+        valueField("paidby_sender", RECTS.chargesLabelRule[0] + 2, edge.top(RECTS.chargesHeader) + 6.4, 16, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("currency", RECTS.chargesSenderRule[0] + 2, edge.top(RECTS.chargesHeader) + 6.4, 16, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("paidby_consignee", RECTS.chargesConsigneeRule[0] + 2, edge.top(RECTS.chargesHeader) + 6.4, 18, 2, 1, { size: FONT.sizes.smallValue }),
         ...SECTION20_ROWS.map((row) => valueField(row.id, SECTION20_LAYOUT.valueX, 0, SECTION20_LAYOUT.valueWidth, 3, 1, { section20: row.id, size: 6.5 })),
-        valueField("establishedin", 44, 247.5, 26, 2, 1, { size: FONT.sizes.smallValue }),
-        valueField("datepicker2", 84, 247.5, 16, 2, 1, { date: true, size: FONT.sizes.smallValue }),
-        valueField("cashondelivery", 129, 248, 63, 2),
-        valueField("goodsreceivedplace", 136, 267.8, 26, 4),
-        valueField("goodsreceiveddate", 164, 267.8, 30, 4, 1, { date: true })
+        valueField("establishedin", edge.left(RECTS.established) + 30, edge.top(RECTS.established) + 4.5, 26, 2, 1, { size: FONT.sizes.smallValue }),
+        valueField("datepicker2", edge.left(RECTS.established) + 70, edge.top(RECTS.established) + 4.5, 16, 2, 1, { date: true, size: FONT.sizes.smallValue }),
+        valueField("cashondelivery", edge.left(RECTS.cashOnDelivery) + 27, edge.top(RECTS.cashOnDelivery) + 5, 63, 2),
+        valueField("goodsreceivedplace", edge.left(RECTS.consigneeSignature) + 2, edge.top(RECTS.consigneeSignature) + 15.8, 26, 4),
+        valueField("goodsreceiveddate", edge.left(RECTS.consigneeSignature) + 30, edge.top(RECTS.consigneeSignature) + 15.8, 30, 4, 1, { date: true })
     ]);
 
     const I18N_KEYS = Object.freeze([
@@ -1006,8 +1013,11 @@
         const size = 4;
         const step = lineStep(size);
         withText(doc, { size, color: copy.color }, () => {
+            const right = edge.right(RECTS.main);
+            const top = edge.top(RECTS.main);
             LANGUAGES.forEach((language, index) => {
-                doc.text(14, 288.4 + index * step, translate(language, "complianceNote"));
+                const text = translate(language, "complianceNote");
+                doc.text(right - textWidth(doc, text, size), top - 0.7 - (LANGUAGES.length - 1 - index) * step, text);
             });
         });
     };
